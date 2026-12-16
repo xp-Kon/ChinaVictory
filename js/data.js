@@ -1,0 +1,362 @@
+/* 《一条路，走到百年》—— 数据层
+ * 时间轴节点、百秒百年分镜脚本、寄语墙种子数据
+ */
+window.CV_DATA = {
+  meta: {
+    title: '一条路，走到百年',
+    subtitle: '1927—2027 · 中国人民解放军建军100周年主题交互作品',
+    track: '数智新技艺',
+    deadline: '2027-01-03'
+  },
+
+  /* ============ A. 交互时间轴长卷 ============ */
+  nodes: [
+    {
+      id: 'n1',
+      no: '01',
+      year: '1927',
+      dateLabel: '1927.08.01',
+      tag: '军旗升起',
+      title: '南昌城头 一声枪响',
+      text: '1927年8月1日，南昌起义打响了武装反抗国民党反动派的第一枪，标志着中国共产党独立领导革命战争、创建人民军队和武装夺取政权的开端。从此，“八一”成为人民军队的光辉标志。',
+      keywords: ['南昌起义', '人民军队诞生', '八一'],
+      art: 'nanchang',
+      photo: {
+        src: 'assets/photos/01-nanchang.jpg',
+        alt: '南昌八一起义纪念馆（原江西大旅社）外景',
+        caption: '南昌八一起义纪念馆（原江西大旅社）——南昌起义总指挥部旧址',
+        place: '南昌八一起义纪念馆',
+        artist: 'Zhangzhugang',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nanchang_Bayi_Qiyi_Jinianguan_20120712-03.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/01-nanchang.jpg', role: '实景影像', place: '南昌八一起义纪念馆', alt: '南昌八一起义纪念馆（原江西大旅社）外景', caption: '南昌八一起义纪念馆（原江西大旅社）——南昌起义总指挥部旧址', artist: 'Zhangzhugang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nanchang_Bayi_Qiyi_Jinianguan_20120712-03.jpg' },
+        { src: 'assets/photos/01-nanchang-tower.jpg', role: '实景影像', place: '八一广场', alt: '南昌八一广场与八一南昌起义纪念塔', caption: '八一广场与八一南昌起义纪念塔——军旗升起的地方', artist: 'Zhangzhugang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nanchang_Bayi_Guangchang_20120723-03.jpg' },
+        { src: 'assets/photos/01-nanchang-tower-2.jpg', role: '实景影像', place: '八一南昌起义纪念塔', alt: '八一南昌起义纪念塔', caption: '八一南昌起义纪念塔，塔顶镌刻“八一”军徽', artist: 'Zhangzhugang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nanchang_Bayi_Guangchang_20120723-20.jpg' }
+      ],
+      film: { start: 0, end: 11, year: '1927', title: '星火', caption: '1927年8月1日，南昌城头一声枪响，人民军队从此诞生。' }
+    },
+    {
+      id: 'n2',
+      no: '02',
+      year: '1927',
+      dateLabel: '1927.09',
+      tag: '支部建在连上',
+      title: '三湾改编 党指挥枪',
+      text: '秋收起义受挫后，部队在江西永新三湾村进行改编：缩编队伍、将党的支部建在连上、成立各级士兵委员会、实行民主管理。党对军队的领导，从此在基层扎下根来。',
+      keywords: ['三湾改编', '支部建在连上', '官兵平等'],
+      art: 'sanwan',
+      photo: {
+        src: 'assets/photos/02-sanwan.jpg',
+        alt: '井冈山五指峰远眺',
+        caption: '井冈山五指峰——三湾改编后，工农革命军引兵井冈，创建第一个农村革命根据地',
+        place: '井冈山五指峰',
+        artist: 'N509FZ',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wuzhi_Peak,_Jinggangshan_(20250124122509).jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/02-sanwan.jpg', role: '实景影像', place: '井冈山五指峰', alt: '井冈山五指峰远眺', caption: '井冈山五指峰——三湾改编后，工农革命军引兵井冈，创建第一个农村革命根据地', artist: 'N509FZ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wuzhi_Peak,_Jinggangshan_(20250124122509).jpg' },
+        { src: 'assets/photos/02-huangyangjie.jpg', role: '实景影像', place: '黄洋界哨所', alt: '井冈山黄洋界哨所', caption: '黄洋界哨所——1928年黄洋界保卫战发生地', artist: 'N509FZ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Huangyangjie_Fortress_(20250124102311).jpg' },
+        { src: 'assets/photos/02-longjiang.jpg', role: '实景影像', place: '龙江书院', alt: '井冈山龙江书院', caption: '龙江书院——1928年朱毛两军会师与红军军官教导队旧址', artist: 'N509FZ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Longjiang_Academy_(20250123151937).jpg' },
+        { src: 'assets/photos/02-wenjiashi.jpg', role: '实景影像', place: '文家市会师旧址', alt: '秋收起义文家市会师旧址', caption: '秋收起义文家市会师旧址（湖南浏阳）——起义部队由此转向农村', artist: 'Huangdan2060', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Site_of_Joining_Forces_in_Wenjiashi_of_Autumn_Harvest_Uprising_008.jpg' },
+        { src: 'assets/photos/02-mao1927.jpg', role: '历史资料照片', alt: '1927年的毛泽东（历史照片）', caption: '1927年的毛泽东（历史资料照片）', artist: '佚名（1927年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mao1927.jpg' }
+      ],
+      film: { start: 11, end: 22, year: '1927', title: '扎根', caption: '支部建在连上，党对军队的绝对领导在基层扎根。' }
+    },
+    {
+      id: 'n3',
+      no: '03',
+      year: '1929',
+      dateLabel: '1929.12',
+      tag: '思想建党 政治建军',
+      title: '古田会议 定向领航',
+      text: '1929年12月，红四军党的第九次代表大会在福建上杭古田召开。会议确立了思想建党、政治建军的原则，回答了“建设一支什么样的军队、怎样建设军队”的根本问题。',
+      keywords: ['古田会议', '思想建党', '政治建军'],
+      art: 'gutian',
+      photo: {
+        src: 'assets/photos/03-gutian.jpg',
+        alt: '古田会议会址外景',
+        caption: '古田会议会址（福建上杭古田）——思想建党、政治建军原则在这里确立',
+        place: '古田会议会址',
+        artist: 'Zhangzhugang',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shanghang_Gutian_Huiyi_Huizhi_2013.10.07_16-06-42.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/03-gutian.jpg', role: '实景影像', place: '古田会议会址', alt: '古田会议会址外景', caption: '古田会议会址（福建上杭古田）——思想建党、政治建军原则在这里确立', artist: 'Zhangzhugang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shanghang_Gutian_Huiyi_Huizhi_2013.10.07_16-06-42.jpg' },
+        { src: 'assets/photos/03-poster.jpg', role: '文献文物', alt: '红四军政治教育宣传画（复制件）', caption: '红四军政治教育宣传画（复制件）——古田会议决议在部队中的传播', artist: '原作者不详（复制件收藏陈列：龙门县红四师休整地学习教育中心）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E5%85%B3%E4%BA%8E%E7%BA%A0%E6%AD%A3%E5%85%9A%E5%86%85%E7%9A%84%E9%94%99%E8%AF%AF%E6%80%9D%E6%83%B3%E5%AE%A3%E4%BC%A0%E7%94%BB.jpg' }
+      ],
+      film: { start: 22, end: 33, year: '1929', title: '定向', caption: '思想建党、政治建军，古田会议指明了人民军队的前进方向。' }
+    },
+    {
+      id: 'n4',
+      no: '04',
+      year: '1934—1936',
+      dateLabel: '1934.10—1936.10',
+      tag: '二万五千里',
+      title: '万里长征 信念如炬',
+      text: '中央红军从江西于都出发，历经湘江血战、遵义会议、四渡赤水、爬雪山、过草地，纵横十余省，行程二万五千里。1936年10月，红军三大主力胜利会师，创造了人类历史上的伟大奇迹。',
+      keywords: ['长征', '遵义会议', '三大主力会师'],
+      art: 'changzheng',
+      photo: {
+        src: 'assets/photos/04-changzheng.jpg',
+        alt: '泸定桥铁索桥与河谷',
+        caption: '泸定桥（四川泸定）——1935年5月，红军飞夺泸定桥',
+        place: '泸定桥',
+        artist: 'Rolf Müller',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Luding_bridge.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/04-changzheng.jpg', role: '实景影像', place: '泸定桥', alt: '泸定桥铁索桥与河谷', caption: '泸定桥（四川泸定）——1935年5月，红军飞夺泸定桥', artist: 'Rolf Müller', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Luding_bridge.jpg' },
+        { src: 'assets/photos/04-zunyi.jpg', role: '实景影像', place: '遵义会议会址', alt: '遵义会议会址', caption: '遵义会议会址（贵州遵义）——1935年1月，遵义会议在此召开', artist: '小小新手', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:ZunyiMeeting.jpg' },
+        { src: 'assets/photos/04-loushan.jpg', role: '实景影像', place: '娄山关战斗遗址', alt: '娄山关红军战斗遗址', caption: '娄山关红军战斗遗址（贵州遵义）——红军血战娄山关', artist: 'xue siyang (df45086)', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E5%A8%84%E5%B1%B1%E5%85%B3%E7%BA%A2%E5%86%9B%E6%88%98%E6%96%97%E9%81%97%E5%9D%80_20140809-A.jpg' },
+        { src: 'assets/photos/04-chishui.jpg', role: '实景影像', place: '四渡赤水纪念馆', alt: '四渡赤水纪念馆', caption: '四渡赤水纪念馆（贵州习水土城）', artist: 'N509FZ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Memorial_Hall_of_Red_Army_Crossing_Chisui_River_Four_Times_(20260206151449).jpg' }
+      ],
+      film: { start: 33, end: 46, year: '1934—1936', title: '远征', caption: '二万五千里长征，理想信念点燃不灭的火炬。' }
+    },
+    {
+      id: 'n5',
+      no: '05',
+      year: '1937—1945',
+      dateLabel: '1937—1945',
+      tag: '中流砥柱',
+      title: '浴血抗战 山河不屈',
+      text: '全面抗战爆发后，八路军、新四军深入敌后，开辟广大抗日根据地。平型关大捷打破“日军不可战胜”的神话，百团大战振奋全国军民信心。十四年抗战，人民军队是中华民族抗战的中流砥柱。',
+      keywords: ['平型关大捷', '百团大战', '抗战胜利'],
+      art: 'kangzhan',
+      photo: {
+        src: 'assets/photos/05-kangzhan.jpg',
+        alt: '北京卢沟桥与永定河',
+        caption: '卢沟桥（北京丰台）——1937年七七事变爆发地，全民族抗战由此开始',
+        place: '卢沟桥',
+        artist: 'Fanghong',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lugouqiao2.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/05-kangzhan.jpg', role: '实景影像', place: '卢沟桥', alt: '北京卢沟桥与永定河', caption: '卢沟桥（北京丰台）——1937年七七事变爆发地，全民族抗战由此开始', artist: 'Fanghong', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lugouqiao2.jpg' },
+        { src: 'assets/photos/05-wanping.jpg', role: '历史资料照片', alt: '奔赴战斗岗位的宛平城守军士兵（1937年历史照片）', caption: '奔赴战斗岗位的宛平城守军士兵（1937年·历史资料照片）', artist: '佚名（1937年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chinese_Soldier_Went_Out_of_Wanping.jpg' },
+        { src: 'assets/photos/05-29army.jpg', role: '历史资料照片', alt: '第29军将士抗击日军（1937年历史照片）', caption: '第29军将士坚守阵地，抗击日军（1937年·历史资料照片）', artist: '佚名（1937年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Army_29_Fighting_1937.jpg' },
+        { src: 'assets/photos/05-baituan.jpg', role: '历史资料照片', alt: '百团大战：八路军攻克娘子关（1940年历史照片）', caption: '百团大战——八路军攻克娘子关（1940年·历史资料照片）', artist: '佚名（1940年，新华社《军事世界》翻印）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hundred_Regiments_Offensive_1940.jpg' },
+        { src: 'assets/photos/05-greatwall.jpg', role: '历史资料照片', alt: '八路军在浮图峪长城战斗（沙飞摄，1938年）', caption: '八路军转战长城浮图峪（沙飞 摄，1938年·历史资料照片）', artist: '沙飞（1938年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Eighth_Route_Army_fighting_on_Futuyu_Great_Wall,_1938.jpg' },
+        { src: 'assets/photos/05-tianhan-nieer.jpg', role: '历史资料照片', alt: '田汉（右）与聂耳（左），1933年', caption: '《义勇军进行曲》词作者田汉（右）与曲作者聂耳（左），1933年（历史资料照片）', artist: '佚名（1933年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tian_Han_and_Nie_Er.jpg' }
+      ],
+      film: { start: 46, end: 58, year: '1937—1945', title: '砥柱', caption: '十四年浴血抗战，人民军队是中华民族的中流砥柱。' }
+    },
+    {
+      id: 'n6',
+      no: '06',
+      year: '1949',
+      dateLabel: '1946—1949',
+      tag: '开国大典',
+      title: '解放全中国 换了人间',
+      text: '解放战争中，人民解放军浴血奋战，辽沈、淮海、平津三大战役奠定胜局。“打过长江去，解放全中国”，1949年10月1日，五星红旗在天安门广场冉冉升起，中国人民从此站起来了。',
+      keywords: ['三大战役', '渡江战役', '开国大典'],
+      art: 'kaiguo',
+      photo: {
+        src: 'assets/photos/06-kaiguo.jpg',
+        alt: '北京天安门城楼正面全景',
+        caption: '天安门（北京）——1949年10月1日，开国大典在这里举行',
+        place: '天安门',
+        artist: '张瑜',
+        license: 'Public domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tiananmen_beijing_Panorama.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/06-kaiguo.jpg', role: '实景影像', place: '天安门', alt: '北京天安门城楼正面全景', caption: '天安门（北京）——1949年10月1日，开国大典在这里举行', artist: '张瑜', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tiananmen_beijing_Panorama.jpg' },
+        { src: 'assets/photos/06-ceremony.jpg', role: '历史资料照片', alt: '开国大典（1949年10月1日历史照片）', caption: '开国大典——1949年10月1日，毛泽东主席在天安门城楼上宣告中华人民共和国中央人民政府成立（历史资料照片）', artist: '佚名（1949年10月1日）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG' },
+        { src: 'assets/photos/06-nanjing.jpg', role: '历史资料照片', alt: '人民解放军占领南京总统府（1949年4月）', caption: '人民解放军占领南京总统府（邹健东 摄，1949年4月·历史资料照片）', artist: '邹健东（1949年4月）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:People%27s_Liberation_Army_occupied_the_presidential_palace_1949.jpg' },
+        { src: 'assets/photos/06-beiping.jpg', role: '历史资料照片', alt: '人民解放军进入北平（1949年1月31日历史照片）', caption: '人民解放军进入北平（1949年1月31日·历史资料照片）', artist: '佚名（1949年1月31日）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg' },
+        { src: 'assets/photos/06-boat.jpg', role: '文献文物', alt: '渡江战役使用的木船（中国国家博物馆藏）', caption: '渡江战役中使用过的木船（中国国家博物馆藏）', artist: 'Shujianyang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wooden_ship_at_NMC.jpg' }
+      ],
+      film: { start: 58, end: 69, year: '1949', title: '新生', caption: '1949年10月1日，中国人民从此站起来了。' }
+    },
+    {
+      id: 'n7',
+      no: '07',
+      year: '1950—1953',
+      dateLabel: '1950.10—1953.07',
+      tag: '保家卫国',
+      title: '抗美援朝 国威军威',
+      text: '1950年10月，中国人民志愿军雄赳赳、气昂昂跨过鸭绿江。上甘岭的焦土、长津湖的冰雪，见证着志愿军将士的钢铁意志。1953年7月，朝鲜停战协定签订，打出了新中国的国威军威。',
+      keywords: ['抗美援朝', '上甘岭', '长津湖'],
+      art: 'kmyc',
+      photo: {
+        src: 'assets/photos/07-kmyc.jpg',
+        alt: '抗美援朝纪念馆外景',
+        caption: '抗美援朝纪念馆（辽宁丹东）——铭记保家卫国的伟大胜利',
+        place: '抗美援朝纪念馆',
+        artist: '红烧腰果',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Memorial_Hall_to_Resist_U.S._Aggression_and_Aid_Korea02.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/07-kmyc.jpg', role: '实景影像', place: '抗美援朝纪念馆', alt: '抗美援朝纪念馆外景', caption: '抗美援朝纪念馆（辽宁丹东）——铭记保家卫国的伟大胜利', artist: '红烧腰果', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Memorial_Hall_to_Resist_U.S._Aggression_and_Aid_Korea02.jpg' },
+        { src: 'assets/photos/07-duanqiao.jpg', role: '实景影像', place: '鸭绿江断桥', alt: '鸭绿江断桥（辽宁丹东）', caption: '鸭绿江断桥（辽宁丹东）——志愿军由此跨过鸭绿江', artist: '红烧腰果', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Broken_bridge_of_Yalu_River_in_Dandong.jpg' },
+        { src: 'assets/photos/07-shangganling.jpg', role: '历史资料照片', alt: '上甘岭阵地上的志愿军战士（1952年历史照片）', caption: '上甘岭阵地上的志愿军战士（1952年·历史资料照片）', artist: '佚名（1952年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Battle_of_Triangle_Hill_Chinese_Infantrymen.jpg' },
+        { src: 'assets/photos/07-return.jpg', role: '历史资料照片', alt: '志愿军部队凯旋回国（1958年历史照片）', caption: '志愿军部队凯旋回国（1958年·历史资料照片）', artist: '韓荣志（1958年春）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chinese_troops_leaving_Korea.jpg' },
+        { src: 'assets/photos/07-tower.jpg', role: '实景影像', place: '抗美援朝纪念塔', alt: '抗美援朝纪念塔（辽宁丹东）', caption: '抗美援朝纪念塔（辽宁丹东）', artist: '红烧腰果', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Memorial_Tower_to_Resist_U.S._Aggression_and_Aid_Korea.jpg' }
+      ],
+      film: { start: 69, end: 80, year: '1950—1953', title: '卫国', caption: '雄赳赳，气昂昂，保家卫国，打出新中国的国威军威。' }
+    },
+    {
+      id: 'n8',
+      no: '08',
+      year: '2012—2022',
+      dateLabel: '2012—2022',
+      tag: '新时代强军',
+      title: '强军兴军 迈向一流',
+      text: '党的十八大以来，党中央、中央军委领导推进新时代强军事业，确立党在新时代的强军目标——建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队。2020年，党中央提出确保2027年实现建军一百年奋斗目标；2022年，党的二十大重申这一目标。',
+      keywords: ['强军目标', '建军一百年奋斗目标', '世界一流军队'],
+      art: 'xinshidai',
+      photo: {
+        src: 'assets/photos/08-xinshidai.jpg',
+        alt: '中国人民解放军海军辽宁舰航行照',
+        caption: '辽宁舰——中国人民解放军海军第一艘航空母舰',
+        place: '辽宁舰',
+        artist: 'Baycrest',
+        license: 'CC BY-SA 2.5',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/08-xinshidai.jpg', role: '实景影像', place: '辽宁舰', alt: '中国人民解放军海军辽宁舰航行照', caption: '辽宁舰——中国人民解放军海军第一艘航空母舰', artist: 'Baycrest', license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg' },
+        { src: 'assets/photos/08-liaoning2.jpg', role: '实景影像', place: '辽宁舰编队', alt: '辽宁舰编队远海训练（日本防卫省统合幕僚监部公布照片）', caption: '辽宁舰编队远海训练（日本防卫省统合幕僚监部公布影像）', artist: '日本防衛省・統合幕僚監部', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:PLANS_Liaoning_(CV-16)_20210404.jpg' },
+        { src: 'assets/photos/08-j15.jpg', role: '实景影像', place: '辽宁舰', alt: '歼-15舰载战斗机从辽宁舰滑跃起飞', caption: '歼-15舰载战斗机从辽宁舰滑跃起飞（日本防卫省统合幕僚监部公布影像）', artist: '日本防衛省・統合幕僚監部', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Liaoning_(CV-16)_20220511.jpg' },
+        { src: 'assets/photos/08-j20.jpg', role: '实景影像', place: '北京', alt: '庆祝建党100周年空中梯队飞行表演中的歼-20', caption: '庆祝建党100周年空中梯队飞行表演中的歼-20', artist: '維基小霸王', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E5%85%9A%E7%99%BE%E5%B9%B4_%E7%A9%BA%E4%B8%AD%E6%A2%AF%E9%98%9F%E9%A3%9E%E8%A1%8C%E8%A1%A8%E6%BC%94_J-20_1.jpg' }
+      ],
+      film: { start: 80, end: 92, year: '2012—2022', title: '强军', caption: '听党指挥、能打胜仗、作风优良，向世界一流军队迈进。' }
+    },
+    {
+      id: 'n9',
+      no: '09',
+      year: '2027',
+      dateLabel: '2027',
+      tag: '青春接力',
+      title: '建军百年 吾辈接力',
+      text: '2027年，人民军队将迎来建军100周年，如期实现建军一百年奋斗目标。百年征程，接力棒交到我们这一代青年手中。无论是携笔从戎、参军报国，还是在校园里厚植家国情怀，青春都可以与强军同行。',
+      keywords: ['建军一百年奋斗目标', '青春接力', '强国有我'],
+      art: 'jieli',
+      photo: {
+        src: 'assets/photos/09-jieli.jpg',
+        alt: '北京天安门广场人民英雄纪念碑',
+        caption: '人民英雄纪念碑（北京天安门广场）——铭记历史，青春接力',
+        place: '人民英雄纪念碑',
+        artist: 'Yaoleilei',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jinianbei.jpg'
+      },
+      gallery: [
+        { src: 'assets/photos/09-jieli.jpg', role: '实景影像', place: '人民英雄纪念碑', alt: '北京天安门广场人民英雄纪念碑', caption: '人民英雄纪念碑（北京天安门广场）——铭记历史，青春接力', artist: 'Yaoleilei', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jinianbei.jpg' },
+        { src: 'assets/photos/09-pioneers.jpg', role: '实景影像', place: '人民英雄纪念碑', alt: '人民英雄纪念碑前执勤的少先队员', caption: '人民英雄纪念碑前执勤的少先队员——青春接力', artist: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Beijing_China_Tiananmen-Square-Young_Pioneers_of_China-01.jpg' },
+        { src: 'assets/photos/09-square.jpg', role: '实景影像', place: '天安门广场', alt: '天安门广场与人民英雄纪念碑', caption: '天安门广场与人民英雄纪念碑', artist: 'Dan Lundberg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:20160503_China_5680_crop_Beijing_sRGB_(29367734464).jpg' }
+      ],
+      film: { start: 92, end: 100, year: '2027', title: '接力', caption: '建军一百年奋斗目标，召唤我们这一代青年的接力。' }
+    }
+  ],
+
+  /* ============ 真实历史音视频（公有领域 / CC 许可，随工程本地打包） ============ */
+  media: [
+    {
+      node: 'n5', type: 'audio',
+      src: 'assets/media/anthem-1935-pathe.ogg',
+      title: '《义勇军进行曲》1935 年百代原版录音',
+      caption: '1935年，百代公司录制電通公司歌唱隊演唱的《义勇军进行曲》——这首歌后来成为中华人民共和国国歌（真实历史录音，公有领域）',
+      artist: '電通公司歌唱隊 / 百代公司（1935年）',
+      license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:March_of_the_Volunteers_(Pathe_Records_-_1935).ogg',
+      note: '原始录音，未经改动'
+    },
+    {
+      node: 'n5', type: 'video',
+      src: 'assets/media/fengyun-1935.webm', poster: 'assets/media/fengyun-1935-poster.jpg',
+      title: '电影《风云儿女》片段（1935 年）',
+      caption: '1935年电通影片公司电影《风云儿女》片段——《义勇军进行曲》正是这部电影的主题歌（真实历史影像，公有领域）',
+      artist: '电通影片公司（1935年）',
+      license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sons_and_Daughters_in_a_Time_of_Storm.ogv',
+      note: '仅作格式转换（Theora → WebM），画面内容未改动'
+    },
+    {
+      node: 'n8', type: 'video',
+      src: 'assets/media/j20-firstflight.webm', poster: 'assets/media/j20-firstflight-poster.jpg',
+      title: '歼-20 首飞 10 周年纪录短片',
+      caption: '歼-20隐形战斗机首飞10周年纪录短片（真实新闻影像，CC BY 3.0 许可）',
+      artist: '中国新闻网（2021年）',
+      license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/deed.zh',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:2021%E5%B9%B41%E6%9C%889%E6%97%A5_%E6%AD%BC20%E9%A3%9E%E6%9C%BA%E9%A6%96%E9%A3%9E10%E5%91%A8%E5%B9%B4%EF%BC%9A%E5%87%8C%E4%BA%91%E5%86%8D%E5%A5%8B%E9%A3%9E.webm',
+      note: '经降采样压缩（480p WebM），画面内容未改动'
+    }
+  ],
+
+  /* ============ B. 寄语墙种子数据 ============ */
+  seedMessages: [
+    {
+      name: '一名在校大学生',
+      role: '大学生',
+      text: '从课本里的南昌起义，到校园里的国防教育，百年军魂从未走远。愿以吾辈青春，护这盛世山河。',
+      date: '2026-12-16'
+    },
+    {
+      name: '退役大学生士兵 小周',
+      role: '退役大学生士兵',
+      text: '脱下军装，军魂不改。军营教会我的担当，会带到课堂和未来的岗位上。迎接建军100周年，向军旗敬礼！',
+      date: '2026-12-16'
+    },
+    {
+      name: '共青团员 小陈',
+      role: '共青团员',
+      text: '百年恰是风华正茂。愿以青春之我，赴强军之约。',
+      date: '2026-12-15'
+    },
+    {
+      name: '青年教师 王老师',
+      role: '教师',
+      text: '把强军故事讲给更多青年听，让家国情怀在课堂上生根发芽。',
+      date: '2026-12-15'
+    },
+    {
+      name: '大学生 小刘',
+      role: '大学生',
+      text: '军训时站过的军姿，是我离军旗最近的一次。向最可爱的人致敬！',
+      date: '2026-12-14'
+    },
+    {
+      name: '环工学子 小李',
+      role: '大学生',
+      text: '1927—2027，一条路走了整整一百年。下一个百年，接力棒在我们手里。',
+      date: '2026-12-14'
+    }
+  ],
+
+  roles: ['大学生', '共青团员', '退役大学生士兵', '教师', '其他'],
+
+  /* ============ 创作与 AI 说明 ============ */
+  statement: {
+    origin: '本作品为“数智新技艺”赛道交互 H5 作品，由作者独立创意、设计并完成内容编排。所有插画、动画、图表均由原创 SVG / Canvas / CSS 代码实时绘制；历史与实景照片来自 Wikimedia Commons 的公共领域或知识共享（CC）许可作品，已逐张署名并附许可链接（详见 docs/图片来源与授权.md）。全片未使用 AI 图像生成、AI 视频生成或 AI 音乐生成，未使用商业字体与受版权保护的音频素材；背景环境声由 Web Audio 实时合成，字体调用系统开源字体（Noto Serif CJK SC / Noto Sans CJK SC）。',
+    photoNote: '照片仅作等比缩放、完整呈现与叠加文字展示（影像与长卷主图不裁切人物肖像），音视频仅作格式转码与压缩，均未改变原始内容；作者与许可信息随素材标注，相关素材继续遵循其原有许可。',
+    ai: [
+      '人工智能（AI）辅助编程：开发阶段使用 AI 编程助手辅助编写与调试部分 HTML/CSS/JavaScript 代码，全部代码经作者审阅、测试并定稿。',
+      '人工智能（AI）辅助文案：资料梳理与文案打磨阶段，使用 AI 辅助归纳公开史料时间线、润色语句；全部史实、年份、政治表述均由作者对照党的十九大报告、党的二十大报告及中国政府网、国防部公开发布内容逐条核对后定稿。',
+      '未使用 AI 生成图片、音频、视频；作品主体创意、结构设计、视觉风格、交互方案与内容取舍均由作者完成。'
+    ],
+    label: '依据《人工智能生成合成内容标识办法》（国信办通字〔2025〕2号）及强制性国家标准 GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》，本作品设置显式标识（首屏提示、页面底部、影片起始画面与播放周边、寄语海报、说明弹层）和隐式标识（HTML 元数据、aigc-content.json、海报 PNG 的 tEXt/AIGC 元数据字段），并在提交材料中同步填报《人工智能应用说明》，留存创作过程记录备查。',
+    symbolNote: '涉及的国家标志：五星红旗按《中华人民共和国国旗法》及国家标准规定的 30×20 网格制法绘制（长宽比 3:2，大星外接圆半径 3、小星半径 1，小星各有一角尖正对大星中心，红色 #EE1C25、黄色 #FFFF00），平面无变形、不作商业用途；作品未仿制、变形或不当使用军旗、军徽、国徽等标志（天安门实景照片中的国徽为原照片组成部分）。',
+    sources: [
+      '《决胜全面建成小康社会 夺取新时代中国特色社会主义伟大胜利——在中国共产党第十九次全国代表大会上的报告》',
+      '《高举中国特色社会主义伟大旗帜 为全面建设社会主义现代化国家而团结奋斗——在中国共产党第二十次全国代表大会上的报告》',
+      '中国政府网、中华人民共和国国防部、中国军网公开报道与史料'
+    ]
+  }
+};

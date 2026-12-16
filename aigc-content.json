@@ -1,0 +1,12 @@
+{
+  "AIGC": {
+    "Label": "1",
+    "ContentProducer": "ChinaVictory H5 Author",
+    "ProduceID": "CV-H5-1927-2027-20261216",
+    "ReservedCode1": "AI-assisted code and copy editing; no AI-generated images/audio/video",
+    "ContentPropagator": "",
+    "PropagateID": "",
+    "ReservedCode2": ""
+  },
+  "notes": "本作品为原创代码交互 H5，含人工智能辅助编程与文案润色内容；未使用 AI 生成图片、音频、视频。显式标识位置：首屏提示、页面底部、影片起始画面与播放周边、寄语海报底部、作品内说明弹层。"
+}

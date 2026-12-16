@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0608">
+  <title>一条路，走到百年 · 1927—2027</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="中国人民解放军建军100周年主题交互作品：交互长卷《一条路，走到百年》、百秒动态影像《百秒百年》与青春寄语墙。">
+  <meta name="ai-content-declaration" content="本作品含人工智能辅助创作内容（AI辅助编程、文案润色）；未使用AI生成图片、音频、视频。">
+  <meta name="AIGC" content='{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}'>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 开场加载 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-star">★</span>
+      <span class="loader-years">1927 — 2027</span>
+      <span class="loader-line"><i></i></span>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#hero" aria-label="回到首页">1927—2027</a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="#scroll">长卷</a>
+      <a href="#film">影像</a>
+      <a href="#wall">寄语</a>
+      <button type="button" id="btnStatement">说明</button>
+    </nav>
+    <div class="top-progress" aria-hidden="true"><span id="topProgress"></span></div>
+  </header>
+
+  <main>
+    <!-- ============ 封面 ============ -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow">中国人民解放军建军100周年主题作品</p>
+        <div class="hero-years" aria-hidden="true"><span>1927</span><i></i><span>2027</span></div>
+        <h1 class="hero-title">
+          <span class="line1">一条路</span>
+          <span class="line2">走到百年</span>
+        </h1>
+        <p class="hero-sub">从南昌城头的一声枪响，到建军一百年的奋斗目标</p>
+        <div class="hero-tags">
+          <span>交互长卷</span>
+          <span>百秒影像</span>
+          <span>青春寄语</span>
+        </div>
+        <p class="hero-hint">轻触屏幕，点亮星火</p>
+        <p class="hero-ai-label">人工智能生成合成内容标识：本作品含 AI 辅助创作内容（代码辅助、文字润色）</p>
+        <a class="scroll-cue" href="#scroll">
+          <span>向下滚动，点亮百年</span>
+          <i></i>
+        </a>
+      </div>
+      <div class="hero-foot">数智新技艺 · 交互 H5 作品</div>
+    </section>
+
+    <!-- ============ 卷一 · 交互长卷 ============ -->
+    <section class="section scroll-section" id="scroll">
+      <div class="section-head reveal">
+        <p class="kicker">卷 一 · 交 互 长 卷</p>
+        <h2>一条路，走到百年</h2>
+        <p class="section-desc">九个历史坐标，一条走了百年的路。向下滚动，让每一个坐标依次点亮；也可以点击年份直接前往，或点击“点亮坐标”为这段历史点亮一盏星火。</p>
+        <div class="section-stats">
+          <div><b>100</b><span>年风雨征程</span></div>
+          <div><b>9</b><span>个历史坐标</span></div>
+          <div><b>37</b><span>张真实史料影像</span></div>
+          <div><b id="litCount">0</b><span>已点亮坐标</span></div>
+        </div>
+      </div>
+
+      <div class="scroll-layout">
+        <aside class="rail" aria-label="百年时间轴导航">
+          <div class="rail-track"><span id="railProgress"></span></div>
+          <ul id="railList"></ul>
+        </aside>
+        <div class="nodes" id="nodes"></div>
+      </div>
+
+      <div class="scroll-end reveal">
+        <p>走完这条长卷，听听这一百年的回声。</p>
+        <a class="btn btn-gold" href="#film">观看《百秒百年》</a>
+      </div>
+    </section>
+
+    <!-- ============ 卷二 · 百秒百年 ============ -->
+    <section class="section film-section" id="film">
+      <div class="section-head reveal">
+        <p class="kicker">卷 二 · 百 秒 百 年</p>
+        <h2>《百秒百年》</h2>
+        <p class="section-desc">100 秒、9 个篇章，从 1927 走到 2027。整段影像由 37 张真实史料照片连续缓推、交叉淡入构成（逐张署名）；配乐由 Web Audio 实时合成。</p>
+      </div>
+
+      <div class="film-shell reveal">
+        <div class="film-stage" id="filmStage">
+          <canvas id="filmCanvas" aria-label="百秒百年动态影像"></canvas>
+          <div class="film-badge"><span class="badge-long">人工智能生成合成内容标识 · 本作品含 AI 辅助创作内容<span class="badge-extra">（代码辅助、文字润色）</span></span><span class="badge-short">人工智能生成合成内容标识 · 含AI辅助创作</span></div>
+          <div class="film-subtitle" id="filmSubtitle" aria-live="polite"></div>
+          <div class="film-feedback" id="filmFeedback" aria-hidden="true"></div>
+          <button class="film-bigplay" id="filmBigPlay" type="button">▶ 播放《百秒百年》</button>
+        </div>
+        <p class="film-badge-mobile">人工智能生成合成内容标识 · 本作品含 AI 辅助创作内容（代码辅助、文字润色）；未使用 AI 生成图片/音频/视频</p>
+
+        <div class="film-controls">
+          <button class="film-btn" id="filmPlay" type="button" aria-label="播放或暂停">▶ 播放</button>
+          <div class="film-track" id="filmTrack" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="film-fill" id="filmFill"></div>
+            <div class="film-marks" id="filmMarks"></div>
+            <div class="film-tip" id="filmTip" aria-hidden="true"></div>
+          </div>
+          <span class="film-time" id="filmTime">00:00 / 01:40</span>
+          <button class="film-btn" id="filmMute" type="button">声音：开</button>
+          <button class="film-btn" id="filmFull" type="button">全屏</button>
+        </div>
+        <p class="film-shortcuts">点击画面播放 / 暂停 · 空格 播放/暂停 · ← / → 快退快进 2 秒 · 双击画面全屏</p>
+
+        <div class="film-chapters" id="filmChapters" aria-label="篇章导航"></div>
+      </div>
+    </section>
+
+    <!-- ============ 卷三 · 青春寄语墙 ============ -->
+    <section class="section wall-section" id="wall">
+      <div class="section-head reveal">
+        <p class="kicker">卷 三 · 青 春 寄 语</p>
+        <h2>把青春写进强军答卷</h2>
+        <p class="section-desc">写下你想对人民军队说的话，让青春与百年同框。寄语保存在你的浏览器本地；写下寄语后可以生成专属海报保存分享。</p>
+      </div>
+
+      <div class="wall-layout reveal">
+        <form class="wish-form" id="wishForm" novalidate>
+          <div class="field">
+            <label for="wishName">昵称</label>
+            <input id="wishName" name="name" type="text" maxlength="12" autocomplete="nickname" placeholder="如：大学生 小张">
+          </div>
+          <div class="field">
+            <label for="wishRole">身份</label>
+            <select id="wishRole" name="role"></select>
+          </div>
+          <div class="field">
+            <label for="wishText">寄语 <span class="counter" id="wishCount">0 / 80</span></label>
+            <textarea id="wishText" name="text" rows="4" maxlength="80" placeholder="写给人民军队的一句话（10—80 字）"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-red" type="submit" id="wishSubmit">上墙</button>
+            <button class="btn btn-ghost" type="button" id="wishPoster">生成寄语海报</button>
+          </div>
+          <p class="form-hint" id="wishHint" role="alert"></p>
+        </form>
+
+        <div class="wall-side">
+          <div class="wall-head">
+            <span class="wall-title">寄语墙</span>
+            <span class="wall-total" id="wishTotal">0 条寄语</span>
+          </div>
+          <div class="wall-tabs" id="wallTabs" role="tablist" aria-label="寄语筛选">
+            <button type="button" role="tab" data-filter="all" aria-selected="true" class="is-active">全部</button>
+            <button type="button" role="tab" data-filter="hot" aria-selected="false">热门</button>
+            <button type="button" role="tab" data-filter="mine" aria-selected="false">我的</button>
+          </div>
+          <div class="wall-grid" id="wallGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">1927—2027 · 一条路，走到百年</div>
+    <p class="ai-label">人工智能生成合成内容标识：本作品含 AI 辅助创作的代码与文字润色内容，未使用 AI 生成图片、音频、视频。</p>
+    <p class="foot-meta">中国人民解放军建军100周年主题交互作品 · 数智新技艺赛道</p>
+    <p><button class="foot-link" id="btnStatementFoot" type="button">查看创作说明与人工智能标识说明</button></p>
+  </footer>
+
+  <!-- 创作说明 / 人工智能生成合成内容标识 弹层 -->
+  <div class="modal" id="statementModal" hidden>
+    <div class="modal-mask" data-close="statement"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="stmtTitle">
+      <button class="modal-close" type="button" data-close="statement" aria-label="关闭">×</button>
+      <h3 id="stmtTitle">创作说明 · 人工智能生成合成内容标识</h3>
+      <div id="statementBody"></div>
+    </div>
+  </div>
+
+  <!-- 寄语海报预览弹层 -->
+  <div class="modal" id="posterModal" hidden>
+    <div class="modal-mask" data-close="poster"></div>
+    <div class="modal-card poster-card" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+      <button class="modal-close" type="button" data-close="poster" aria-label="关闭">×</button>
+      <h3 id="posterTitle">我的青春寄语海报</h3>
+      <div class="poster-preview"><img id="posterImg" alt="青春寄语海报预览"></div>
+      <p class="poster-tip">手机端可长按图片保存；电脑端点击下方按钮下载。</p>
+      <div class="form-actions poster-actions">
+        <a class="btn btn-gold" id="posterDownload" download="青春寄语.png" href="#">下载海报 PNG</a>
+        <button class="btn btn-ghost" type="button" data-close="poster">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="posterCanvas" width="1080" height="1440" hidden></canvas>
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="application/json" id="aigc-metadata">
+  {"AIGC":{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}}
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/wall.js"></script>
+  <script src="js/film.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
