@@ -840,17 +840,6 @@
       });
       txt.appendChild(shareBtn);
 
-      /* 百年问答独立入口：任何时候都可重答，不影响点亮状态 */
-      const quizBtn = document.createElement('button');
-      quizBtn.type = 'button';
-      quizBtn.className = 'node-share node-quiz';
-      quizBtn.textContent = '❓ 百年问答';
-      quizBtn.title = '答一道关于这个历史坐标的题目';
-      quizBtn.addEventListener('click', function () {
-        if (window.CV_QUIZ) window.CV_QUIZ.ask(n, function () {}, true);
-      });
-      txt.appendChild(quizBtn);
-
       /* 真实历史音视频卡片（公有领域 / CC 许可） */
       const mediaItems = (window.CV_DATA.media || []).filter(function (m) { return m.node === n.id; });
       if (mediaItems.length) art.classList.add('has-media');
