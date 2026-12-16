@@ -1037,11 +1037,14 @@
       if (!t || t === audio) return;
       if (t.tagName === 'AUDIO' || t.tagName === 'VIDEO') holdForMedia();
     }, true);
-    document.addEventListener('ended', function (e) {
+    /* 历史音视频暂停、停止或播完后，自动恢复背景音乐 */
+    const onOtherStopped = function (e) {
       const t = e.target;
       if (!t || t === audio) return;
       if (t.tagName === 'AUDIO' || t.tagName === 'VIDEO') resumeLater();
-    }, true);
+    };
+    document.addEventListener('pause', onOtherStopped, true);
+    document.addEventListener('ended', onOtherStopped, true);
     document.addEventListener('cv:filmstart', holdForMedia);
     document.addEventListener('cv:filmstop', resumeLater);
     document.addEventListener('visibilitychange', function () {
