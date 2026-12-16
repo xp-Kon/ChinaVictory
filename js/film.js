@@ -11,6 +11,7 @@
   let time = 0, playing = false, ended = false, muted = false, rafId = 0, lastTs = 0;
   let curChapter = -1;
   let audio = null, dragging = false, uiLast = 0, lastAudioSync = 0;
+  const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const els = {};
 
@@ -134,29 +135,34 @@
     c.restore();
   }
 
-  /* ---------- 史料照片蒙太奇（Wikimedia Commons 公共领域 / CC 许可，逐张署名） ---------- */
+  /* ---------- 史料照片蒙太奇（Wikimedia Commons 公共领域 / CC 许可，逐张署名） ----------
+     按篇章惰性加载：仅加载当前/前后篇章所需照片，首屏不预拉全部 51 张 */
   let photoSets = [];
 
   function preloadPhotos() {
     const nodes = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
     photoSets = nodes.map(function (n) {
       const items = (n.gallery && n.gallery.length ? n.gallery : (n.photo ? [n.photo] : []));
-      return items.map(function (it) {
-        const img = new Image();
-        img.decoding = 'async';
-        /* 图片异步加载完成后重绘当前帧，避免初始画面黑屏 */
-        img.addEventListener('load', function () {
-          if (!playing && canvas && ctx) draw(time);
-        });
-        img.src = it.src;
-        return { img: img, meta: it };
-      });
+      return items.map(function (it) { return { meta: it, img: null }; });
     });
   }
 
+  function ensurePhoto(set, i) {
+    const it = set && set[i];
+    if (!it || it.img) return;
+    const img = new Image();
+    img.decoding = 'async';
+    /* 图片异步加载完成后重绘当前帧，避免初始画面黑屏 */
+    img.addEventListener('load', function () {
+      if (canvas && ctx) draw(time);
+    });
+    it.img = img;
+    img.src = it.meta.src;
+  }
+
   function drawPhotoKB(c, item, zoomP, panDir, alpha) {
-    const img = item.img, meta = item.meta;
-    if (!img.complete || !img.naturalWidth) return;
+    const img = item && item.img, meta = item && item.meta;
+    if (!img || !img.complete || !img.naturalWidth) return;
     const iw = img.naturalWidth, ih = img.naturalHeight;
     c.save();
     c.globalAlpha = alpha;
@@ -218,14 +224,91 @@
     const set = photoSets[idx] || [];
     if (!set.length) return;
     const seg = dur / set.length;
-    const cross = Math.min(0.8, seg * 0.5);
     const cur = Math.min(Math.floor(localSec / seg), set.length - 1);
+    /* 惰性加载：当前张、前一张（交叉淡入需要）与下一张提前预载 */
+    ensurePhoto(set, cur);
+    if (cur > 0) ensurePhoto(set, cur - 1);
+    if (cur + 1 < set.length) ensurePhoto(set, cur + 1);
+    const cross = Math.min(0.8, seg * 0.5);
     const segT = localSec - cur * seg;
     const fadeIn = cur === 0 ? 1 : clamp(segT / cross, 0, 1);
     if (cur > 0 && fadeIn < 1) {
       drawPhotoKB(c, set[cur - 1], 1, cur % 2 ? 1 : -1, 1 - fadeIn);
     }
     drawPhotoKB(c, set[cur], clamp(segT / Math.max(seg - cross, 0.01), 0, 1), cur % 2 ? -1 : 1, fadeIn);
+  }
+
+  /* ---------- 年代质感层：胶片颗粒、偶发划痕与篇章印章（纯氛围与文字排版） ---------- */
+  const grainTiles = (function () {
+    const tiles = [];
+    try {
+      for (let k = 0; k < 4; k++) {
+        const c = document.createElement('canvas');
+        c.width = 160; c.height = 90;
+        const g = c.getContext('2d');
+        const id = g.createImageData(160, 90);
+        for (let i = 0; i < id.data.length; i += 4) {
+          const v = Math.floor(Math.random() * 255);
+          id.data[i] = id.data[i + 1] = id.data[i + 2] = v;
+          id.data[i + 3] = 255;
+        }
+        g.putImageData(id, 0, 0);
+        tiles.push(c);
+      }
+    } catch (e) {}
+    return tiles;
+  })();
+
+  function drawGrainAndScratch(c, t) {
+    if (REDUCE || !grainTiles.length) return;
+    const tile = grainTiles[Math.floor(t * 12) % grainTiles.length];
+    c.save();
+    c.globalAlpha = 0.045;
+    for (let gy = 0; gy < H; gy += 90) {
+      for (let gx = 0; gx < W; gx += 160) {
+        c.drawImage(tile, gx, gy);
+      }
+    }
+    c.restore();
+    if (Math.random() < 0.09) {
+      c.save();
+      c.globalAlpha = 0.05 + Math.random() * 0.04;
+      c.fillStyle = Math.random() > 0.5 ? '#f6efe2' : '#0a0508';
+      const x = Math.random() * W;
+      c.fillRect(x, 0, 1 + Math.random(), H);
+      c.restore();
+    }
+  }
+
+  function drawSeal(c, ch, alpha, zoom) {
+    c.save();
+    c.globalAlpha = alpha * 0.92;
+    c.translate(1052, 340);
+    c.rotate(-0.09);
+    c.scale(zoom, zoom);
+    c.fillStyle = 'rgba(158,18,34,0.88)';
+    c.strokeStyle = 'rgba(232,195,106,0.85)';
+    c.lineWidth = 4;
+    c.beginPath();
+    const s = 128, r = 10;
+    c.moveTo(-s / 2 + r, -s / 2);
+    c.lineTo(s / 2 - r, -s / 2); c.quadraticCurveTo(s / 2, -s / 2, s / 2, -s / 2 + r);
+    c.lineTo(s / 2, s / 2 - r); c.quadraticCurveTo(s / 2, s / 2, s / 2 - r, s / 2);
+    c.lineTo(-s / 2 + r, s / 2); c.quadraticCurveTo(-s / 2, s / 2, -s / 2, s / 2 - r);
+    c.lineTo(-s / 2, -s / 2 + r); c.quadraticCurveTo(-s / 2, -s / 2, -s / 2 + r, -s / 2);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.fillStyle = '#fff3df';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 46px "Noto Serif CJK SC", "Songti SC", serif';
+    const chars = (ch.title || '').split('');
+    if (chars.length >= 2) {
+      c.fillText(chars[0], 0, -26);
+      c.fillText(chars[1], 0, 30);
+    } else {
+      c.fillText(ch.title, 0, 0);
+    }
+    c.restore();
   }
 
   function draw(t) {
@@ -255,8 +338,18 @@
     // 真实史料照片蒙太奇（全篇章驱动）
     drawMontage(ctx, idx, localSec, dur);
 
-    // 暗角
-    const vg = ctx.createRadialGradient(640, 360, 230, 640, 360, 780);
+    // 年代质感：胶片颗粒与偶发划痕
+    drawGrainAndScratch(ctx, t);
+
+    // 篇章印章转场
+    if (localSec < 1.5 && !REDUCE) {
+      const sp = localSec / 1.5;
+      const aIn = clamp(sp / 0.22, 0, 1) * (sp > 0.8 ? clamp((1 - sp) / 0.2, 0, 1) : 1);
+      if (aIn > 0) drawSeal(ctx, ch, aIn, 1 + (1 - easeOut(clamp(sp / 0.3, 0, 1))) * 0.45);
+    }
+
+    // 暗角（呼吸感）
+    const vg = ctx.createRadialGradient(640, 360, 230 + (REDUCE ? 0 : Math.sin(t * 0.6) * 12), 640, 360, 780);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, 'rgba(0,0,0,0.46)');
     ctx.fillStyle = vg;
@@ -369,6 +462,8 @@
     if (!els.play) return;
     els.play.textContent = playing ? '⏸ 暂停' : '▶ 播放';
     els.bigplay.classList.toggle('is-hidden', playing);
+    if (els.peek) els.peek.classList.toggle('is-hidden', playing);
+    if (els.endcard) els.endcard.classList.toggle('is-hidden', !ended);
     if (!playing) {
       els.bigplay.textContent = ended ? '↻ 重播《百秒百年》' : (time > 0.05 ? '▶ 继续播放' : '▶ 播放《百秒百年》');
     }
@@ -592,6 +687,173 @@
     });
   }
 
+  /* ---------- 暂停时查看本帧史料 ---------- */
+  function openCurrentPhoto() {
+    const idx = chapterIndex(time);
+    const ch = chapters[idx];
+    const set = photoSets[idx] || [];
+    if (!ch || !set.length) return;
+    const seg = (ch.end - ch.start) / set.length;
+    const cur = Math.min(Math.floor((time - ch.start) / seg), set.length - 1);
+    const it = set[cur];
+    if (!it || !it.img || !it.img.complete) {
+      if (window.CV_TOAST) window.CV_TOAST('本帧史料正在加载，请稍候再试');
+      return;
+    }
+    if (window.CV_LIGHTBOX) window.CV_LIGHTBOX.open([it.meta], 0);
+  }
+
+  /* ---------- 观影纪念卡 ---------- */
+  function endStar(ctx, cx, cy, R, r) {
+    const rot = -Math.PI / 2;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 === 0 ? R : r;
+      const a = rot + (i * Math.PI) / 5;
+      const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function endWrap(ctx, text, maxWidth) {
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < text.length; i++) {
+      const test = line + text[i];
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = text[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawEndCard(canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1350;
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#2e0a13'); bg.addColorStop(0.55, '#180810'); bg.addColorStop(1, '#0c0508');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, 280, 10, W / 2, 280, 620);
+    glow.addColorStop(0, 'rgba(232,195,106,0.26)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(232,195,106,0.7)'; ctx.lineWidth = 3; ctx.strokeRect(44, 44, W - 88, H - 88);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#e8c36a';
+    ctx.font = '500 30px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('1 9 2 7   —   2 0 2 7', W / 2, 136);
+    ctx.save();
+    ctx.shadowColor = 'rgba(232,195,106,0.85)'; ctx.shadowBlur = 36;
+    ctx.fillStyle = '#efcf82'; endStar(ctx, W / 2, 216, 44, 17.6); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    const tg = ctx.createLinearGradient(220, 0, 860, 0);
+    tg.addColorStop(0, '#fff5df'); tg.addColorStop(0.5, '#f1d488'); tg.addColorStop(1, '#d2a55a');
+    ctx.fillStyle = tg;
+    ctx.font = '900 84px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillText('《百秒百年》观影纪念', W / 2, 330);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(245,239,226,0.9)';
+    ctx.font = '400 32px "Noto Serif CJK SC", "Songti SC", serif';
+    endWrap(ctx, '你已随这 100 秒的百年之路，从南昌城头走到 2027 年的青春接力。', 800).forEach(function (ln, i) {
+      ctx.fillText(ln, W / 2, 420 + i * 50);
+    });
+    // 九个篇章
+    const chaptersList = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
+    ctx.font = '500 28px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    chaptersList.forEach(function (n, i) {
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = 190 + col * 250, y = 560 + row * 92;
+      ctx.fillStyle = 'rgba(232,195,106,0.9)';
+      ctx.fillText(n.film.year, x, y);
+      ctx.fillStyle = 'rgba(245,239,226,0.85)';
+      ctx.font = '400 24px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+      ctx.fillText(n.film.title, x, y + 40);
+      ctx.font = '500 28px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    });
+    const d = new Date();
+    ctx.fillStyle = 'rgba(245,239,226,0.55)';
+    ctx.font = '400 26px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText(d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · 一条路，走到百年', W / 2, 940);
+    // AI 标识
+    ctx.save();
+    ctx.fillStyle = 'rgba(8,4,6,0.4)';
+    ctx.strokeStyle = 'rgba(232,195,106,0.42)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    const bx = 110, by = 1180, bw = 860, bh = 98, rr = 18;
+    ctx.moveTo(bx + rr, by); ctx.lineTo(bx + bw - rr, by);
+    ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + rr);
+    ctx.lineTo(bx + bw, by + bh - rr); ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - rr, by + bh);
+    ctx.lineTo(bx + rr, by + bh); ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - rr);
+    ctx.lineTo(bx, by + rr); ctx.quadraticCurveTo(bx, by, bx + rr, by);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f6e3b4';
+    ctx.font = '600 54px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('本作品含人工智能辅助创作内容', W / 2, by + 49);
+    ctx.restore();
+  }
+
+  function openEndCard() {
+    let modal = document.getElementById('endcardModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'modal poster-modal';
+      modal.id = 'endcardModal';
+      modal.hidden = true;
+      const mask = document.createElement('div');
+      mask.className = 'modal-mask';
+      mask.addEventListener('click', function () { window.CV_MODAL.close('endcardModal'); });
+      const card = document.createElement('div');
+      card.className = 'modal-card poster-card';
+      const close = document.createElement('button');
+      close.className = 'modal-close'; close.type = 'button';
+      close.setAttribute('aria-label', '关闭'); close.textContent = '×';
+      close.addEventListener('click', function () { window.CV_MODAL.close('endcardModal'); });
+      const h = document.createElement('h3'); h.textContent = '观影纪念卡';
+      const prev = document.createElement('div'); prev.className = 'poster-preview';
+      const img = document.createElement('img'); img.id = 'endcardImg'; img.alt = '百秒百年观影纪念卡';
+      prev.appendChild(img);
+      const tip = document.createElement('p'); tip.className = 'poster-tip'; tip.textContent = '手机端可长按图片保存；电脑端点击下方按钮下载。';
+      const actions = document.createElement('div'); actions.className = 'form-actions poster-actions';
+      const dl = document.createElement('a'); dl.className = 'btn btn-gold'; dl.id = 'endcardDownload';
+      dl.setAttribute('download', '百秒百年观影纪念卡.png'); dl.href = '#'; dl.textContent = '下载纪念卡 PNG';
+      const back = document.createElement('button'); back.type = 'button'; back.className = 'btn btn-ghost';
+      back.textContent = '返回'; back.addEventListener('click', function () { window.CV_MODAL.close('endcardModal'); });
+      actions.appendChild(dl); actions.appendChild(back);
+      card.appendChild(close); card.appendChild(h); card.appendChild(prev); card.appendChild(tip); card.appendChild(actions);
+      modal.appendChild(mask); modal.appendChild(card);
+      document.body.appendChild(modal);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1350;
+    drawEndCard(canvas);
+    const url = window.CV_WALL && window.CV_WALL.exportPng
+      ? window.CV_WALL.exportPng(canvas)
+      : canvas.toDataURL('image/png');
+    document.getElementById('endcardImg').src = url;
+    document.getElementById('endcardDownload').href = url;
+    window.CV_MODAL.open('endcardModal');
+  }
+
+  /* ---------- 进度条波形（离线预计算 JSON，不使用 Web Audio） ---------- */
+  let waveData = null;
+  function drawWave() {
+    if (!els.wave || !waveData || !els.track) return;
+    const w = els.track.clientWidth, h = els.track.clientHeight;
+    if (!w || !h) return;
+    els.wave.width = Math.round(w * Math.min(window.devicePixelRatio || 1, 2));
+    els.wave.height = Math.round(h * Math.min(window.devicePixelRatio || 1, 2));
+    const c = els.wave.getContext('2d');
+    const dw = els.wave.width / waveData.length;
+    c.clearRect(0, 0, els.wave.width, els.wave.height);
+    c.fillStyle = 'rgba(232,195,106,0.55)';
+    waveData.forEach(function (v, i) {
+      const bh = Math.max(2, v * (els.wave.height - 4));
+      c.fillRect(i * dw, (els.wave.height - bh) / 2, Math.max(1, dw * 0.72), bh);
+    });
+  }
+
   function init() {
     canvas = document.getElementById('filmCanvas');
     els.stage = document.getElementById('filmStage');
@@ -608,8 +870,19 @@
     els.full = document.getElementById('filmFull');
     els.feedback = document.getElementById('filmFeedback');
     els.tip = document.getElementById('filmTip');
+    els.wave = document.getElementById('filmWave');
+    els.peek = document.getElementById('filmPeek');
+    els.endcard = document.getElementById('filmEndCard');
     els.chaptersWrap = document.getElementById('filmChapters');
     if (!canvas || !els.track) return;
+    /* 加载离线预计算的配乐波形（失败时静默降级，不影响播放） */
+    if (window.fetch) {
+      fetch('assets/media/film-wave.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && Array.isArray(d.v)) { waveData = d.v; drawWave(); }
+      }).catch(function () {});
+    }
+    if (els.peek) els.peek.addEventListener('click', function (e) { e.stopPropagation(); openCurrentPhoto(); });
+    if (els.endcard) els.endcard.addEventListener('click', function (e) { e.stopPropagation(); openEndCard(); });
     audio = document.getElementById('filmAudio');
     if (audio) {
       audio.preload = 'auto';
@@ -675,9 +948,10 @@
     });
 
     if (window.ResizeObserver) {
-      new ResizeObserver(function () { resize(); }).observe(stage);
+      new ResizeObserver(function () { resize(); drawWave(); }).observe(stage);
+      new ResizeObserver(function () { drawWave(); }).observe(els.track);
     } else {
-      window.addEventListener('resize', resize);
+      window.addEventListener('resize', function () { resize(); drawWave(); });
     }
     document.addEventListener('fullscreenchange', function () {
       if (!document.fullscreenElement && els.full) els.full.textContent = '全屏';
@@ -718,6 +992,23 @@
       if (document.hidden && playing) pause();
     });
 
+    /* 深链：#film@1935 / #film@03 直接定位到对应篇章开始播放 */
+    if (/^#film@/.test(location.hash)) {
+      const key = decodeURIComponent(location.hash.slice(6));
+      let target = -1;
+      chapters.forEach(function (ch, i) {
+        if (String(ch.year).indexOf(key) >= 0 || String(i + 1) === key || ch.title === key) target = i;
+      });
+      if (target >= 0) {
+        setTimeout(function () {
+          seek(chapters[target].start + 0.02);
+          play();
+          const el = document.getElementById('film');
+          if (el) el.scrollIntoView({ block: 'start' });
+        }, 380);
+      }
+    }
+
   }
 
   function getState() {
@@ -733,7 +1024,10 @@
       audioMuted: audio ? audio.muted : false,
       masterGain: audio ? (audio.muted ? 0 : audio.volume) : 0,
       audioLevel: audio && !audio.paused && !audio.muted ? 1 : 0,
-      photos: photoSets.map(function (set) { return set.length > 0 && set.every(function (it) { return it.img.complete && it.img.naturalWidth > 0; }); })
+      photos: photoSets.map(function (set) {
+        const loaded = set.filter(function (it) { return it.img && it.img.complete && it.img.naturalWidth > 0; }).length;
+        return { total: set.length, loaded: loaded };
+      })
     };
   }
 

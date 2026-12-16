@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#0a0608">
   <title>一条路，走到百年 · 1927—2027</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="中国人民解放军建军100周年主题交互作品：交互长卷《一条路，走到百年》、百秒动态影像《百秒百年》与青春寄语墙。">
   <meta name="ai-content-declaration" content="本作品含人工智能辅助创作内容（AI辅助编程、文案润色）；未使用AI生成图片、音频、视频。">
   <meta name="AIGC" content='{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}'>
@@ -70,8 +74,8 @@
         <p class="section-desc">十三个历史坐标，一条走了百年的路。向下滚动，让每一个坐标依次点亮；也可以点击年份直接前往，或点击“点亮坐标”为这段历史点亮一盏星火。</p>
         <div class="section-stats">
           <div><b>100</b><span>年风雨征程</span></div>
-          <div><b>12</b><span>个历史坐标</span></div>
-          <div><b>50</b><span>张真实史料影像</span></div>
+          <div><b id="statNodes">13</b><span>个历史坐标</span></div>
+          <div><b id="statPhotos">66</b><span>张真实史料影像</span></div>
           <div><b id="litCount">0</b><span>已点亮坐标</span></div>
         </div>
       </div>
@@ -85,8 +89,20 @@
       </div>
 
       <div class="scroll-end reveal">
-        <p>走完这条长卷，听听这一百年的回声。</p>
+        <div class="birthmap" id="birthmap">
+          <p class="birthmap-kicker">我 的 百 年 坐 标</p>
+          <h3>你出生那年，人民军队走到了哪一步？</h3>
+          <p class="birthmap-desc">输入你的出生年份，在百年时间轴上定位属于你的坐标，看看那一年长卷走到了哪个历史节点。</p>
+          <div class="birthmap-form">
+            <input id="birthYear" type="number" min="1927" max="2027" inputmode="numeric" placeholder="如 1999" aria-label="出生年份">
+            <button class="btn btn-gold" id="birthGo" type="button">定位我的坐标</button>
+          </div>
+          <div class="birthmap-axis" id="birthAxis" aria-hidden="true"></div>
+          <div class="birthmap-result" id="birthResult" hidden></div>
+        </div>
+        <p class="scroll-end-line">走完这条长卷，听听这一百年的回声。</p>
         <a class="btn btn-gold" href="#film">观看《百秒百年》</a>
+        <button class="btn btn-ghost cert-btn" id="btnCert" type="button" hidden>★ 领取“百年同行者”证书</button>
       </div>
     </section>
 
@@ -102,6 +118,8 @@
         <div class="film-stage" id="filmStage">
           <canvas id="filmCanvas" aria-label="百秒百年动态影像"></canvas>
           <div class="film-badge"><span class="badge-long">人工智能生成合成内容标识 · 本作品含 AI 辅助创作内容<span class="badge-extra">（代码辅助、文字润色）</span></span><span class="badge-short">人工智能生成合成内容标识 · 含AI辅助创作</span></div>
+          <button class="film-peek" id="filmPeek" type="button">🔍 查看本帧史料</button>
+          <button class="film-endcard" id="filmEndCard" type="button">纪念卡</button>
           <div class="film-subtitle" id="filmSubtitle" aria-live="polite"></div>
           <div class="film-feedback" id="filmFeedback" aria-hidden="true"></div>
           <button class="film-bigplay" id="filmBigPlay" type="button">▶ 播放《百秒百年》</button>
@@ -111,6 +129,7 @@
         <div class="film-controls">
           <button class="film-btn" id="filmPlay" type="button" aria-label="播放或暂停">▶ 播放</button>
           <div class="film-track" id="filmTrack" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <canvas class="film-wave" id="filmWave" aria-hidden="true"></canvas>
             <div class="film-fill" id="filmFill"></div>
             <div class="film-marks" id="filmMarks"></div>
             <div class="film-tip" id="filmTip" aria-hidden="true"></div>
@@ -119,7 +138,7 @@
           <button class="film-btn" id="filmMute" type="button">声音：开</button>
           <button class="film-btn" id="filmFull" type="button">全屏</button>
         </div>
-        <p class="film-shortcuts">点击画面播放 / 暂停 · 空格 播放/暂停 · ← / → 快退快进 2 秒 · 双击画面全屏</p>
+        <p class="film-shortcuts">点击画面播放 / 暂停 · 空格 播放/暂停 · ← / → 快退快进 2 秒 · 双击画面全屏 · 暂停时点击“查看本帧史料”可放大并查看署名</p>
 
         <div class="film-chapters" id="filmChapters" aria-label="篇章导航"></div>
       </div>
@@ -147,6 +166,15 @@
             <label for="wishText">寄语 <span class="counter" id="wishCount">0 / 80</span></label>
             <textarea id="wishText" name="text" rows="4" maxlength="80" placeholder="写给人民军队的一句话（10—80 字）"></textarea>
           </div>
+          <div class="field field-tpl">
+            <span class="field-label">海报风格</span>
+            <div class="tpl-picker" id="tplPicker" role="radiogroup" aria-label="选择海报风格">
+              <button type="button" class="tpl-pill is-active" data-tpl="starfire" role="radio" aria-checked="true"><i class="tpl-swatch sw-starfire"></i>星火</button>
+              <button type="button" class="tpl-pill" data-tpl="archive" role="radio" aria-checked="false"><i class="tpl-swatch sw-archive"></i>档案纸</button>
+              <button type="button" class="tpl-pill" data-tpl="ink" role="radio" aria-checked="false"><i class="tpl-swatch sw-ink"></i>鎏金夜幕</button>
+              <button type="button" class="tpl-pill" data-tpl="youth" role="radio" aria-checked="false"><i class="tpl-swatch sw-youth"></i>青春晨光</button>
+            </div>
+          </div>
           <div class="form-actions">
             <button class="btn btn-red" type="submit" id="wishSubmit">上墙</button>
             <button class="btn btn-ghost" type="button" id="wishPoster">生成寄语海报</button>
@@ -159,12 +187,17 @@
             <span class="wall-title">寄语墙</span>
             <span class="wall-total" id="wishTotal">0 条寄语</span>
           </div>
+          <p class="wall-note">示例寄语与热度仅为你本机的演示数据，保存在浏览器本地；欢迎写下属于你自己的寄语。</p>
           <div class="wall-tabs" id="wallTabs" role="tablist" aria-label="寄语筛选">
             <button type="button" role="tab" data-filter="all" aria-selected="true" class="is-active">全部</button>
             <button type="button" role="tab" data-filter="hot" aria-selected="false">热门</button>
             <button type="button" role="tab" data-filter="mine" aria-selected="false">我的</button>
           </div>
           <div class="wall-grid" id="wallGrid"></div>
+          <div class="garden-box reveal">
+            <div class="garden-head"><span class="garden-title">献花池</span><span class="garden-count" id="gardenCount">已献 0 朵 · 目标 100 朵</span></div>
+            <canvas id="gardenCanvas" aria-label="献花池" role="img"></canvas>
+          </div>
         </div>
       </div>
     </section>
@@ -215,6 +248,8 @@
   <script type="application/json" id="aigc-metadata">
   {"AIGC":{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}}
   </script>
+  <script src="js/webp-map.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
   <script src="js/data.js"></script>
   <script src="js/wall.js"></script>
   <script src="js/film.js"></script>

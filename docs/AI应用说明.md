@@ -14,6 +14,7 @@
 | 是否使用 AI 生成视频 | 否（《百秒百年》由真实史料照片蒙太奇 + Canvas 氛围粒子构成，照片未经 AI 生成或修复） |
 | 是否使用 AI 生成文本 | 部分辅助（史料梳理与语句润色，最终文稿经作者核对定稿） |
 | 是否使用外部照片 | 是，66 张实景 / 历史照片与 3 条历史音视频均来自 Wikimedia Commons 公共领域 / CC 许可作品，逐件署名，详见《图片来源与授权.md》 |
+| 是否使用第三方代码库 | 仅内置 qrcode-generator 1.4.4（MIT License，`js/vendor/qrcode.js`）用于离线生成二维码；其余为原生代码 |
 
 ## 二、AI 使用环节说明
 
@@ -42,6 +43,7 @@
 2. **页面底部**：“人工智能生成合成内容标识：本作品含 AI 辅助创作的代码与文字润色内容，未使用 AI 生成图片、音频、视频。”
 3. **《百秒百年》影像**：起始画面及播放画面左上角常驻“人工智能生成合成内容标识 · 本作品含 AI 辅助创作内容，画面与声音由代码原创生成”；播放器下方同步显示完整提示（移动端保留完整简短标识与播放周边提示）。
 4. **青春寄语海报**：海报底部显著位置标注“本作品含人工智能辅助创作内容”，字号 54px（约为图片最短边 1080px 的 5%）。
+4.1 **百年同行者证书 / 观影纪念卡**：底部同样标注“本作品含人工智能辅助创作内容”，并写入 PNG `tEXt` AIGC 元数据。
 5. **作品内“创作说明 · 人工智能生成合成内容标识”弹层**：完整披露 AI 使用环节、人工核对过程、标识方式、国家标志合规与图片来源。
 6. **提交材料**：随作品提交本说明文件、《标识合规说明.md》与创作过程记录。
 
@@ -49,7 +51,7 @@
 
 - **网页 HTML**：`<meta name="AIGC">` 与内嵌 `<script type="application/json" id="aigc-metadata">`，包含 GB 45438-2025 规定的 AIGC 字段（`Label`、`ContentProducer`、`ProduceID`、`ReservedCode1`、`ContentPropagator`、`PropagateID`、`ReservedCode2`）。
 - **项目元数据文件**：根目录 `aigc-content.json`。
-- **导出海报 PNG**：写入 PNG `tEXt` 数据块（关键字 `AIGC`，内容为 AIGC JSON 元数据），图片复制、导出后仍携带隐式标识。
+- **导出海报 / 证书 / 纪念卡 PNG**：写入 PNG `tEXt` 数据块（关键字 `AIGC`，内容为 AIGC JSON 元数据），图片复制、导出后仍携带隐式标识。
 - **标识内容**：`Label=1`、`ContentProducer=ChinaVictory H5 Author`、`ProduceID=CV-H5-1927-2027-20261216`、`ReservedCode1=AI-assisted code and copy editing; no AI-generated images/audio/video`。
 
 ## 四、创作过程材料留存清单

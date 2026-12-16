@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#4a0d18"/>
+      <stop offset="100%" stop-color="#110507"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#g)"/>
+  <circle cx="256" cy="236" r="150" fill="none" stroke="#e8c36a" stroke-opacity="0.25" stroke-width="3"/>
+  <polygon points="256,86 291.9,184.1 396,186.5 313.9,250.9 342,350 256,296 170,350 198.1,250.9 116,186.5 220.1,184.1" fill="#e8c36a"/>
+  <text x="256" y="432" text-anchor="middle" font-family="serif" font-size="52" font-weight="700" fill="#f6e3b4">1927—2027</text>
+</svg>

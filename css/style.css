@@ -1467,3 +1467,246 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   .reveal { opacity: 1; transform: none; }
   .node { opacity: 1; transform: none; }
 }
+
+/* ============ v2.0 升级：一条路 SVG / 问答 / 坐标 / 证书 / 影片增强 / 海报模板 / 献花池 ============ */
+.rail-road {
+  position: absolute;
+  left: -18px;
+  width: 44px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.rail-road-base { fill: none; stroke: rgba(232, 195, 106, 0.18); stroke-width: 1.4; }
+.rail-road-lit {
+  fill: none;
+  stroke: url(#none);
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgba(232, 195, 106, 0.7));
+  transition: stroke-dashoffset 0.35s ease;
+}
+.rail-road-dot { fill: var(--ink); stroke: rgba(232, 195, 106, 0.45); stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
+.rail-road-dot.is-passed { fill: var(--gold); stroke: var(--gold); }
+#railList { position: relative; z-index: 1; }
+#railList button::before { background: transparent; border-color: transparent; box-shadow: none; }
+.rail-track { display: none; }
+
+/* 点亮按钮旁分享 */
+.node-share {
+  margin-left: 10px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 106, 0.22);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.node-share:hover { background: rgba(232, 195, 106, 0.1); color: var(--gold-light); border-color: var(--gold); }
+
+/* 史料文字稿 */
+.media-transcript { margin-top: 8px; border-radius: 10px; border: 1px solid rgba(232, 195, 106, 0.18); background: rgba(8, 4, 6, 0.4); overflow: hidden; }
+.media-transcript summary { cursor: pointer; padding: 8px 12px; font-size: 12px; letter-spacing: 0.06em; color: var(--gold-light); list-style: none; }
+.media-transcript summary::-webkit-details-marker { display: none; }
+.media-transcript summary::before { content: '▸ '; color: var(--gold); }
+.media-transcript[open] summary::before { content: '▾ '; }
+.media-transcript p { margin: 0; padding: 4px 12px 12px; font-size: 12.5px; line-height: 1.8; color: rgba(245, 239, 226, 0.78); }
+
+/* 灯箱缩放与完整署名 */
+.lightbox-body { overflow: hidden; touch-action: none; cursor: zoom-in; }
+.lightbox-body img { transition: transform 0.06s linear; cursor: zoom-in; }
+.lightbox-body img.is-zoomed { cursor: grab; }
+.lightbox-credit { margin: 8px 0 0; font-size: 11px; line-height: 1.7; color: var(--faint); text-align: center; }
+.lightbox-credit a { color: rgba(232, 195, 106, 0.8); border-bottom: 1px dotted rgba(232, 195, 106, 0.35); margin-left: 8px; }
+.lightbox-credit .lb-credit-sep { margin-left: 10px; }
+.lightbox-modal .lightbox-cap { margin: 0; }
+.lightbox-modal .lightbox-card { max-height: 92vh; overflow: auto; }
+
+/* 百年问答 */
+.quiz-card { max-width: 520px; width: calc(100vw - 36px); }
+.quiz-kicker { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+.quiz-q { margin: 0 0 16px; padding-right: 32px; font-family: var(--serif); font-size: clamp(17px, 2.2vw, 21px); line-height: 1.55; color: #fff3df; }
+.quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+.quiz-opt {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 195, 106, 0.22);
+  background: rgba(232, 195, 106, 0.04);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.quiz-opt:hover:not(:disabled) { background: rgba(232, 195, 106, 0.12); border-color: var(--gold); transform: translateX(3px); }
+.quiz-opt.is-right { background: rgba(232, 195, 106, 0.24); border-color: var(--gold); color: #fff8e6; }
+.quiz-opt.is-wrong { opacity: 0.45; border-color: rgba(255, 120, 100, 0.4); }
+.quiz-hint { min-height: 20px; margin: 12px 0 6px; font-size: 12.5px; line-height: 1.7; color: #ffb0a4; }
+.quiz-hint.is-ok { color: var(--gold-light); }
+.quiz-skip { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; border-bottom: 1px dotted rgba(245, 239, 226, 0.3); }
+.quiz-skip:hover { color: var(--gold-light); }
+
+/* 我的百年坐标 */
+.birthmap {
+  margin: 0 auto 34px;
+  max-width: 760px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 18px;
+  border: 1px solid rgba(232, 195, 106, 0.2);
+  background: linear-gradient(165deg, rgba(34, 14, 19, 0.75), rgba(14, 8, 10, 0.85));
+  text-align: center;
+}
+.birthmap-kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.3em; color: var(--gold); }
+.birthmap h3 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(19px, 2.4vw, 26px); color: var(--gold-light); letter-spacing: 0.04em; }
+.birthmap-desc { margin: 0 auto 16px; max-width: 520px; font-size: 13px; color: var(--muted); }
+.birthmap-form { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.birthmap-form input {
+  width: 140px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 106, 0.32);
+  background: rgba(8, 4, 6, 0.62);
+  color: var(--paper);
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  outline: none;
+}
+.birthmap-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232, 195, 106, 0.12); }
+.birthmap-form .btn { padding: 10px 22px; font-size: 13px; }
+.birthmap-axis {
+  position: relative;
+  height: 44px;
+  margin: 22px 8px 6px;
+  border-top: 1px solid rgba(232, 195, 106, 0.2);
+}
+.birthmap-axis::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(200, 16, 46, 0.55), rgba(232, 195, 106, 0.7));
+  border-radius: 2px;
+}
+.birthmap-ticks i { position: absolute; top: 14px; width: 1px; height: 14px; background: rgba(232, 195, 106, 0.45); }
+.birthmap-marker {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 0;
+  transition: left 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.birthmap-marker::before {
+  content: "";
+  position: absolute;
+  left: -6px; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px rgba(232, 195, 106, 0.9);
+}
+.birthmap-marker b {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.birthmap-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 195, 106, 0.18);
+  background: rgba(8, 4, 6, 0.42);
+  text-align: left;
+}
+.birthmap-year { font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); color: var(--gold); line-height: 1; }
+.birthmap-info { flex: 1; min-width: 0; }
+.birthmap-tag { display: block; font-size: 11px; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 3px; }
+.birthmap-info strong { display: block; font-family: var(--serif); font-size: 16px; color: var(--gold-light); margin-bottom: 4px; }
+.birthmap-info p { margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+.birthmap-jump { flex: none; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+.scroll-end-line { margin: 0 0 22px; font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); color: var(--gold-light); letter-spacing: 0.06em; }
+.cert-btn { margin-left: 10px; }
+
+/* 影片增强：波形 / 暂停看史料 / 纪念卡 */
+.film-wave { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.75; }
+.film-peek, .film-endcard {
+  position: absolute;
+  right: 12px;
+  z-index: 4;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 106, 0.45);
+  background: rgba(14, 6, 9, 0.68);
+  color: var(--gold-light);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, opacity 0.25s;
+}
+.film-peek { top: 12px; }
+.film-endcard { top: 12px; right: auto; left: 12px; }
+.film-peek:hover, .film-endcard:hover { background: rgba(232, 195, 106, 0.9); color: #2a1405; }
+.film-peek.is-hidden, .film-endcard.is-hidden { opacity: 0; pointer-events: none; }
+
+/* 寄语墙表单与模板选择 */
+.wall-form-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-tpl { margin-bottom: 14px; }
+.field-label { display: block; margin-bottom: 7px; font-size: 12px; letter-spacing: 0.12em; color: var(--gold-light); }
+.tpl-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.tpl-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 195, 106, 0.2);
+  background: rgba(8, 4, 6, 0.42);
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.tpl-pill:hover { border-color: rgba(232, 195, 106, 0.55); color: var(--gold-light); }
+.tpl-pill.is-active { border-color: var(--gold); background: rgba(232, 195, 106, 0.12); color: #fff3df; }
+.tpl-swatch { display: block; width: 100%; height: 22px; border-radius: 5px; }
+.sw-starfire { background: linear-gradient(135deg, #4a0d18, #e8c36a); }
+.sw-archive { background: linear-gradient(135deg, #f6ecd7, #b98b3a); }
+.sw-ink { background: linear-gradient(135deg, #0b1220, #d9c390); }
+.sw-youth { background: linear-gradient(135deg, #ffd9c4, #c8102e); }
+.wall-note { margin: -8px 0 14px; font-size: 11px; line-height: 1.65; color: var(--faint); letter-spacing: 0.02em; }
+
+/* 献花池 */
+.garden-box {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 195, 106, 0.16);
+  background: linear-gradient(180deg, rgba(26, 11, 15, 0.6), rgba(10, 5, 7, 0.75));
+}
+.garden-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.garden-title { font-family: var(--serif); font-size: 15px; color: var(--gold-light); letter-spacing: 0.08em; }
+.garden-count { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+#gardenCanvas { display: block; width: 100%; height: 120px; border-radius: 10px; background: rgba(6, 3, 4, 0.45); }
+
+@media (max-width: 600px) {
+  .wall-form-head { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .birthmap-result { flex-wrap: wrap; }
+  .birthmap-year { width: 100%; }
+  .film-peek, .film-endcard { font-size: 10.5px; padding: 6px 10px; }
+  .film-peek { top: 44px; }
+  .film-endcard { top: 44px; left: 12px; right: auto; }
+}

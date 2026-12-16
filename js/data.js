@@ -275,6 +275,7 @@ window.CV_DATA = {
       src: 'assets/media/anthem-1935-pathe.ogg',
       title: '《义勇军进行曲》1935 年百代原版录音',
       caption: '1935年，百代公司录制電通公司歌唱隊演唱的《义勇军进行曲》——这首歌后来成为中华人民共和国国歌（真实历史录音，公有领域）',
+      transcript: '歌词（1935年电影《风云儿女》主题歌，田汉作词、聂耳作曲）：起来！不愿做奴隶的人们！把我们的血肉，筑成我们新的长城！中华民族到了最危险的时候，每个人被迫着发出最后的吼声。起来！起来！起来！我们万众一心，冒着敌人的炮火，前进！冒着敌人的炮火，前进！前进！前进！进！\n录音说明：这是目前存世最早的《义勇军进行曲》录音之一，由百代公司灌录，演唱者为電通公司歌唱队。',
       artist: '電通公司歌唱隊 / 百代公司（1935年）',
       license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:March_of_the_Volunteers_(Pathe_Records_-_1935).ogg',
@@ -285,6 +286,7 @@ window.CV_DATA = {
       src: 'assets/media/fengyun-1935.webm', poster: 'assets/media/fengyun-1935-poster.jpg',
       title: '电影《风云儿女》片段（1935 年）',
       caption: '1935年电通影片公司电影《风云儿女》片段——《义勇军进行曲》正是这部电影的主题歌（真实历史影像，公有领域）',
+      transcript: '画面说明：影片讲述青年诗人辛白华投笔从戎、奔赴抗日前线的故事。本片段呈现影片尾声：众人高唱《义勇军进行曲》，与抗战队伍汇合的主题场景。\n背景说明：《风云儿女》由许幸之执导，1935年5月上映，主题歌《义勇军进行曲》由田汉作词、聂耳作曲，后成为中华人民共和国国歌。',
       artist: '电通影片公司（1935年）',
       license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sons_and_Daughters_in_a_Time_of_Storm.ogv',
@@ -295,6 +297,7 @@ window.CV_DATA = {
       src: 'assets/media/j20-firstflight.webm', poster: 'assets/media/j20-firstflight-poster.jpg',
       title: '歼-20 首飞 10 周年纪录短片',
       caption: '歼-20隐形战斗机首飞10周年纪录短片（真实新闻影像，CC BY 3.0 许可）',
+      transcript: '画面说明：短片回顾歼-20隐形战斗机2011年1月11日首飞的历史时刻，以及此后十年间试验试飞、列装部队、公开亮相的发展历程。\n背景说明：歼-20由成都飞机工业集团研制，是我国自主研制的第五代隐形战斗机，2016年11月在珠海航展首次公开飞行表演，2017年列装部队。',
       artist: '中国新闻网（2021年）',
       license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/deed.zh',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:2021%E5%B9%B41%E6%9C%889%E6%97%A5_%E6%AD%BC20%E9%A3%9E%E6%9C%BA%E9%A6%96%E9%A3%9E10%E5%91%A8%E5%B9%B4%EF%BC%9A%E5%87%8C%E4%BA%91%E5%86%8D%E5%A5%8B%E9%A3%9E.webm',
@@ -344,6 +347,23 @@ window.CV_DATA = {
 
   roles: ['大学生', '共青团员', '退役大学生士兵', '教师', '其他'],
 
+  /* ============ C. 百年问答（点亮坐标的解锁问题，史实与节点文案一致） ============ */
+  quiz: {
+    n1: { q: '打响了武装反抗国民党反动派第一枪的起义是？', options: ['秋收起义', '南昌起义', '广州起义'], a: 1, explain: '1927年8月1日的南昌起义，标志着中国共产党独立领导革命战争、创建人民军队的开端。' },
+    n2: { q: '三湾改编把党的基层组织建在哪一级，从此确立党对军队的绝对领导？', options: ['连上', '团部', '师部'], a: 0, explain: '“支部建在连上”，党的领导在基层扎下根来。' },
+    n3: { q: '确立思想建党、政治建军原则的会议是？', options: ['遵义会议', '八七会议', '古田会议'], a: 2, explain: '1929年12月古田会议回答了“建设一支什么样的军队、怎样建设军队”的根本问题。' },
+    n10: { q: '1931年11月在瑞金宣告成立的政权是？', options: ['中华苏维埃共和国临时中央政府', '陕甘宁边区政府', '晋察冀边区政府'], a: 0, explain: '中华苏维埃第一次全国代表大会在瑞金叶坪召开，中国共产党开始了局部执政实践。' },
+    n4: { q: '红军三大主力胜利会师是在哪一年？', options: ['1935年10月', '1936年10月', '1937年10月'], a: 1, explain: '1936年10月，红军三大主力会师，长征胜利结束，纵横十余省、行程二万五千里。' },
+    n5: { q: '1937年平型关大捷打破了哪个“神话”？', options: ['日军不可战胜的神话', '皇军速胜论的神话', '大东亚共荣圈的神话'], a: 0, explain: '平型关大捷是全民族抗战以来中国军队取得的重大胜利，振奋了全国军民信心。' },
+    n6: { q: '解放战争中奠定胜局的“三大战役”是指？', options: ['淞沪、武汉、广州会战', '辽沈、淮海、平津战役', '渡江、上海、福州战役'], a: 1, explain: '辽沈、淮海、平津三大战役后，1949年10月1日开国大典举行，中国人民从此站起来了。' },
+    n7: { q: '中国人民志愿军跨过鸭绿江是在什么时候？', options: ['1949年10月', '1951年6月', '1950年10月'], a: 2, explain: '1950年10月，志愿军雄赳赳、气昂昂跨过鸭绿江，保家卫国。' },
+    n11: { q: '中国第一颗原子弹爆炸成功是在什么时候、什么地方？', options: ['1964年10月16日，罗布泊', '1967年6月17日，酒泉', '1970年4月24日，西昌'], a: 0, explain: '1964年10月16日，我国第一颗原子弹在新疆罗布泊爆炸成功；1970年东方红一号卫星发射成功。' },
+    n12: { q: '1998年夏天，人民子弟兵用血肉之躯筑起“钢铁长城”是在哪条战线上？', options: ['抗击非典一线', '长江、嫩江、松花江抗洪一线', '汶川地震救灾一线'], a: 1, explain: '九八抗洪中，广大官兵和民兵预备役人员奋战在大江大河大堤上；2008年又奔赴汶川抗震救灾一线。' },
+    n13: { q: '2020年除夕夜连夜集结驰援武汉的军队医疗队，承担了哪所医院的救治任务？', options: ['协和医院', '雷神山医院', '火神山医院'], a: 2, explain: '人民军队派出4000余名医务人员承担火神山医院等救治任务，2020年2月2日火神山医院交付使用。' },
+    n8: { q: '党在新时代的强军目标是建设一支什么样的人民军队？', options: ['机械化、信息化、智能化', '听党指挥、能打胜仗、作风优良', '召之即来、来之能战、战之必胜'], a: 1, explain: '听党指挥是灵魂，能打胜仗是核心，作风优良是保证，目标是把人民军队建设成为世界一流军队。' },
+    n9: { q: '建军一百年奋斗目标将在哪一年如期实现？', options: ['2025年', '2035年', '2027年'], a: 2, explain: '2027年，人民军队将迎来建军100周年，如期实现建军一百年奋斗目标——接力棒交到我们这一代青年手中。' }
+  },
+
   /* ============ 创作与 AI 说明 ============ */
   statement: {
     origin: '本作品为“数智新技艺”赛道交互 H5 作品，由作者独立创意、设计并完成内容编排。所有插画、动画、图表均由原创 SVG / Canvas / CSS 代码实时绘制；历史与实景照片均为公共领域或已获公开授权的史料图片，全部素材随工程本地打包。全片未使用 AI 图像生成、AI 视频生成或 AI 音乐生成，未使用商业字体与受版权保护的音频素材；背景环境声与影片配乐均为本地原创管弦配乐，由离线脚本合成导出，不使用 Web Audio 实时生成，字体调用系统开源字体（Noto Serif CJK SC / Noto Sans CJK SC）。',
@@ -362,3 +382,20 @@ window.CV_DATA = {
     ]
   }
 };
+
+/* ============ WebP 按需替换（映射表由 tools/gen-webp.py 离线生成） ============ */
+(function () {
+  var MAP = window.CV_WEBP_MAP || {};
+  var ok = false;
+  try {
+    var c = document.createElement('canvas'); c.width = c.height = 2;
+    ok = c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+  } catch (e) { ok = false; }
+  if (!ok) return;
+  function rep(s) { return (s && MAP[s]) ? MAP[s] : s; }
+  (window.CV_DATA.nodes || []).forEach(function (n) {
+    if (n.photo && n.photo.src) n.photo.src = rep(n.photo.src);
+    (n.gallery || []).forEach(function (it) { it.src = rep(it.src); });
+  });
+  (window.CV_DATA.media || []).forEach(function (m) { if (m.poster) m.poster = rep(m.poster); });
+})();

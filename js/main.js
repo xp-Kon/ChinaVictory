@@ -367,7 +367,7 @@
     }
   }
 
-  /* ============ 灯箱（查看大图与完整署名，支持上一张 / 下一张） ============ */
+  /* ============ 灯箱（查看大图与完整署名，支持翻页 / 缩放 / 平移） ============ */
   let lbState = null;
 
   function renderLightbox() {
@@ -377,13 +377,131 @@
     const img = box.querySelector('img');
     const cap = box.querySelector('.lightbox-cap');
     const count = box.querySelector('.lightbox-count');
+    const credit = box.querySelector('.lightbox-credit');
     img.src = item.src;
     img.alt = item.alt || '';
     cap.textContent = item.caption || '';
     count.textContent = (lbState.idx + 1) + ' / ' + lbState.items.length;
+    if (credit) {
+      credit.textContent = '';
+      const bits = [];
+      if (item.artist) bits.push('作者/来源：' + item.artist);
+      if (item.license) bits.push('许可：' + item.license);
+      bits.forEach(function (t, i) {
+        const sp = document.createElement('span');
+        sp.textContent = t;
+        if (i) sp.className = 'lb-credit-sep';
+        credit.appendChild(sp);
+      });
+      if (item.licenseUrl) {
+        const a = document.createElement('a');
+        a.href = item.licenseUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = item.sourceUrl ? '来源页与许可全文 ↗' : '许可全文 ↗';
+        credit.appendChild(a);
+      } else if (item.sourceUrl) {
+        const a = document.createElement('a');
+        a.href = item.sourceUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = '来源页 ↗';
+        credit.appendChild(a);
+      }
+    }
     const navs = box.querySelectorAll('.gallery-nav');
     navs.forEach(function (n) { n.style.display = lbState.items.length > 1 ? '' : 'none'; });
+    lbResetZoom();
   }
+
+  function lbResetZoom() {
+    const box = document.getElementById('lightboxModal');
+    const img = box && box.querySelector('img');
+    if (!img) return;
+    lbZoom.scale = 1; lbZoom.tx = 0; lbZoom.ty = 0;
+    img.style.transform = '';
+    img.classList.remove('is-zoomed');
+  }
+
+  const lbZoom = { scale: 1, tx: 0, ty: 0, pts: new Map(), lastDist: 0, dragging: false, sx: 0, sy: 0 };
+
+  function lbApplyZoom(img) {
+    img.classList.toggle('is-zoomed', lbZoom.scale > 1.01);
+    img.style.transform = 'translate(' + lbZoom.tx.toFixed(1) + 'px,' + lbZoom.ty.toFixed(1) + 'px) scale(' + lbZoom.scale.toFixed(3) + ')';
+  }
+
+  function lbClampPan(img) {
+    if (lbZoom.scale <= 1) { lbZoom.tx = 0; lbZoom.ty = 0; return; }
+    const rect = img.getBoundingClientRect();
+    const base = img.offsetWidth;
+    const mx = Math.max(0, (rect.width / lbZoom.scale - base) / 2 + base * 0.4);
+    const my = Math.max(0, (rect.height / lbZoom.scale - base) / 2 + base * 0.4);
+    lbZoom.tx = Math.max(-mx * 2, Math.min(mx * 2, lbZoom.tx));
+    lbZoom.ty = Math.max(-my * 2, Math.min(my * 2, lbZoom.ty));
+  }
+
+  function bindLightboxZoom(box) {
+    const body = box.querySelector('.lightbox-body');
+    const img = box.querySelector('img');
+    if (!body || !img) return;
+    body.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      const old = lbZoom.scale;
+      lbZoom.scale = Math.min(4, Math.max(1, lbZoom.scale * (e.deltaY < 0 ? 1.16 : 0.86)));
+      if (old === 1 && lbZoom.scale > 1) {
+        const r = body.getBoundingClientRect();
+        lbZoom.tx = (e.clientX - r.left - r.width / 2) * 0.8;
+        lbZoom.ty = (e.clientY - r.top - r.height / 2) * 0.8;
+      }
+      lbClampPan(img);
+      lbApplyZoom(img);
+    }, { passive: false });
+    body.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      if (lbZoom.scale > 1) lbResetZoom();
+      else { lbZoom.scale = 2.4; const r = body.getBoundingClientRect(); lbZoom.tx = (e.clientX - r.left - r.width / 2) * 1.4; lbZoom.ty = (e.clientY - r.top - r.height / 2) * 1.4; lbClampPan(img); lbApplyZoom(img); }
+    });
+    body.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('button, a')) return;
+      lbZoom.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (lbZoom.pts.size === 1) { lbZoom.dragging = true; lbZoom.sx = e.clientX; lbZoom.sy = e.clientY; }
+      if (lbZoom.pts.size === 2) {
+        const ps = Array.from(lbZoom.pts.values());
+        lbZoom.lastDist = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+      }
+      try { body.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    body.addEventListener('pointermove', function (e) {
+      if (!lbZoom.pts.has(e.pointerId)) return;
+      lbZoom.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (lbZoom.pts.size === 2) {
+        const ps = Array.from(lbZoom.pts.values());
+        const d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+        if (lbZoom.lastDist) {
+          lbZoom.scale = Math.min(4, Math.max(1, lbZoom.scale * (d / lbZoom.lastDist)));
+          lbClampPan(img);
+          lbApplyZoom(img);
+        }
+        lbZoom.lastDist = d;
+        lbZoom.dragging = false;
+      } else if (lbZoom.dragging && lbZoom.scale > 1) {
+        lbZoom.tx += e.clientX - lbZoom.sx;
+        lbZoom.ty += e.clientY - lbZoom.sy;
+        lbZoom.sx = e.clientX; lbZoom.sy = e.clientY;
+        lbClampPan(img);
+        lbApplyZoom(img);
+      }
+    });
+    const up = function (e) {
+      lbZoom.pts.delete(e.pointerId);
+      if (lbZoom.pts.size < 2) lbZoom.lastDist = 0;
+      if (lbZoom.pts.size === 0) lbZoom.dragging = false;
+      else if (lbZoom.pts.size === 1) { const p = Array.from(lbZoom.pts.values())[0]; lbZoom.dragging = true; lbZoom.sx = p.x; lbZoom.sy = p.y; }
+    };
+    body.addEventListener('pointerup', up);
+    body.addEventListener('pointercancel', up);
+  }
+
 
   function lbNav(d) {
     if (!lbState) return;
@@ -427,6 +545,8 @@
       next.textContent = '›';
       const cap = document.createElement('p');
       cap.className = 'lightbox-cap';
+      const credit = document.createElement('p');
+      credit.className = 'lightbox-credit';
       body.appendChild(img);
       body.appendChild(count);
       body.appendChild(prev);
@@ -434,9 +554,11 @@
       card.appendChild(close);
       card.appendChild(body);
       card.appendChild(cap);
+      card.appendChild(credit);
       box.appendChild(mask);
       box.appendChild(card);
       document.body.appendChild(box);
+      bindLightboxZoom(box);
       /* 灯箱为动态创建，需单独绑定关闭事件（initModals 时尚不存在） */
       [mask, close].forEach(function (el) {
         el.addEventListener('click', function () {
@@ -455,6 +577,8 @@
     renderLightbox();
     window.CV_MODAL.open('lightboxModal');
   }
+
+  window.CV_LIGHTBOX = { open: openLightbox };
 
   /* ============ 交互长卷 ============ */
   function initScrollSection() {
@@ -475,6 +599,12 @@
     const litCountEl = document.getElementById('litCount');
     function updateLitCount() { if (litCountEl) litCountEl.textContent = String(litSet.size); }
     updateLitCount();
+
+    /* 统计卡片改为由数据动态计算，避免文案与数据不一致 */
+    const statNodes = document.getElementById('statNodes');
+    const statPhotos = document.getElementById('statPhotos');
+    if (statNodes) statNodes.textContent = String(nodes.length);
+    if (statPhotos) statPhotos.textContent = String(nodes.reduce(function (s, n) { return s + ((n.gallery && n.gallery.length) || (n.photo ? 1 : 0)); }, 0));
 
     nodes.forEach(function (n, i) {
       const art = document.createElement('article');
@@ -647,7 +777,7 @@
       txt.appendChild(body);
       txt.appendChild(kw);
 
-      /* 显式交互：为当前历史坐标点亮一盏星火（本地持久化） */
+      /* 显式交互：为当前历史坐标点亮一盏星火（答对百年问答后点亮，本地持久化） */
       let railItem = null;
       const litBtn = document.createElement('button');
       litBtn.type = 'button';
@@ -661,14 +791,14 @@
         if (railItem) railItem.classList.toggle('is-lit', on);
         updateLitCount();
       }
-      litBtn.addEventListener('click', function () {
-        const on = !litSet.has(n.id);
+      function commitLit(on) {
         if (on) litSet.add(n.id); else litSet.delete(n.id);
         try { localStorage.setItem(LIT_KEY, JSON.stringify(Array.from(litSet))); } catch (e) {}
         renderLit();
         litBtn.classList.remove('is-pop');
         void litBtn.offsetWidth;
         litBtn.classList.add('is-pop');
+        document.dispatchEvent(new CustomEvent('cv:litchange', { detail: { total: litSet.size, all: litSet.size === nodes.length } }));
         if (window.CV_TOAST) {
           if (on) {
             const remain = nodes.length - litSet.size;
@@ -677,8 +807,36 @@
             window.CV_TOAST('已取消点亮「' + n.tag + '」');
           }
         }
+      }
+      litBtn.addEventListener('click', function () {
+        const on = !litSet.has(n.id);
+        if (on && window.CV_QUIZ && window.CV_QUIZ.has(n.id)) {
+          window.CV_QUIZ.ask(n, function () { commitLit(true); });
+          return;
+        }
+        commitLit(on);
       });
       txt.appendChild(litBtn);
+
+      /* 分享本坐标：复制带锚点的链接 */
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'node-share';
+      shareBtn.textContent = '⇱ 分享本坐标';
+      shareBtn.addEventListener('click', function () {
+        const url = location.origin && location.origin !== 'null'
+          ? location.origin + location.pathname + '#' + n.id
+          : location.href.split('#')[0] + '#' + n.id;
+        const done = function () {
+          if (window.CV_TOAST) window.CV_TOAST('已复制本坐标链接：' + n.tag);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () { window.prompt('复制本坐标链接', url); });
+        } else {
+          window.prompt('复制本坐标链接', url);
+        }
+      });
+      txt.appendChild(shareBtn);
 
       /* 真实历史音视频卡片（公有领域 / CC 许可） */
       const mediaItems = (window.CV_DATA.media || []).filter(function (m) { return m.node === n.id; });
@@ -709,8 +867,22 @@
         mc1.className = 'photo-cap';
         mc1.textContent = m.caption;
         mc.appendChild(mc1);
-        // 不显示资料来源与署名描述，画面仅保留内容说明
+        // 不显示资料来源与署名描述，画面仅保留内容说明；文字稿与背景说明可展开查看
         card.appendChild(mc);
+        if (m.transcript) {
+          const det = document.createElement('details');
+          det.className = 'media-transcript';
+          const sum = document.createElement('summary');
+          sum.textContent = '文字稿与背景说明';
+          const tp = document.createElement('p');
+          m.transcript.split('\n').forEach(function (line, i) {
+            if (i) tp.appendChild(document.createElement('br'));
+            tp.appendChild(document.createTextNode(line));
+          });
+          det.appendChild(sum);
+          det.appendChild(tp);
+          txt.appendChild(det);
+        }
         txt.appendChild(card);
       });
 
@@ -755,6 +927,74 @@
     });
 
     let activeIdx = -1;
+
+    /* “一条路”SVG 描线：随滚动点亮路径与里程碑 */
+    const roadDots = [];
+    let roadLit = null;
+    function buildRailRoad() {
+      const aside = railList.closest('.rail');
+      if (!aside || !railBtns.length) return;
+      const H = railList.offsetHeight;
+      const Wd = 44;
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'rail-road');
+      svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + H);
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.style.top = railList.offsetTop + 'px';
+      svg.style.height = H + 'px';
+      const pts = railBtns.map(function (li, i) {
+        return { x: Wd / 2 + Math.sin((i / Math.max(1, railBtns.length - 1)) * Math.PI * 2.1) * (Wd * 0.26), y: li.offsetTop + li.offsetHeight / 2 };
+      });
+      let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (let i = 1; i < pts.length; i++) {
+        const dy = (pts[i].y - pts[i - 1].y) * 0.5;
+        d += ' C ' + pts[i - 1].x.toFixed(1) + ' ' + (pts[i - 1].y + dy).toFixed(1) +
+             ', ' + pts[i].x.toFixed(1) + ' ' + (pts[i].y - dy).toFixed(1) +
+             ', ' + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1);
+      }
+      const base = document.createElementNS(NS, 'path');
+      base.setAttribute('d', d);
+      base.setAttribute('class', 'rail-road-base');
+      svg.appendChild(base);
+      roadLit = document.createElementNS(NS, 'path');
+      roadLit.setAttribute('d', d);
+      roadLit.setAttribute('class', 'rail-road-lit');
+      roadLit.setAttribute('pathLength', '1');
+      svg.appendChild(roadLit);
+      pts.forEach(function (p, i) {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', '3.2');
+        c.setAttribute('class', 'rail-road-dot');
+        svg.appendChild(c);
+        roadDots.push(c);
+      });
+      aside.appendChild(svg);
+      updateRoad(0);
+    }
+    function updateRoad(progress) {
+      if (!roadLit) return;
+      roadLit.style.strokeDashoffset = (1 - progress).toFixed(4);
+      roadDots.forEach(function (c, i) {
+        c.classList.toggle('is-passed', progress * (railBtns.length - 1) + 0.5 >= i);
+      });
+    }
+    function syncRoadFromRail() {
+      if (railProgress && roadLit) {
+        const h = parseFloat(railProgress.style.height) || 0;
+        updateRoad(h / 100);
+      }
+    }
+    if (railList) buildRailRoad();
+    document.dispatchEvent(new CustomEvent('cv:litchange', { detail: { total: litSet.size, all: litSet.size === nodes.length } }));
+    window.addEventListener('resize', function () {
+      const old = railList.closest('.rail') && railList.closest('.rail').querySelector('.rail-road');
+      if (old) old.remove();
+      roadDots.length = 0;
+      roadLit = null;
+      buildRailRoad();
+    });
     function setActive(i) {
       if (i === activeIdx || i < 0 || i >= nodeEls.length) return;
       const movingBack = activeIdx >= 0 && i < activeIdx;
@@ -770,6 +1010,7 @@
         el.classList.toggle('is-visited', visited.has(k));
       });
       if (railProgress) railProgress.style.height = (((i + 0.5) / nodeEls.length) * 100).toFixed(1) + '%';
+      syncRoadFromRail();
       /* 侧边栏激活项自动滚动到可视区中部，避免长视口下末尾项被截断 */
       if (railList) {
         const railEl = railList.parentElement;
@@ -1090,6 +1331,392 @@
     update();
   }
 
+  /* ============ 百年问答：答对点亮坐标 ============ */
+  function initQuiz() {
+    const data = window.CV_DATA;
+    if (!data || !data.quiz) return;
+    const QUIZ_KEY = 'cv' + '_quiz_' + 'v1';
+    let answered = new Set();
+    try {
+      const a = JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]');
+      if (Array.isArray(a)) answered = new Set(a);
+    } catch (e) {}
+    let modal = null, bodyEl = null;
+    function build() {
+      modal = document.createElement('div');
+      modal.className = 'modal quiz-modal';
+      modal.id = 'quizModal';
+      modal.hidden = true;
+      const mask = document.createElement('div');
+      mask.className = 'modal-mask';
+      mask.addEventListener('click', close);
+      const card = document.createElement('div');
+      card.className = 'modal-card quiz-card';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
+      const closeBtn = document.createElement('button');
+      closeBtn.className = 'modal-close';
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', '关闭');
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', close);
+      bodyEl = document.createElement('div');
+      bodyEl.className = 'quiz-body';
+      card.appendChild(closeBtn);
+      card.appendChild(bodyEl);
+      modal.appendChild(mask);
+      modal.appendChild(card);
+      document.body.appendChild(modal);
+    }
+    function close() {
+      if (modal) modal.hidden = true;
+      if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
+    }
+    function open(node, q, done) {
+      if (!modal) build();
+      bodyEl.textContent = '';
+      const kicker = document.createElement('p');
+      kicker.className = 'quiz-kicker';
+      kicker.textContent = '百年问答 · ' + node.year + ' · ' + node.tag;
+      const qEl = document.createElement('h3');
+      qEl.className = 'quiz-q';
+      qEl.textContent = q.q;
+      const opts = document.createElement('div');
+      opts.className = 'quiz-opts';
+      const hint = document.createElement('p');
+      hint.className = 'quiz-hint';
+      let correct = false;
+      q.options.forEach(function (op, i) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.textContent = String.fromCharCode(65 + i) + ' · ' + op;
+        b.addEventListener('click', function () {
+          if (correct) return;
+          if (i === q.a) {
+            correct = true;
+            b.classList.add('is-right');
+            answered.add(node.id);
+            try { localStorage.setItem(QUIZ_KEY, JSON.stringify(Array.from(answered))); } catch (e) {}
+            hint.textContent = '回答正确！' + q.explain;
+            hint.classList.add('is-ok');
+            setTimeout(function () { close(); done(); }, 1300);
+          } else {
+            b.classList.add('is-wrong');
+            b.disabled = true;
+            hint.textContent = '不对哦，再想一想。';
+            hint.classList.remove('is-ok');
+          }
+        });
+        opts.appendChild(b);
+      });
+      const skip = document.createElement('button');
+      skip.type = 'button';
+      skip.className = 'quiz-skip';
+      skip.textContent = '跳过问答，直接点亮 →';
+      skip.addEventListener('click', function () { close(); done(); });
+      bodyEl.appendChild(kicker);
+      bodyEl.appendChild(qEl);
+      bodyEl.appendChild(opts);
+      bodyEl.appendChild(hint);
+      bodyEl.appendChild(skip);
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      const first = opts.querySelector('button');
+      if (first) first.focus();
+    }
+    window.CV_QUIZ = {
+      has: function (id) { return !!(data.quiz && data.quiz[id]); },
+      ask: function (node, done) {
+        const q = data.quiz[node.id];
+        if (!q || answered.has(node.id)) { done(); return; }
+        open(node, q, done);
+      }
+    };
+  }
+
+  /* ============ 我的百年坐标：出生年份 → 历史节点定位 ============ */
+  function initBirthmap() {
+    const input = document.getElementById('birthYear');
+    const go = document.getElementById('birthGo');
+    const axis = document.getElementById('birthAxis');
+    const result = document.getElementById('birthResult');
+    if (!input || !go || !axis || !result || !window.CV_DATA) return;
+    const nodes = window.CV_DATA.nodes;
+    const Y0 = 1927, Y1 = 2027;
+    const ranges = nodes.map(function (n) {
+      const m = /(\d{4})(?:[—-](\d{4}))?/.exec(n.year || '');
+      const s = m ? parseInt(m[1], 10) : Y0;
+      const e = m && m[2] ? parseInt(m[2], 10) : s;
+      return { node: n, s: s, e: e, mid: (s + e) / 2 };
+    });
+    function findNode(y) {
+      let best = null, bestD = Infinity;
+      ranges.forEach(function (r) {
+        const d = (y >= r.s && y <= r.e) ? 0 : Math.min(Math.abs(y - r.s), Math.abs(y - r.e));
+        if (d < bestD || (d === bestD && best && r.s < best.s)) { best = r; bestD = d; }
+      });
+      return best;
+    }
+    axis.innerHTML = '';
+    const ticks = document.createElement('div');
+    ticks.className = 'birthmap-ticks';
+    ranges.forEach(function (r) {
+      const t = document.createElement('i');
+      t.style.left = (((r.mid - Y0) / (Y1 - Y0)) * 100).toFixed(2) + '%';
+      t.title = r.node.year + ' ' + r.node.tag;
+      ticks.appendChild(t);
+    });
+    const marker = document.createElement('span');
+    marker.className = 'birthmap-marker';
+    const lab = document.createElement('b');
+    marker.appendChild(lab);
+    axis.appendChild(ticks);
+    axis.appendChild(marker);
+    function show(y) {
+      const r = findNode(y);
+      if (!r) return;
+      marker.style.left = (((y - Y0) / (Y1 - Y0)) * 100).toFixed(2) + '%';
+      lab.textContent = String(y);
+      result.hidden = false;
+      result.innerHTML = '';
+      const yr = document.createElement('b');
+      yr.className = 'birthmap-year';
+      yr.textContent = String(y);
+      const info = document.createElement('div');
+      info.className = 'birthmap-info';
+      const tag = document.createElement('span');
+      tag.className = 'birthmap-tag';
+      tag.textContent = r.node.tag + ' · ' + r.node.year;
+      const title = document.createElement('strong');
+      title.textContent = r.node.title;
+      const desc = document.createElement('p');
+      desc.textContent = r.node.text;
+      info.appendChild(tag);
+      info.appendChild(title);
+      info.appendChild(desc);
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'btn btn-ghost birthmap-jump';
+      jump.textContent = '前往该坐标 →';
+      jump.addEventListener('click', function () {
+        const el = document.getElementById(r.node.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      result.appendChild(yr);
+      result.appendChild(info);
+      result.appendChild(jump);
+      try { localStorage.setItem('cv_birth', JSON.stringify({ year: y, tag: r.node.tag, id: r.node.id })); } catch (e) {}
+      if (window.CV_TOAST) window.CV_TOAST('你的百年坐标：' + y + ' · ' + r.node.tag);
+    }
+    function submit() {
+      const y = parseInt(input.value, 10);
+      if (isNaN(y) || y < Y0 || y > Y1) {
+        if (window.CV_TOAST) window.CV_TOAST('请输入 1927—2027 之间的年份');
+        input.focus();
+        return;
+      }
+      show(y);
+    }
+    go.addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    });
+    try {
+      const saved = JSON.parse(localStorage.getItem('cv_birth') || 'null');
+      if (saved && saved.year) { input.value = String(saved.year); show(saved.year); }
+    } catch (e) {}
+  }
+
+  /* ============ 百年同行者证书 ============ */
+  function initCert() {
+    const btn = document.getElementById('btnCert');
+    if (!btn) return;
+    let celebrated = false;
+    document.addEventListener('cv:litchange', function (e) {
+      btn.hidden = !e.detail.all;
+      if (e.detail.all && !celebrated) {
+        celebrated = true;
+        if (window.CV_TOAST) window.CV_TOAST('★ 全部历史坐标已点亮，可领取“百年同行者”证书');
+      }
+    });
+    btn.addEventListener('click', openCertModal);
+  }
+
+  function certWrapText(ctx, text, maxWidth) {
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < text.length; i++) {
+      const test = line + text[i];
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = text[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function certStar(ctx, cx, cy, R, r, rotDeg) {
+    const rot = ((rotDeg === undefined ? -90 : rotDeg) * Math.PI) / 180;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 === 0 ? R : r;
+      const a = rot + (i * Math.PI) / 5;
+      const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function drawCert(canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1440;
+    const data = window.CV_DATA;
+    const nodes = (data && data.nodes) || [];
+    let litIds = [];
+    try {
+      const a = JSON.parse(localStorage.getItem('cv' + '_lit_' + 'v1') || '[]');
+      if (Array.isArray(a)) litIds = a;
+    } catch (e) {}
+    const litNodes = nodes.filter(function (n) { return litIds.indexOf(n.id) >= 0; });
+    let name = '';
+    const nameInput = document.getElementById('wishName');
+    if (nameInput && nameInput.value.trim()) name = nameInput.value.trim();
+    else {
+      try {
+        const w = JSON.parse(localStorage.getItem('cv' + '_wishes_' + 'v1') || '[]');
+        if (w.length && w[0].name) name = w[0].name;
+      } catch (e) {}
+    }
+    if (!name) name = '一位青年同行者';
+    const d = new Date();
+    const dateStr = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#2e0a13'); bg.addColorStop(0.55, '#1a0810'); bg.addColorStop(1, '#0d0508');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, 300, 10, W / 2, 300, 640);
+    glow.addColorStop(0, 'rgba(232,195,106,0.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(232,195,106,0.75)'; ctx.lineWidth = 3; ctx.strokeRect(44, 44, W - 88, H - 88);
+    ctx.strokeStyle = 'rgba(232,195,106,0.22)'; ctx.lineWidth = 1.5; ctx.strokeRect(58, 58, W - 116, H - 116);
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#e8c36a';
+    ctx.font = '500 30px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('1 9 2 7   —   2 0 2 7', W / 2, 140);
+    ctx.save();
+    ctx.shadowColor = 'rgba(232,195,106,0.85)'; ctx.shadowBlur = 40;
+    ctx.fillStyle = '#efcf82'; certStar(ctx, W / 2, 226, 48, 19, -90); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#fff3cf'; certStar(ctx, W / 2, 226, 33, 13, -90); ctx.fill();
+
+    ctx.save();
+    const tg = ctx.createLinearGradient(220, 0, 860, 0);
+    tg.addColorStop(0, '#fff5df'); tg.addColorStop(0.5, '#f1d488'); tg.addColorStop(1, '#d2a55a');
+    ctx.fillStyle = tg;
+    ctx.font = '900 92px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillText('百年同行者', W / 2, 348);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(245,239,226,0.75)';
+    ctx.font = '500 30px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('《一条路，走到百年》纪念证书', W / 2, 424);
+
+    ctx.font = '400 34px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillStyle = 'rgba(245,239,226,0.9)';
+    ctx.fillText('兹证明', W / 2, 520);
+    ctx.font = '700 52px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillStyle = '#f1d488';
+    ctx.fillText(name, W / 2, 596);
+    ctx.font = '400 32px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillStyle = 'rgba(245,239,226,0.9)';
+    const line1 = '已沿百年长卷走过全部 ' + nodes.length + ' 个历史坐标，点亮 ' + litNodes.length + ' 益星火。';
+    certWrapText(ctx, line1, 800).forEach(function (ln, i) {
+      ctx.fillText(ln, W / 2, 668 + i * 52);
+    });
+
+    // 已点亮坐标列表
+    const tags = litNodes.map(function (n) { return n.tag; }).join(' · ');
+    ctx.font = '400 24px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillStyle = 'rgba(232,195,106,0.85)';
+    certWrapText(ctx, tags, 860).forEach(function (ln, i) {
+      ctx.fillText(ln, W / 2, 806 + i * 44);
+    });
+
+    ctx.strokeStyle = 'rgba(232,195,106,0.4)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(300, 960); ctx.lineTo(780, 960); ctx.stroke();
+    ctx.fillStyle = '#e8c36a'; certStar(ctx, W / 2, 960, 9, 3.6, -90); ctx.fill();
+
+    ctx.fillStyle = '#e8c36a';
+    ctx.font = '700 34px "Noto Serif CJK SC", "Songti SC", serif';
+    ctx.fillText('一条路，走到百年', W / 2, 1030);
+    ctx.fillStyle = 'rgba(245,239,226,0.55)';
+    ctx.font = '400 24px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('中国人民解放军建军100周年主题交互作品 · 数智新技艺赛道', W / 2, 1084);
+    ctx.fillText(dateStr, W / 2, 1128);
+
+    // AI 标识
+    ctx.save();
+    ctx.fillStyle = 'rgba(8,4,6,0.4)';
+    ctx.strokeStyle = 'rgba(232,195,106,0.42)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(110 + 18, 1274); ctx.lineTo(970 - 18, 1274);
+    ctx.quadraticCurveTo(970, 1274, 970, 1274 + 18);
+    ctx.lineTo(970, 1274 + 98 - 18);
+    ctx.quadraticCurveTo(970, 1274 + 98, 970 - 18, 1274 + 98);
+    ctx.lineTo(110 + 18, 1274 + 98);
+    ctx.quadraticCurveTo(110, 1274 + 98, 110, 1274 + 98 - 18);
+    ctx.lineTo(110, 1274 + 18);
+    ctx.quadraticCurveTo(110, 1274, 110 + 18, 1274);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f6e3b4';
+    ctx.font = '600 54px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.fillText('本作品含人工智能辅助创作内容', W / 2, 1274 + 49);
+    ctx.restore();
+  }
+
+  function openCertModal() {
+    let modal = document.getElementById('certModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'modal poster-modal';
+      modal.id = 'certModal';
+      modal.hidden = true;
+      const mask = document.createElement('div');
+      mask.className = 'modal-mask';
+      mask.addEventListener('click', function () { window.CV_MODAL.close('certModal'); });
+      const card = document.createElement('div');
+      card.className = 'modal-card poster-card';
+      const close = document.createElement('button');
+      close.className = 'modal-close'; close.type = 'button';
+      close.setAttribute('aria-label', '关闭'); close.textContent = '×';
+      close.addEventListener('click', function () { window.CV_MODAL.close('certModal'); });
+      const h = document.createElement('h3'); h.textContent = '百年同行者证书';
+      const prev = document.createElement('div'); prev.className = 'poster-preview';
+      const img = document.createElement('img'); img.id = 'certImg'; img.alt = '百年同行者证书';
+      prev.appendChild(img);
+      const tip = document.createElement('p'); tip.className = 'poster-tip'; tip.textContent = '手机端可长按图片保存；电脑端点击下方按钮下载。';
+      const actions = document.createElement('div'); actions.className = 'form-actions poster-actions';
+      const dl = document.createElement('a'); dl.className = 'btn btn-gold'; dl.id = 'certDownload';
+      dl.setAttribute('download', '百年同行者证书.png'); dl.href = '#'; dl.textContent = '下载证书 PNG';
+      const back = document.createElement('button'); back.type = 'button'; back.className = 'btn btn-ghost';
+      back.textContent = '返回'; back.addEventListener('click', function () { window.CV_MODAL.close('certModal'); });
+      actions.appendChild(dl); actions.appendChild(back);
+      card.appendChild(close); card.appendChild(h); card.appendChild(prev); card.appendChild(tip); card.appendChild(actions);
+      modal.appendChild(mask); modal.appendChild(card);
+      document.body.appendChild(modal);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1440;
+    drawCert(canvas);
+    const url = window.CV_WALL && window.CV_WALL.exportPng
+      ? window.CV_WALL.exportPng(canvas)
+      : canvas.toDataURL('image/png');
+    document.getElementById('certImg').src = url;
+    document.getElementById('certDownload').href = url;
+    window.CV_MODAL.open('certModal');
+  }
+
   /* ============ 启动 ============ */
   function init() {
     initModals();
@@ -1099,8 +1726,22 @@
     initScrollFX();
     initMediaExclusivity();
     initBgm();
+    initQuiz();
+    initBirthmap();
+    initCert();
     if (window.CV_WALL) window.CV_WALL.init();
     if (window.CV_FILM) window.CV_FILM.init();
+
+    /* 深链：#n1 等节点锚点在节点构建完成后定位 */
+    if (location.hash && /^#n\d+$/.test(location.hash)) {
+      const el = document.querySelector(location.hash);
+      if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 350);
+    }
+
+    /* PWA：https/http 环境下注册离线服务线程（file:// 直接打开时自动跳过） */
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
 
     const loader = document.getElementById('loader');
     if (loader) {
