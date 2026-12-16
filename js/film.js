@@ -138,7 +138,7 @@
   let photoSets = [];
 
   function preloadPhotos() {
-    const nodes = window.CV_DATA.nodes || [];
+    const nodes = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
     photoSets = nodes.map(function (n) {
       const items = (n.gallery && n.gallery.length ? n.gallery : (n.photo ? [n.photo] : []));
       return items.map(function (it) {

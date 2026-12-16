@@ -94,8 +94,23 @@ window.CV_DATA = {
       film: { start: 22, end: 33, year: '1929', title: '定向', caption: '思想建党、政治建军，古田会议指明了人民军队的前进方向。' }
     },
     {
-      id: 'n4',
+      id: 'n10',
       no: '04',
+      year: '1931',
+      dateLabel: '1931.11',
+      tag: '红色政权',
+      title: '瑞金建政 星火燎原',
+      text: '1931年11月7日至20日，中华苏维埃第一次全国代表大会在江西瑞金叶坪召开，宣告中华苏维埃共和国临时中央政府成立。中国共产党在局部地区开始执政实践，红军和苏维埃政权在反“围剿”斗争中不断发展壮大，为革命根据地建设和人民政权积累了宝贵经验。',
+      keywords: ['中华苏维埃共和国', '瑞金', '土地革命'],
+      art: 'soviet',
+      photo: { src: 'assets/photos/10-ruijin-site.jpg', alt: '瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会旧址', caption: '瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会、中央人民委员会旧址', place: '瑞金沙洲坝', artist: 'Zhangzhugang', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-23-52.jpg' },
+      gallery: [
+        { src: 'assets/photos/10-ruijin-site.jpg', role: '实景影像', place: '瑞金沙洲坝', alt: '瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会旧址', caption: '瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会、中央人民委员会旧址', artist: 'Zhangzhugang', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-23-52.jpg' }, { src: 'assets/photos/10-ruijin-parade.jpg', role: '历史资料照片', place: '瑞金叶坪', alt: '1931年11月中华苏维埃共和国临时中央政府成立阅兵仪式（历史照片）', caption: '1931年11月7日，中华苏维埃共和国临时中央政府在江西瑞金成立并举行阅兵仪式（历史资料照片）', artist: '中华苏维埃共和国（1931年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:1931_military_parade_of_formation_of_Chinese_Soviet_Republic.jpg' }, { src: 'assets/photos/10-soviet-note.jpg', role: '文献文物', place: '瑞金', alt: '中华苏维埃共和国国家银行发行的一元纸币', caption: '中华苏维埃共和国国家银行发行的一元纸币（20世纪30年代初）', artist: '中华苏维埃共和国国家银行', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chinese_Soviet_Republic.jpg' }, { src: 'assets/photos/10-ruijin-site-2.jpg', role: '实景影像', place: '瑞金沙洲坝', alt: '瑞金沙洲坝革命旧址——中央审计委员会等旧址', caption: '瑞金沙洲坝革命旧址——中央审计委员会、内务人民委员部、中央粮食人民委员部旧址', artist: 'Zhangzhugang', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-39-34.jpg' }
+      ]
+    },
+    {
+      id: 'n4',
+      no: '05',
       year: '1934—1936',
       dateLabel: '1934.10—1936.10',
       tag: '二万五千里',
@@ -123,7 +138,7 @@ window.CV_DATA = {
     },
     {
       id: 'n5',
-      no: '05',
+      no: '06',
       year: '1937—1945',
       dateLabel: '1937—1945',
       tag: '中流砥柱',
@@ -153,7 +168,7 @@ window.CV_DATA = {
     },
     {
       id: 'n6',
-      no: '06',
+      no: '07',
       year: '1949',
       dateLabel: '1946—1949',
       tag: '开国大典',
@@ -182,7 +197,7 @@ window.CV_DATA = {
     },
     {
       id: 'n7',
-      no: '07',
+      no: '08',
       year: '1950—1953',
       dateLabel: '1950.10—1953.07',
       tag: '保家卫国',
@@ -210,8 +225,38 @@ window.CV_DATA = {
       film: { start: 69, end: 80, year: '1950—1953', title: '卫国', caption: '雄赳赳，气昂昂，保家卫国，打出新中国的国威军威。' }
     },
     {
+      id: 'n11',
+      no: '09',
+      year: '1955—1970',
+      dateLabel: '1964.10—1970.04',
+      tag: '两弹一星',
+      title: '两弹一星 铸盾卫国',
+      text: '1955年，党中央作出发展原子能事业的战略决策。1964年10月16日，中国第一颗原子弹在新疆罗布泊爆炸成功；1967年6月17日，第一颗氢弹空爆试验成功；1970年4月24日，东方红一号人造地球卫星发射成功。广大科技工作者和部队官兵在艰苦条件下自力更生、协同攻关，铸就了“两弹一星”精神，为国家安全和国防现代化奠定坚实基石。',
+      keywords: ['两弹一星', '第一颗原子弹', '东方红一号'],
+      art: 'twobombs',
+      photo: { src: 'assets/photos/11-atomic-bomb.jpg', alt: '1964年10月16日中国第一颗原子弹爆炸成功（历史照片）', caption: '1964年10月16日，中国第一颗原子弹在新疆罗布泊爆炸成功（历史资料照片）', place: '罗布泊', artist: '《人民画报》（1965年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:1965-01_1964年_首次原子弹爆炸.jpg' },
+      gallery: [
+        { src: 'assets/photos/11-atomic-bomb.jpg', role: '历史资料照片', place: '罗布泊', alt: '1964年10月16日中国第一颗原子弹爆炸成功（历史照片）', caption: '1964年10月16日，中国第一颗原子弹在新疆罗布泊爆炸成功（历史资料照片）', artist: '《人民画报》（1965年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:1965-01_1964年_首次原子弹爆炸.jpg' }, { src: 'assets/photos/11-atomic-news.jpg', role: '文献文物', place: '北京', alt: '1964年《人民日报》关于中国第一颗原子弹爆炸成功的报道', caption: '1964年《人民日报》关于中国第一颗原子弹爆炸成功的报道（历史资料）', artist: '《人民画报》（1965年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:1965-01_1964年人民日报_首次原子弹爆炸.jpg' }, { src: 'assets/photos/11-dfh1.jpg', role: '历史资料照片', place: '北京', alt: '东方红一号人造地球卫星（1970年历史照片）', caption: '1970年4月24日，东方红一号人造地球卫星发射成功（历史资料照片）', artist: '新华社（1970年）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dongfanghong-1.jpg' }, { src: 'assets/photos/11-dfh1-model.jpg', role: '文献文物', place: '呼和浩特', alt: '航天科技展览中的东方红一号卫星实物展品', caption: '航天科技展览中的东方红一号卫星实物展品', artist: 'Brücke-Osteuropa', license: 'CC0', licenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', sourceUrl: 'https://commons.wikimedia.org/wiki/File:DFH-1_Satellite.jpg' }
+      ]
+    },
+    {
+      id: 'n12',
+      no: '10',
+      year: '1998—2008',
+      dateLabel: '1998.08—2008.05',
+      tag: '抢险救灾',
+      title: '抢险救灾 人民至上',
+      text: '从1998年长江、嫩江、松花江流域抗洪抢险，到2008年汶川特大地震抗震救灾，人民子弟兵始终冲锋在前。1998年夏，广大官兵和民兵预备役人员奋战在抗洪一线，用血肉之躯筑起“钢铁长城”；2008年5月12日汶川地震发生后，解放军和武警部队官兵迅速奔赴灾区，搜救被困群众、抢通生命通道、运送救灾物资，用实际行动诠释了人民军队为人民的根本宗旨。',
+      keywords: ['九八抗洪', '汶川抗震', '人民子弟兵'],
+      art: 'relief',
+      photo: { src: 'assets/photos/12-wenchuan-rescue.jpg', alt: '2008年汶川地震中救援人员将被困50余小时的老人救出', caption: '2008年5月，汶川地震中，被困50余小时的老人被救援人员救出（历史资料照片）', place: '都江堰', artist: 'Courtesy of Miniwiki.org', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sichuan_earthquake_save..JPG' },
+      gallery: [
+        { src: 'assets/photos/12-wenchuan-rescue.jpg', role: '历史资料照片', place: '都江堰', alt: '2008年汶川地震中救援人员将被困50余小时的老人救出', caption: '2008年5月，汶川地震中，被困50余小时的老人被救援人员救出（历史资料照片）', artist: 'Courtesy of Miniwiki.org', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sichuan_earthquake_save..JPG' }, { src: 'assets/photos/12-wenchuan-relief.jpg', role: '历史资料照片', place: '成都双流国际机场', alt: '2008年5月18日救灾物资运抵成都双流国际机场', caption: '2008年5月18日，救灾物资运抵成都双流国际机场（历史资料照片）', artist: 'Tech. Sgt. Chris Vadnais（美国国防部）', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_080518-F-9750V-006.jpg' }, { src: 'assets/photos/12-wenchuan-mourning.jpg', role: '实景影像', place: '北京天安门广场', alt: '2008年5月19日全国哀悼日天安门广场下半旗悼念汶川地震遇难同胞', caption: '2008年5月19日全国哀悼日，天安门广场下半旗悼念汶川地震遇难同胞', artist: 'Neo-Jay', license: 'CC BY-SA 3.0', licenseUrl: 'http://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:National_mourning_for_2008_Sichuan_earthquake_victims_-_Tiananmen_Square,_Beijing,_2008-05-19_(Cropped).jpg' }
+      ]
+    },
+    {
       id: 'n8',
-      no: '08',
+      no: '11',
       year: '2012—2022',
       dateLabel: '2012—2022',
       tag: '新时代强军',
@@ -239,7 +284,7 @@ window.CV_DATA = {
     },
     {
       id: 'n9',
-      no: '09',
+      no: '12',
       year: '2027',
       dateLabel: '2027',
       tag: '青春接力',

@@ -516,6 +516,7 @@
     const nodes = window.CV_DATA.nodes;
     const nodeEls = [];
     const railBtns = [];
+    const visited = new Set();
     const LIT_KEY = 'cv' + '_lit_' + 'v1';
     let litSet = new Set();
     try {
@@ -589,7 +590,7 @@
         frame.appendChild(nextB);
         const no = document.createElement('span');
         no.className = 'art-no';
-        no.textContent = n.no + ' / 09';
+        no.textContent = n.no + ' / ' + String(nodes.length).padStart(2, '0');
         frame.appendChild(no);
         artDiv.appendChild(frame);
 
@@ -736,7 +737,7 @@
         if (window.CV_TOAST) {
           if (on) {
             const remain = nodes.length - litSet.size;
-            window.CV_TOAST(remain > 0 ? '已点亮「' + n.tag + '」，还有 ' + remain + ' 个坐标待点亮' : '九个历史坐标已全部点亮 ★');
+            window.CV_TOAST(remain > 0 ? '已点亮「' + n.tag + '」，还有 ' + remain + ' 个坐标待点亮' : nodes.length + ' 个历史坐标已全部点亮 ★');
           } else {
             window.CV_TOAST('已取消点亮「' + n.tag + '」');
           }
@@ -841,8 +842,12 @@
     function setActive(i) {
       if (i === activeIdx || i < 0 || i >= nodeEls.length) return;
       activeIdx = i;
+      visited.add(i);
       nodeEls.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
-      railBtns.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+      railBtns.forEach(function (el, k) {
+        el.classList.toggle('is-active', k === i);
+        el.classList.toggle('is-visited', visited.has(k));
+      });
       if (railProgress) railProgress.style.height = (((i + 0.5) / nodeEls.length) * 100).toFixed(1) + '%';
       /* 侧边栏激活项自动滚动到可视区中部，避免长视口下末尾项被截断 */
       if (railList) {
@@ -1070,6 +1075,7 @@
     const backTop = document.getElementById('backTop');
     const navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
     const sectionIds = ['scroll', 'film', 'wall'];
+    const visitedSections = new Set();
     let ticking = false;
     if (backTop) {
       backTop.addEventListener('click', function () {
@@ -1091,8 +1097,12 @@
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= probe) current = id;
       });
+      if (current) visitedSections.add(current);
       navLinks.forEach(function (a) {
-        a.classList.toggle('is-current', a.getAttribute('href') === '#' + current);
+        const href = a.getAttribute('href') || '';
+        const id = href.charAt(0) === '#' ? href.slice(1) : '';
+        a.classList.toggle('is-current', href === '#' + current);
+        a.classList.toggle('is-visited', visitedSections.has(id));
       });
     }
     function onScroll() {
