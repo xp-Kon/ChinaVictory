@@ -875,6 +875,14 @@
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.42;
+    audio.muted = false;
+    audio.defaultMuted = false;
+    audio.setAttribute('playsinline', '');
+    audio.setAttribute('webkit-playsinline', '');
+    /* iOS 17+ Safari：指定播放会话类型，静音拨片开启时也能播放背景音乐 */
+    try {
+      if (navigator.audioSession && 'type' in navigator.audioSession) navigator.audioSession.type = 'playback';
+    } catch (e) {}
 
     function otherPlaying() {
       const medias = document.querySelectorAll('audio, video');
@@ -893,12 +901,12 @@
       if (btn) {
         btn.classList.toggle('is-on', enabled);
         btn.classList.toggle('is-playing', playing);
-        btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
       }
       if (label) {
-        if (!enabled) label.textContent = '背景音乐：关';
-        else if (playing) label.textContent = '背景音乐：开';
-        else label.textContent = blocked ? '背景音乐：点击开启' : '背景音乐：开';
+        if (playing) label.textContent = '背景音乐：开';
+        else if (!enabled) label.textContent = '背景音乐：关';
+        else label.textContent = '背景音乐：点击开启';
       }
     }
 
@@ -912,6 +920,8 @@
       };
       document.addEventListener('pointerdown', unlock, true);
       document.addEventListener('touchstart', unlock, { capture: true, passive: true });
+      document.addEventListener('touchend', unlock, { capture: true, passive: true });
+      document.addEventListener('click', unlock, true);
       document.addEventListener('keydown', unlock, true);
       document.addEventListener('wheel', unlock, { capture: true, passive: true });
     }
@@ -919,6 +929,7 @@
     function attemptPlay() {
       if (!enabled || document.hidden || otherPlaying()) { updateUI(); return; }
       try {
+        audio.muted = false;
         const p = audio.play();
         if (p && p.then) {
           p.then(function () {
@@ -952,16 +963,18 @@
 
     if (btn) {
       btn.addEventListener('click', function () {
-        enabled = !enabled;
-        if (enabled) {
+        /* 未播放（含被浏览器拦截）时点击 = 立即播放；正在播放时点击 = 关闭 */
+        if (!audio.paused && enabled) {
+          enabled = false;
+          audio.pause();
+        } else {
+          enabled = true;
           blocked = false;
           if (otherPlaying()) {
             if (window.CV_TOAST) window.CV_TOAST('当前音视频结束后将自动恢复背景音乐');
           } else {
             attemptPlay();
           }
-        } else {
-          audio.pause();
         }
         updateUI();
       });
@@ -994,10 +1007,19 @@
       updateUI();
     });
     audio.addEventListener('pause', updateUI);
+    audio.addEventListener('playing', function () {
+      blocked = false;
+      updateUI();
+    });
+    /* 微信内置浏览器 iOS 端：在 WeixinJSBridgeReady 后再次尝试播放 */
+    document.addEventListener('WeixinJSBridgeReady', function () {
+      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+    }, false);
     window.CV_BGM = {
       audio: audio,
       isEnabled: function () { return enabled; },
-      pause: holdForMedia
+      pause: holdForMedia,
+      play: function () { enabled = true; blocked = false; attemptPlay(); }
     };
 
     updateUI();
