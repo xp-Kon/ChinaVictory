@@ -67,11 +67,11 @@
       <div class="section-head reveal">
         <p class="kicker">卷 一 · 交 互 长 卷</p>
         <h2>一条路，走到百年</h2>
-        <p class="section-desc">十二个历史坐标，一条走了百年的路。向下滚动，让每一个坐标依次点亮；也可以点击年份直接前往，或点击“点亮坐标”为这段历史点亮一盏星火。</p>
+        <p class="section-desc">十三个历史坐标，一条走了百年的路。向下滚动，让每一个坐标依次点亮；也可以点击年份直接前往，或点击“点亮坐标”为这段历史点亮一盏星火。</p>
         <div class="section-stats">
           <div><b>100</b><span>年风雨征程</span></div>
           <div><b>12</b><span>个历史坐标</span></div>
-          <div><b>48</b><span>张真实史料影像</span></div>
+          <div><b>50</b><span>张真实史料影像</span></div>
           <div><b id="litCount">0</b><span>已点亮坐标</span></div>
         </div>
       </div>
@@ -95,7 +95,7 @@
       <div class="section-head reveal">
         <p class="kicker">卷 二 · 百 秒 百 年</p>
         <h2>《百秒百年》</h2>
-        <p class="section-desc">100 秒、9 个篇章，从 1927 走到 2027。整段影像由 37 张真实史料照片连续缓推、交叉淡入构成（逐张署名）；配乐由 Web Audio 实时合成。</p>
+        <p class="section-desc">100 秒、9 个篇章，从 1927 走到 2027。整段影像由 51 张真实史料照片连续缓推、交叉淡入构成（逐张署名）；配乐为本地原创管弦配乐。</p>
       </div>
 
       <div class="film-shell reveal">
@@ -204,7 +204,8 @@
 
   <canvas id="posterCanvas" width="1080" height="1440" hidden></canvas>
   <audio id="bgmAudio" src="assets/media/bgm-origin.mp3" loop preload="auto"></audio>
-  <button class="bgm-toggle" id="bgmToggle" type="button" aria-label="背景音乐开关" aria-pressed="true" title="背景音乐开/关（音视频播放时自动暂停）">
+  <audio id="filmAudio" src="assets/media/film-bgm.mp3" preload="auto"></audio>
+  <button class="bgm-toggle" id="bgmToggle" type="button" aria-label="背景音乐开关" aria-pressed="true" title="点击开启/关闭背景音乐（进入页面自动播放）">
     <span class="bgm-icon" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="bgm-label" id="bgmLabel">背景音乐：开</span>
   </button>

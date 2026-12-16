@@ -104,18 +104,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   position: relative;
 }
 .topnav a:hover, .topnav button:hover, .topnav a.is-current { color: var(--gold-light); }
-.topnav a.is-visited { color: rgba(246, 227, 180, 0.86); }
+.topnav a.is-visited { color: var(--gold); }
 .topnav a.is-visited:not(.is-current)::after {
   content: "";
   position: absolute;
   left: 50%;
   bottom: -7px;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--gold);
   transform: translateX(-50%);
-  opacity: 0.78;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(232, 195, 106, 0.75);
 }
 .topnav a.is-current::after {
   content: "";
@@ -524,10 +525,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   line-height: 1.24;
   letter-spacing: 0.02em;
   color: #fff8ec;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .node-title em {
   font-style: normal;
   color: var(--gold);
+  white-space: nowrap;
 }
 .node-body {
   margin: 0 0 22px;
@@ -640,8 +644,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 }
 #railList button:hover { color: var(--gold-light); }
 #railList li.is-lit button::before { background: rgba(232, 195, 106, 0.5); border-color: rgba(232, 195, 106, 0.8); }
-#railList li.is-visited button { color: rgba(245, 239, 226, 0.8); }
-#railList li.is-visited button::before { background: rgba(232, 195, 106, 0.36); border-color: rgba(232, 195, 106, 0.85); }
+#railList li.is-visited button { color: var(--gold-light); }
+#railList li.is-visited button::before { background: var(--gold); border-color: var(--gold); }
 #railList li.is-active button { color: var(--gold); }
 #railList li.is-active button::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px rgba(232, 195, 106, 0.8); }
 #railList .rail-thumb {

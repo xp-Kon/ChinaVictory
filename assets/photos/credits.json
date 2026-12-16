@@ -1,6 +1,39 @@
 {
   "description": "本作品使用的全部真实史料图片与音视频素材及其授权信息（取自 Wikimedia Commons API extmetadata），逐条署名。",
   "photos": {
+    "01-zhou-enlai-1927.jpg": {
+      "node": "n1",
+      "nodeTitle": "南昌城头 一声枪响",
+      "title": "周恩来（1927年）——南昌起义主要领导人之一（历史资料照片）",
+      "alt": "周恩来（1927年）——南昌起义主要领导人之一",
+      "role": "历史资料照片",
+      "artist": "佚名（1927年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhou_Enlai_1927.jpg"
+    },
+    "01-ye-ting.jpg": {
+      "node": "n1",
+      "nodeTitle": "南昌城头 一声枪响",
+      "title": "叶挺——南昌起义主要领导人之一，抗日战争时期任新四军军长（历史资料照片）",
+      "alt": "叶挺（抗日战争时期任新四军军长）——南昌起义主要领导人之一",
+      "role": "历史资料照片",
+      "artist": "佚名（20世纪30—40年代）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ye_Ting.jpg"
+    },
+    "01-he-long-1955.jpg": {
+      "node": "n1",
+      "nodeTitle": "南昌城头 一声枪响",
+      "title": "贺龙（1955年）——南昌起义主要领导人之一（历史资料照片）",
+      "alt": "贺龙（1955年）——南昌起义主要领导人之一",
+      "role": "历史资料照片",
+      "artist": "林扬 / 《解放军画报》（1955年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:He_Long.jpg"
+    },
     "01-nanchang.jpg": {
       "node": "n1",
       "nodeTitle": "南昌城头 一声枪响",
@@ -37,6 +70,40 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nanchang_Bayi_Guangchang_20120723-20.jpg"
     },
+    "02-mao1927.jpg": {
+      "node": "n2",
+      "nodeTitle": "三湾改编 党指挥枪",
+      "title": "1927年的毛泽东（历史资料照片）",
+      "alt": "1927年的毛泽东（历史照片）",
+      "role": "历史资料照片",
+      "artist": "佚名（1927年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mao1927.jpg"
+    },
+    "02-qiushou-uprising-1927.jpg": {
+      "node": "n2",
+      "nodeTitle": "三湾改编 党指挥枪",
+      "title": "参加1927年秋收起义的部分同志1937年9月在延安合影，后排左三为毛泽东（历史资料照片）",
+      "alt": "参加1927年秋收起义的部分同志1937年9月在延安合影",
+      "role": "历史资料照片",
+      "place": "延安",
+      "artist": "佚名（1937年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1927_Autumn_Harvest_Riot_participants.jpg"
+    },
+    "02-zhu-de-1955.jpg": {
+      "node": "n2",
+      "nodeTitle": "三湾改编 党指挥枪",
+      "title": "朱德（1955年）——率部上井冈山与毛泽东会师（历史资料照片）",
+      "alt": "朱德（1955年）——率部上井冈山与毛泽东会师",
+      "role": "历史资料照片",
+      "artist": "齐观山 / 新华社（1955年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhu_De.jpg"
+    },
     "02-sanwan.jpg": {
       "node": "n2",
       "nodeTitle": "三湾改编 党指挥枪",
@@ -48,18 +115,6 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wuzhi_Peak,_Jinggangshan_(20250124122509).jpg"
-    },
-    "02-huangyangjie.jpg": {
-      "node": "n2",
-      "nodeTitle": "三湾改编 党指挥枪",
-      "title": "黄洋界哨所——1928年黄洋界保卫战发生地",
-      "alt": "井冈山黄洋界哨所",
-      "role": "实景影像",
-      "place": "黄洋界哨所",
-      "artist": "N509FZ",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huangyangjie_Fortress_(20250124102311).jpg"
     },
     "02-longjiang.jpg": {
       "node": "n2",
@@ -85,17 +140,16 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Site_of_Joining_Forces_in_Wenjiashi_of_Autumn_Harvest_Uprising_008.jpg"
     },
-    "02-mao1927.jpg": {
-      "node": "n2",
-      "nodeTitle": "三湾改编 党指挥枪",
-      "title": "1927年的毛泽东（历史资料照片）",
-      "alt": "1927年的毛泽东（历史照片）",
-      "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1927年）",
+    "03-poster.jpg": {
+      "node": "n3",
+      "nodeTitle": "古田会议 定向领航",
+      "title": "红四军政治教育宣传画（复制件）——古田会议决议在部队中的传播",
+      "alt": "红四军政治教育宣传画（复制件）",
+      "role": "文献文物",
+      "artist": "原作者不详（复制件收藏陈列：龙门县红四师休整地学习教育中心）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mao1927.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%B3%E4%BA%8E%E7%BA%A0%E6%AD%A3%E5%85%9A%E5%86%85%E7%9A%84%E9%94%99%E8%AF%AF%E6%80%9D%E6%83%B3%E5%AE%A3%E4%BC%A0%E7%94%BB.jpg"
     },
     "03-gutian.jpg": {
       "node": "n3",
@@ -109,17 +163,97 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shanghang_Gutian_Huiyi_Huizhi_2013.10.07_16-06-42.jpg"
     },
-    "03-poster.jpg": {
-      "node": "n3",
-      "nodeTitle": "古田会议 定向领航",
-      "title": "红四军政治教育宣传画（复制件）——古田会议决议在部队中的传播",
-      "alt": "红四军政治教育宣传画（复制件）",
-      "role": "文献文物",
-      "place": "",
-      "artist": "原作者不详（复制件收藏陈列：龙门县红四师休整地学习教育中心）",
+    "10-ruijin-parade.jpg": {
+      "node": "n10",
+      "nodeTitle": "瑞金建政 星火燎原",
+      "title": "1931年11月7日，中华苏维埃共和国临时中央政府在江西瑞金成立并举行阅兵仪式（历史资料照片）",
+      "alt": "1931年11月中华苏维埃共和国临时中央政府成立阅兵仪式（历史照片）",
+      "role": "历史资料照片",
+      "place": "瑞金叶坪",
+      "artist": "中华苏维埃共和国（1931年）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%B3%E4%BA%8E%E7%BA%A0%E6%AD%A3%E5%85%9A%E5%86%85%E7%9A%84%E9%94%99%E8%AF%AF%E6%80%9D%E6%83%B3%E5%AE%A3%E4%BC%A0%E7%94%BB.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1931_military_parade_of_formation_of_Chinese_Soviet_Republic.jpg"
+    },
+    "10-soviet-note.jpg": {
+      "node": "n10",
+      "nodeTitle": "瑞金建政 星火燎原",
+      "title": "中华苏维埃共和国国家银行发行的一元纸币（20世纪30年代初）",
+      "alt": "中华苏维埃共和国国家银行发行的一元纸币",
+      "role": "文献文物",
+      "place": "瑞金",
+      "artist": "中华苏维埃共和国国家银行",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Soviet_Republic.jpg"
+    },
+    "10-ruijin-site.jpg": {
+      "node": "n10",
+      "nodeTitle": "瑞金建政 星火燎原",
+      "title": "瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会、中央人民委员会旧址",
+      "alt": "瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会旧址",
+      "role": "实景影像",
+      "place": "瑞金沙洲坝",
+      "artist": "Zhangzhugang",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-23-52.jpg"
+    },
+    "10-ruijin-site-2.jpg": {
+      "node": "n10",
+      "nodeTitle": "瑞金建政 星火燎原",
+      "title": "瑞金沙洲坝革命旧址——中央审计委员会、内务人民委员部、中央粮食人民委员部旧址",
+      "alt": "瑞金沙洲坝革命旧址——中央审计委员会等旧址",
+      "role": "实景影像",
+      "place": "瑞金沙洲坝",
+      "artist": "Zhangzhugang",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-39-34.jpg"
+    },
+    "04-red-army-1930s.jpg": {
+      "node": "n4",
+      "nodeTitle": "万里长征 信念如炬",
+      "title": "中国工农红军战士合影（20世纪30年代·历史资料照片）",
+      "alt": "中国工农红军战士合影（20世纪30年代）",
+      "role": "历史资料照片",
+      "artist": "中华苏维埃共和国（20世纪30年代）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Army_2.jpg"
+    },
+    "04-long-march-1930s.jpg": {
+      "node": "n4",
+      "nodeTitle": "万里长征 信念如炬",
+      "title": "长征途中红军干部向部队讲话（20世纪30年代·历史资料照片）",
+      "alt": "长征途中红军干部向部队讲话（20世纪30年代）",
+      "role": "历史资料照片",
+      "artist": "佚名（20世纪30年代）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long-march.jpg"
+    },
+    "04-red-together-1935.jpg": {
+      "node": "n4",
+      "nodeTitle": "万里长征 信念如炬",
+      "title": "1935年6月，红一方面军与红四方面军在四川西部胜利会师；右图为红四方面军在长征路上刻在石碑上的标语（历史资料照片）",
+      "alt": "1935年6月，红一方面军与红四方面军在四川西部胜利会师",
+      "role": "历史资料照片",
+      "artist": "佚名（1935年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-together.jpg"
+    },
+    "04-jiajinshan-1935.jpg": {
+      "node": "n4",
+      "nodeTitle": "万里长征 信念如炬",
+      "title": "1935年6月，红军长征翻越夹金山（历史资料照片）",
+      "alt": "1935年6月，红军长征翻越夹金山",
+      "role": "历史资料照片",
+      "artist": "《人民画报》（1967年刊载）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1967-10_红军时期夹金山.jpg"
     },
     "04-changzheng.jpg": {
       "node": "n4",
@@ -169,6 +303,61 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memorial_Hall_of_Red_Army_Crossing_Chisui_River_Four_Times_(20260206151449).jpg"
     },
+    "05-tianhan-nieer.jpg": {
+      "node": "n5",
+      "nodeTitle": "浴血抗战 山河不屈",
+      "title": "《义勇军进行曲》词作者田汉（右）与曲作者聂耳（左），1933年（历史资料照片）",
+      "alt": "田汉（右）与聂耳（左），1933年",
+      "role": "历史资料照片",
+      "artist": "佚名（1933年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tian_Han_and_Nie_Er.jpg"
+    },
+    "05-wanping.jpg": {
+      "node": "n5",
+      "nodeTitle": "浴血抗战 山河不屈",
+      "title": "奔赴战斗岗位的宛平城守军士兵（1937年·历史资料照片）",
+      "alt": "奔赴战斗岗位的宛平城守军士兵（1937年历史照片）",
+      "role": "历史资料照片",
+      "artist": "佚名（1937年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Soldier_Went_Out_of_Wanping.jpg"
+    },
+    "05-29army.jpg": {
+      "node": "n5",
+      "nodeTitle": "浴血抗战 山河不屈",
+      "title": "第29军将士坚守阵地，抗击日军（1937年·历史资料照片）",
+      "alt": "第29军将士抗击日军（1937年历史照片）",
+      "role": "历史资料照片",
+      "artist": "佚名（1937年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Army_29_Fighting_1937.jpg"
+    },
+    "05-greatwall.jpg": {
+      "node": "n5",
+      "nodeTitle": "浴血抗战 山河不屈",
+      "title": "八路军转战长城浮图峪（沙飞 摄，1938年·历史资料照片）",
+      "alt": "八路军在浮图峪长城战斗（沙飞摄，1938年）",
+      "role": "历史资料照片",
+      "artist": "沙飞（1938年）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eighth_Route_Army_fighting_on_Futuyu_Great_Wall,_1938.jpg"
+    },
+    "05-baituan.jpg": {
+      "node": "n5",
+      "nodeTitle": "浴血抗战 山河不屈",
+      "title": "百团大战——八路军攻克娘子关（1940年·历史资料照片）",
+      "alt": "百团大战：八路军攻克娘子关（1940年历史照片）",
+      "role": "历史资料照片",
+      "artist": "佚名（1940年，新华社《军事世界》翻印）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hundred_Regiments_Offensive_1940.jpg"
+    },
     "05-kangzhan.jpg": {
       "node": "n5",
       "nodeTitle": "浴血抗战 山河不屈",
@@ -181,65 +370,49 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lugouqiao2.jpg"
     },
-    "05-wanping.jpg": {
-      "node": "n5",
-      "nodeTitle": "浴血抗战 山河不屈",
-      "title": "奔赴战斗岗位的宛平城守军士兵（1937年·历史资料照片）",
-      "alt": "奔赴战斗岗位的宛平城守军士兵（1937年历史照片）",
+    "06-beiping.jpg": {
+      "node": "n6",
+      "nodeTitle": "解放全中国 换了人间",
+      "title": "人民解放军进入北平（1949年1月31日·历史资料照片）",
+      "alt": "人民解放军进入北平（1949年1月31日历史照片）",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1937年）",
+      "artist": "佚名（1949年1月31日）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Soldier_Went_Out_of_Wanping.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg"
     },
-    "05-29army.jpg": {
-      "node": "n5",
-      "nodeTitle": "浴血抗战 山河不屈",
-      "title": "第29军将士坚守阵地，抗击日军（1937年·历史资料照片）",
-      "alt": "第29军将士抗击日军（1937年历史照片）",
-      "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1937年）",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Army_29_Fighting_1937.jpg"
+    "06-boat.jpg": {
+      "node": "n6",
+      "nodeTitle": "解放全中国 换了人间",
+      "title": "渡江战役中使用过的木船（中国国家博物馆藏）",
+      "alt": "渡江战役使用的木船（中国国家博物馆藏）",
+      "role": "文献文物",
+      "artist": "Shujianyang",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wooden_ship_at_NMC.jpg"
     },
-    "05-baituan.jpg": {
-      "node": "n5",
-      "nodeTitle": "浴血抗战 山河不屈",
-      "title": "百团大战——八路军攻克娘子关（1940年·历史资料照片）",
-      "alt": "百团大战：八路军攻克娘子关（1940年历史照片）",
+    "06-nanjing.jpg": {
+      "node": "n6",
+      "nodeTitle": "解放全中国 换了人间",
+      "title": "人民解放军占领南京总统府（邹健东 摄，1949年4月·历史资料照片）",
+      "alt": "人民解放军占领南京总统府（1949年4月）",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1940年，新华社《军事世界》翻印）",
+      "artist": "邹健东（1949年4月）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hundred_Regiments_Offensive_1940.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:People%27s_Liberation_Army_occupied_the_presidential_palace_1949.jpg"
     },
-    "05-greatwall.jpg": {
-      "node": "n5",
-      "nodeTitle": "浴血抗战 山河不屈",
-      "title": "八路军转战长城浮图峪（沙飞 摄，1938年·历史资料照片）",
-      "alt": "八路军在浮图峪长城战斗（沙飞摄，1938年）",
+    "06-ceremony.jpg": {
+      "node": "n6",
+      "nodeTitle": "解放全中国 换了人间",
+      "title": "开国大典——1949年10月1日，毛泽东主席在天安门城楼上宣告中华人民共和国中央人民政府成立（历史资料照片）",
+      "alt": "开国大典（1949年10月1日历史照片）",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "沙飞（1938年）",
+      "artist": "佚名（1949年10月1日）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eighth_Route_Army_fighting_on_Futuyu_Great_Wall,_1938.jpg"
-    },
-    "05-tianhan-nieer.jpg": {
-      "node": "n5",
-      "nodeTitle": "浴血抗战 山河不屈",
-      "title": "《义勇军进行曲》词作者田汉（右）与曲作者聂耳（左），1933年（历史资料照片）",
-      "alt": "田汉（右）与聂耳（左），1933年",
-      "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1933年）",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tian_Han_and_Nie_Er.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG"
     },
     "06-kaiguo.jpg": {
       "node": "n6",
@@ -253,53 +426,49 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiananmen_beijing_Panorama.jpg"
     },
-    "06-ceremony.jpg": {
-      "node": "n6",
-      "nodeTitle": "解放全中国 换了人间",
-      "title": "开国大典——1949年10月1日，毛泽东主席在天安门城楼上宣告中华人民共和国中央人民政府成立（历史资料照片）",
-      "alt": "开国大典（1949年10月1日历史照片）",
+    "07-cpv-soldier-1950.jpg": {
+      "node": "n7",
+      "nodeTitle": "抗美援朝 国威军威",
+      "title": "1950年，中国人民志愿军战士在朝鲜前线（历史资料照片）",
+      "alt": "1950年朝鲜战争中的中国人民志愿军战士",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1949年10月1日）",
+      "artist": "《人民画报》（1951年3月）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:195103_1950年朝鲜战争中国志愿军士兵.png"
     },
-    "06-nanjing.jpg": {
-      "node": "n6",
-      "nodeTitle": "解放全中国 换了人间",
-      "title": "人民解放军占领南京总统府（邹健东 摄，1949年4月·历史资料照片）",
-      "alt": "人民解放军占领南京总统府（1949年4月）",
+    "07-peng-dehuai-1950.jpg": {
+      "node": "n7",
+      "nodeTitle": "抗美援朝 国威军威",
+      "title": "1950年，彭德怀任中国人民志愿军司令员兼政治委员（历史资料照片）",
+      "alt": "1950年彭德怀赴朝鲜前留影",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "邹健东（1949年4月）",
+      "artist": "佚名（1950年）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:People%27s_Liberation_Army_occupied_the_presidential_palace_1949.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1950_Pang_Dehuai_going_to_Korea.jpg"
     },
-    "06-beiping.jpg": {
-      "node": "n6",
-      "nodeTitle": "解放全中国 换了人间",
-      "title": "人民解放军进入北平（1949年1月31日·历史资料照片）",
-      "alt": "人民解放军进入北平（1949年1月31日历史照片）",
+    "07-shangganling.jpg": {
+      "node": "n7",
+      "nodeTitle": "抗美援朝 国威军威",
+      "title": "上甘岭阵地上的志愿军战士（1952年·历史资料照片）",
+      "alt": "上甘岭阵地上的志愿军战士（1952年历史照片）",
       "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1949年1月31日）",
+      "artist": "佚名（1952年）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Triangle_Hill_Chinese_Infantrymen.jpg"
     },
-    "06-boat.jpg": {
-      "node": "n6",
-      "nodeTitle": "解放全中国 换了人间",
-      "title": "渡江战役中使用过的木船（中国国家博物馆藏）",
-      "alt": "渡江战役使用的木船（中国国家博物馆藏）",
-      "role": "文献文物",
-      "place": "",
-      "artist": "Shujianyang",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wooden_ship_at_NMC.jpg"
+    "07-return.jpg": {
+      "node": "n7",
+      "nodeTitle": "抗美援朝 国威军威",
+      "title": "志愿军部队凯旋回国（1958年·历史资料照片）",
+      "alt": "志愿军部队凯旋回国（1958年历史照片）",
+      "role": "历史资料照片",
+      "artist": "韓荣志（1958年春）",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_troops_leaving_Korea.jpg"
     },
     "07-kmyc.jpg": {
       "node": "n7",
@@ -325,30 +494,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Broken_bridge_of_Yalu_River_in_Dandong.jpg"
     },
-    "07-shangganling.jpg": {
-      "node": "n7",
-      "nodeTitle": "抗美援朝 国威军威",
-      "title": "上甘岭阵地上的志愿军战士（1952年·历史资料照片）",
-      "alt": "上甘岭阵地上的志愿军战士（1952年历史照片）",
-      "role": "历史资料照片",
-      "place": "",
-      "artist": "佚名（1952年）",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Triangle_Hill_Chinese_Infantrymen.jpg"
-    },
-    "07-return.jpg": {
-      "node": "n7",
-      "nodeTitle": "抗美援朝 国威军威",
-      "title": "志愿军部队凯旋回国（1958年·历史资料照片）",
-      "alt": "志愿军部队凯旋回国（1958年历史照片）",
-      "role": "历史资料照片",
-      "place": "",
-      "artist": "韓荣志（1958年春）",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_troops_leaving_Korea.jpg"
-    },
     "07-tower.jpg": {
       "node": "n7",
       "nodeTitle": "抗美援朝 国威军威",
@@ -360,138 +505,6 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memorial_Tower_to_Resist_U.S._Aggression_and_Aid_Korea.jpg"
-    },
-    "08-xinshidai.jpg": {
-      "node": "n8",
-      "nodeTitle": "强军兴军 迈向一流",
-      "title": "辽宁舰——中国人民解放军海军第一艘航空母舰",
-      "alt": "中国人民解放军海军辽宁舰航行照",
-      "role": "实景影像",
-      "place": "辽宁舰",
-      "artist": "Baycrest",
-      "license": "CC BY-SA 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg"
-    },
-    "08-liaoning2.jpg": {
-      "node": "n8",
-      "nodeTitle": "强军兴军 迈向一流",
-      "title": "辽宁舰编队远海训练（日本防卫省统合幕僚监部公布影像）",
-      "alt": "辽宁舰编队远海训练（日本防卫省统合幕僚监部公布照片）",
-      "role": "实景影像",
-      "place": "辽宁舰编队",
-      "artist": "日本防衛省・統合幕僚監部",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLANS_Liaoning_(CV-16)_20210404.jpg"
-    },
-    "08-j15.jpg": {
-      "node": "n8",
-      "nodeTitle": "强军兴军 迈向一流",
-      "title": "歼-15舰载战斗机从辽宁舰滑跃起飞（日本防卫省统合幕僚监部公布影像）",
-      "alt": "歼-15舰载战斗机从辽宁舰滑跃起飞",
-      "role": "实景影像",
-      "place": "辽宁舰",
-      "artist": "日本防衛省・統合幕僚監部",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Liaoning_(CV-16)_20220511.jpg"
-    },
-    "08-j20.jpg": {
-      "node": "n8",
-      "nodeTitle": "强军兴军 迈向一流",
-      "title": "庆祝建党100周年空中梯队飞行表演中的歼-20",
-      "alt": "庆祝建党100周年空中梯队飞行表演中的歼-20",
-      "role": "实景影像",
-      "place": "北京",
-      "artist": "維基小霸王",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E5%85%9A%E7%99%BE%E5%B9%B4_%E7%A9%BA%E4%B8%AD%E6%A2%AF%E9%98%9F%E9%A3%9E%E8%A1%8C%E8%A1%A8%E6%BC%94_J-20_1.jpg"
-    },
-    "09-jieli.jpg": {
-      "node": "n9",
-      "nodeTitle": "建军百年 吾辈接力",
-      "title": "人民英雄纪念碑（北京天安门广场）——铭记历史，青春接力",
-      "alt": "北京天安门广场人民英雄纪念碑",
-      "role": "实景影像",
-      "place": "人民英雄纪念碑",
-      "artist": "Yaoleilei",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jinianbei.jpg"
-    },
-    "09-pioneers.jpg": {
-      "node": "n9",
-      "nodeTitle": "建军百年 吾辈接力",
-      "title": "人民英雄纪念碑前执勤的少先队员——青春接力",
-      "alt": "人民英雄纪念碑前执勤的少先队员",
-      "role": "实景影像",
-      "place": "人民英雄纪念碑",
-      "artist": "CEphoto, Uwe Aranas",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_China_Tiananmen-Square-Young_Pioneers_of_China-01.jpg"
-    },
-    "09-square.jpg": {
-      "node": "n9",
-      "nodeTitle": "建军百年 吾辈接力",
-      "title": "天安门广场与人民英雄纪念碑",
-      "alt": "天安门广场与人民英雄纪念碑",
-      "role": "实景影像",
-      "place": "天安门广场",
-      "artist": "Dan Lundberg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160503_China_5680_crop_Beijing_sRGB_(29367734464).jpg"
-    },
-    "10-ruijin-site.jpg": {
-      "node": "n10",
-      "nodeTitle": "瑞金建政 星火燎原",
-      "title": "瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会、中央人民委员会旧址",
-      "alt": "瑞金沙洲坝革命旧址——中华苏维埃共和国中央执行委员会旧址",
-      "role": "实景影像",
-      "place": "瑞金沙洲坝",
-      "artist": "Zhangzhugang",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-23-52.jpg"
-    },
-    "10-ruijin-parade.jpg": {
-      "node": "n10",
-      "nodeTitle": "瑞金建政 星火燎原",
-      "title": "1931年11月7日，中华苏维埃共和国临时中央政府在江西瑞金成立并举行阅兵仪式（历史资料照片）",
-      "alt": "1931年11月中华苏维埃共和国临时中央政府成立阅兵仪式（历史照片）",
-      "role": "历史资料照片",
-      "place": "瑞金叶坪",
-      "artist": "中华苏维埃共和国（1931年）",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1931_military_parade_of_formation_of_Chinese_Soviet_Republic.jpg"
-    },
-    "10-soviet-note.jpg": {
-      "node": "n10",
-      "nodeTitle": "瑞金建政 星火燎原",
-      "title": "中华苏维埃共和国国家银行发行的一元纸币（20世纪30年代初）",
-      "alt": "中华苏维埃共和国国家银行发行的一元纸币",
-      "role": "文献文物",
-      "place": "瑞金",
-      "artist": "中华苏维埃共和国国家银行",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Soviet_Republic.jpg"
-    },
-    "10-ruijin-site-2.jpg": {
-      "node": "n10",
-      "nodeTitle": "瑞金建政 星火燎原",
-      "title": "瑞金沙洲坝革命旧址——中央审计委员会、内务人民委员部、中央粮食人民委员部旧址",
-      "alt": "瑞金沙洲坝革命旧址——中央审计委员会等旧址",
-      "role": "实景影像",
-      "place": "瑞金沙洲坝",
-      "artist": "Zhangzhugang",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruijin_Shazhouba_Geming_Jiuzhi_2014.05.30_16-39-34.jpg"
     },
     "11-atomic-bomb.jpg": {
       "node": "n11",
@@ -560,7 +573,7 @@
       "alt": "2008年5月18日救灾物资运抵成都双流国际机场",
       "role": "历史资料照片",
       "place": "成都双流国际机场",
-      "artist": "Tech. Sgt. Chris Vadnais（美国国防部）",
+      "artist": "Tech. Sgt. Chris Vadnais（公开资料）",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_080518-F-9750V-006.jpg"
@@ -576,6 +589,184 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_mourning_for_2008_Sichuan_earthquake_victims_-_Tiananmen_Square,_Beijing,_2008-05-19_(Cropped).jpg"
+    },
+    "08-xinshidai.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "辽宁舰——中国人民解放军海军第一艘航空母舰",
+      "alt": "中国人民解放军海军辽宁舰航行照",
+      "role": "实景影像",
+      "place": "辽宁舰",
+      "artist": "Baycrest",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg"
+    },
+    "08-j20-2016.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "珠海航展飞行表演中的歼-20（2016年11月·实景影像）",
+      "alt": "珠海航展飞行表演中的歼-20（2016年11月）",
+      "role": "实景影像",
+      "place": "珠海",
+      "artist": "Alert5",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J-20_at_Airshow_China_2016.jpg"
+    },
+    "08-shandong-2019.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "建造中的中国海军首艘国产航空母舰山东舰（2019年6月·实景影像）",
+      "alt": "建造中的中国海军首艘国产航空母舰山东舰（2019年6月）",
+      "role": "实景影像",
+      "artist": "Tyg728",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_aircraft_carrier_Shandong_in_2019.jpg"
+    },
+    "08-liaoning2.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "辽宁舰编队远海训练（2021年4月·公开资料影像）",
+      "alt": "辽宁舰编队远海训练（2021年4月）",
+      "role": "实景影像",
+      "place": "辽宁舰",
+      "artist": "公开资料",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLANS_Liaoning_(CV-16)_20210404.jpg"
+    },
+    "08-j20.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "庆祝建党100周年空中梯队飞行表演中的歼-20",
+      "alt": "庆祝建党100周年空中梯队飞行表演中的歼-20",
+      "role": "实景影像",
+      "place": "北京",
+      "artist": "維基小霸王",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E5%85%9A%E7%99%BE%E5%B9%B4_%E7%A9%BA%E4%B8%AD%E6%A2%AF%E9%98%9F%E9%A3%9E%E8%A1%8C%E8%A1%A8%E6%BC%94_J-20_1.jpg"
+    },
+    "08-j15.jpg": {
+      "node": "n8",
+      "nodeTitle": "强军兴军 迈向一流",
+      "title": "歼-15舰载战斗机从辽宁舰滑跃起飞（2022年5月·公开资料影像）",
+      "alt": "歼-15舰载战斗机从辽宁舰滑跃起飞（2022年5月）",
+      "role": "实景影像",
+      "place": "辽宁舰",
+      "artist": "公开资料",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Liaoning_(CV-16)_20220511.jpg"
+    },
+    "13-covid-pla-medical-team.jpg": {
+      "node": "n13",
+      "nodeTitle": "抗击疫情 人民至上",
+      "title": "2020年1月24日除夕夜，陆军军医大学抽组150人医疗队连夜集结，驰援武汉抗击新冠肺炎疫情（新闻影像截图）",
+      "alt": "2020年1月24日除夕夜，陆军军医大学150人医疗队连夜集结驰援武汉",
+      "role": "历史影像",
+      "place": "重庆",
+      "artist": "Jia Nan, Yu Shengnan, Yu Fangzhou & Yin Chuandong / China News Service（2020年）",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%99%86%E5%86%9B%E5%86%9B%E5%8C%BB%E5%A4%A7%E5%AD%A6150%E4%BA%BA%E5%8C%BB%E7%96%97%E9%98%9F%E9%99%A4%E5%A4%95%E5%A4%9C%E9%A9%B0%E6%8F%B4%E6%AD%A6%E6%B1%89.webm"
+    },
+    "13-covid-pla-airlift.jpg": {
+      "node": "n13",
+      "nodeTitle": "抗击疫情 人民至上",
+      "title": "2020年1月，军队医护人员与保障人员将抗疫物资装上运输机，紧急驰援武汉（新闻影像截图）",
+      "alt": "2020年1月，军队医护人员与保障人员将抗疫物资装上运输机",
+      "role": "历史影像",
+      "artist": "Jia Nan, Yu Shengnan, Yu Fangzhou & Yin Chuandong / China News Service（2020年）",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%99%86%E5%86%9B%E5%86%9B%E5%8C%BB%E5%A4%A7%E5%AD%A6150%E4%BA%BA%E5%8C%BB%E7%96%97%E9%98%9F%E9%99%A4%E5%A4%95%E5%A4%9C%E9%A9%B0%E6%8F%B4%E6%AD%A6%E6%B1%89.webm"
+    },
+    "13-covid-pla-aid.jpg": {
+      "node": "n13",
+      "nodeTitle": "抗击疫情 人民至上",
+      "title": "中国共产党历史展览馆展陈：军队支援湖北医疗队队员迷彩服、签满名字的防护服与运-20模型",
+      "alt": "中国共产党历史展览馆展陈：军队支援湖北医疗队队员迷彩服、签满名字的防护服与运-20模型",
+      "role": "文献文物",
+      "place": "北京",
+      "artist": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Figures_of_People%27s_Liberation_Army_Medical_Aid_at_MCPC_(20220911165005).jpg"
+    },
+    "13-covid-pla-boarding-pass.jpg": {
+      "node": "n13",
+      "nodeTitle": "抗击疫情 人民至上",
+      "title": "中国共产党历史展览馆展陈：军队支援湖北医疗队登机牌，以及2020年4月8日武汉解除离汉通道管控当日的火车票与登机牌",
+      "alt": "中国共产党历史展览馆展陈：军队支援湖北医疗队登机牌与武汉解封火车票",
+      "role": "文献文物",
+      "place": "北京",
+      "artist": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boarding_pass_of_PLA_Medical_Aid_and_tickets_after_Wuhan_unlock_at_MCPC_(20220911164935).jpg"
+    },
+    "09-jieli.jpg": {
+      "node": "n9",
+      "nodeTitle": "建军百年 吾辈接力",
+      "title": "人民英雄纪念碑（北京天安门广场）——铭记历史，青春接力",
+      "alt": "北京天安门广场人民英雄纪念碑",
+      "role": "实景影像",
+      "place": "人民英雄纪念碑",
+      "artist": "Yaoleilei",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jinianbei.jpg"
+    },
+    "09-parade-2019.jpg": {
+      "node": "n9",
+      "nodeTitle": "建军百年 吾辈接力",
+      "title": "庆祝中华人民共和国成立70周年阅兵式中的受阅方队通过天安门广场（2019年10月·实景影像）",
+      "alt": "庆祝中华人民共和国成立70周年阅兵式中的受阅方队",
+      "role": "实景影像",
+      "place": "北京天安门广场",
+      "artist": "Gilbert Dréan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%A9fil%C3%A9_de_l%27Arm%C3%A9e_chinoise_pour_le_70e_anniversaire_de_la_cr%C3%A9ation_de_la_RPC,_2019.jpg"
+    },
+    "09-parade-2015.jpg": {
+      "node": "n9",
+      "nodeTitle": "建军百年 吾辈接力",
+      "title": "纪念中国人民抗日战争暨世界反法西斯战争胜利70周年阅兵式上的受阅官兵与空中梯队（2015年9月·实景影像）",
+      "alt": "纪念抗战胜利70周年阅兵式上的受阅官兵与空中梯队",
+      "role": "实景影像",
+      "place": "北京",
+      "artist": "公开资料",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_military_parade_in_honor_of_the_70-th_anniversary_of_the_end_of_the_Second_world_war_03.jpg"
+    },
+    "09-pioneers.jpg": {
+      "node": "n9",
+      "nodeTitle": "建军百年 吾辈接力",
+      "title": "人民英雄纪念碑前执勤的少先队员——青春接力",
+      "alt": "人民英雄纪念碑前执勤的少先队员",
+      "role": "实景影像",
+      "place": "人民英雄纪念碑",
+      "artist": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_China_Tiananmen-Square-Young_Pioneers_of_China-01.jpg"
+    },
+    "09-square.jpg": {
+      "node": "n9",
+      "nodeTitle": "建军百年 吾辈接力",
+      "title": "天安门广场与人民英雄纪念碑",
+      "alt": "天安门广场与人民英雄纪念碑",
+      "role": "实景影像",
+      "place": "天安门广场",
+      "artist": "Dan Lundberg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160503_China_5680_crop_Beijing_sRGB_(29367734464).jpg"
     }
   },
   "media": [

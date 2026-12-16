@@ -91,57 +91,6 @@
       div.appendChild(p);
     });
 
-    block('实景图片、历史音视频来源与许可', function (div) {
-      const p = document.createElement('p');
-      p.style.marginBottom = '8px';
-      p.textContent = st.photoNote || '';
-      div.appendChild(p);
-      const ul = document.createElement('ul');
-      ul.className = 'photo-credit-list';
-      const seen = {};
-      (window.CV_DATA.nodes || []).forEach(function (n) {
-        (n.gallery || (n.photo ? [n.photo] : [])).forEach(function (ph) {
-          if (seen[ph.sourceUrl]) return;
-          seen[ph.sourceUrl] = true;
-          const li = document.createElement('li');
-          li.textContent = ph.caption + '　作者：' + ph.artist + '　许可：';
-          const la = document.createElement('a');
-          la.href = ph.licenseUrl;
-          la.target = '_blank';
-          la.rel = 'noopener';
-          la.textContent = ph.license;
-          li.appendChild(la);
-          li.appendChild(document.createTextNode('　'));
-          const sa = document.createElement('a');
-          sa.href = ph.sourceUrl;
-          sa.target = '_blank';
-          sa.rel = 'noopener';
-          sa.textContent = '来源页 ↗';
-          li.appendChild(sa);
-          ul.appendChild(li);
-        });
-      });
-      (window.CV_DATA.media || []).forEach(function (m) {
-        const li = document.createElement('li');
-        li.textContent = m.title + '　作者：' + m.artist + '　许可：';
-        const la = document.createElement('a');
-        la.href = m.licenseUrl;
-        la.target = '_blank';
-        la.rel = 'noopener';
-        la.textContent = m.license;
-        li.appendChild(la);
-        li.appendChild(document.createTextNode('　'));
-        const sa = document.createElement('a');
-        sa.href = m.sourceUrl;
-        sa.target = '_blank';
-        sa.rel = 'noopener';
-        sa.textContent = '来源页 ↗';
-        li.appendChild(sa);
-        ul.appendChild(li);
-      });
-      div.appendChild(ul);
-    });
-
     block('史实口径与参考来源', function (div) {
       const p = document.createElement('p');
       p.className = 'stmt-sources';
@@ -430,7 +379,7 @@
     const count = box.querySelector('.lightbox-count');
     img.src = item.src;
     img.alt = item.alt || '';
-    cap.textContent = (item.caption || '') + '　图：' + (item.artist || '') + ' / Wikimedia Commons · ' + item.license;
+    cap.textContent = item.caption || '';
     count.textContent = (lbState.idx + 1) + ' / ' + lbState.items.length;
     const navs = box.querySelectorAll('.gallery-nav');
     navs.forEach(function (n) { n.style.display = lbState.items.length > 1 ? '' : 'none'; });
@@ -532,8 +481,7 @@
       art.className = 'node';
       art.id = n.id;
 
-      /* 真实史料图集（Wikimedia Commons 公共领域 / CC 许可，逐张署名），
-         替代早期版本的代码生成 SVG 插画 */
+      /* 真实史料图集，展示内容说明，不显示资料来源描述；替代早期版本的代码生成 SVG 插画 */
       const artDiv = document.createElement('div');
       artDiv.className = 'node-art';
       const items = (n.gallery && n.gallery.length ? n.gallery : (n.photo ? [n.photo] : []));
@@ -627,20 +575,7 @@
           count.textContent = (cur + 1) + ' / ' + items.length;
           c1.textContent = it.caption || '';
           c2.textContent = '';
-          c2.appendChild(document.createTextNode('图：'));
-          const who = document.createElement('a');
-          who.href = it.sourceUrl;
-          who.target = '_blank';
-          who.rel = 'noopener';
-          who.textContent = (it.artist || '') + ' / Wikimedia Commons';
-          c2.appendChild(who);
-          c2.appendChild(document.createTextNode(' · '));
-          const lic = document.createElement('a');
-          lic.href = it.licenseUrl;
-          lic.target = '_blank';
-          lic.rel = 'noopener';
-          lic.textContent = it.license;
-          c2.appendChild(lic);
+          c2.style.display = 'none';
           thumbs.forEach(function (t, k) { t.classList.toggle('is-active', k === cur); });
         }
 
@@ -774,26 +709,7 @@
         mc1.className = 'photo-cap';
         mc1.textContent = m.caption;
         mc.appendChild(mc1);
-        const mc2 = document.createElement('span');
-        mc2.className = 'photo-credit';
-        mc2.appendChild(document.createTextNode('音视频：'));
-        const who = document.createElement('a');
-        who.href = m.sourceUrl;
-        who.target = '_blank';
-        who.rel = 'noopener';
-        who.textContent = m.artist + ' / Wikimedia Commons';
-        mc2.appendChild(who);
-        mc2.appendChild(document.createTextNode(' · '));
-        const lic = document.createElement('a');
-        lic.href = m.licenseUrl;
-        lic.target = '_blank';
-        lic.rel = 'noopener';
-        lic.textContent = m.license;
-        mc2.appendChild(lic);
-        if (m.note) {
-          mc2.appendChild(document.createTextNode('（' + m.note + '）'));
-        }
-        mc.appendChild(mc2);
+        // 不显示资料来源与署名描述，画面仅保留内容说明
         card.appendChild(mc);
         txt.appendChild(card);
       });
@@ -841,7 +757,12 @@
     let activeIdx = -1;
     function setActive(i) {
       if (i === activeIdx || i < 0 || i >= nodeEls.length) return;
+      const movingBack = activeIdx >= 0 && i < activeIdx;
       activeIdx = i;
+      if (movingBack) {
+        /* 向上退回时，同步熄灭已退回节点之后的访问高亮 */
+        Array.from(visited).forEach(function (k) { if (k > i) visited.delete(k); });
+      }
       visited.add(i);
       nodeEls.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
       railBtns.forEach(function (el, k) {
@@ -929,7 +850,8 @@
           try { m.pause(); } catch (err) {}
         }
       });
-      if (window.CV_FILM && window.CV_FILM.getState) {
+      /* 《百秒百年》的本地配乐 file 由 filmAudio 播放，不应反过来暂停影片本身 */
+      if (target.id !== 'filmAudio' && window.CV_FILM && window.CV_FILM.getState) {
         try {
           if (window.CV_FILM.getState().playing) window.CV_FILM.pause();
         } catch (err) {}
@@ -943,12 +865,12 @@
     const btn = document.getElementById('bgmToggle');
     const label = document.getElementById('bgmLabel');
     if (!audio) return;
-    const KEY = 'cv' + '_bgm_' + 'v1';
+
+    /* 进入页面默认开启并尝试自动播放；若被浏览器自动播放策略拦截，
+       则在用户首次点击 / 触摸 / 按键 / 滚动页面时立即解锁播放 */
     let enabled = true;
-    try {
-      if (localStorage.getItem(KEY) === 'off') enabled = false;
-    } catch (e) {}
-    let gestureBound = false;
+    let blocked = false;
+    let unlockBound = false;
 
     audio.loop = true;
     audio.preload = 'auto';
@@ -973,37 +895,46 @@
         btn.classList.toggle('is-playing', playing);
         btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
       }
-      if (label) label.textContent = enabled ? '背景音乐：开' : '背景音乐：关';
+      if (label) {
+        if (!enabled) label.textContent = '背景音乐：关';
+        else if (playing) label.textContent = '背景音乐：开';
+        else label.textContent = blocked ? '背景音乐：点击开启' : '背景音乐：开';
+      }
     }
 
-    function bindFirstGesture() {
-      if (gestureBound) return;
-      gestureBound = true;
-      const onGesture = function () {
-        document.removeEventListener('pointerdown', onGesture, true);
-        document.removeEventListener('keydown', onGesture, true);
-        document.removeEventListener('touchstart', onGesture, true);
-        setTimeout(function () {
-          if (enabled && audio.paused && !otherPlaying()) attemptPlay();
-        }, 80);
+    function bindUnlock() {
+      if (unlockBound) return;
+      unlockBound = true;
+      const unlock = function (e) {
+        if (!enabled || !audio.paused) return;
+        if (e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+        if (!document.hidden && !otherPlaying()) attemptPlay();
       };
-      document.addEventListener('pointerdown', onGesture, true);
-      document.addEventListener('keydown', onGesture, true);
-      document.addEventListener('touchstart', onGesture, true);
+      document.addEventListener('pointerdown', unlock, true);
+      document.addEventListener('touchstart', unlock, { capture: true, passive: true });
+      document.addEventListener('keydown', unlock, true);
+      document.addEventListener('wheel', unlock, { capture: true, passive: true });
     }
 
     function attemptPlay() {
       if (!enabled || document.hidden || otherPlaying()) { updateUI(); return; }
       try {
         const p = audio.play();
-        if (p && p.catch) {
-          p.catch(function () {
-            bindFirstGesture();
+        if (p && p.then) {
+          p.then(function () {
+            blocked = false;
+            updateUI();
+          }).catch(function () {
+            blocked = true;
+            bindUnlock();
             updateUI();
           });
+        } else {
+          blocked = false;
         }
       } catch (e) {
-        bindFirstGesture();
+        blocked = true;
+        bindUnlock();
       }
       updateUI();
     }
@@ -1022,8 +953,8 @@
     if (btn) {
       btn.addEventListener('click', function () {
         enabled = !enabled;
-        try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {}
         if (enabled) {
+          blocked = false;
           if (otherPlaying()) {
             if (window.CV_TOAST) window.CV_TOAST('当前音视频结束后将自动恢复背景音乐');
           } else {
@@ -1058,15 +989,27 @@
       updateUI();
     });
 
-    audio.addEventListener('play', updateUI);
+    audio.addEventListener('play', function () {
+      blocked = false;
+      updateUI();
+    });
     audio.addEventListener('pause', updateUI);
     window.CV_BGM = {
       audio: audio,
       isEnabled: function () { return enabled; },
       pause: holdForMedia
     };
+
     updateUI();
-    if (enabled) attemptPlay();
+    /* 立即尝试自动播放；同时绑定首次交互解锁，兼容浏览器自动播放限制 */
+    attemptPlay();
+    bindUnlock();
+    window.addEventListener('load', function () {
+      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+    });
+    setTimeout(function () {
+      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+    }, 500);
   }
 
   /* ============ 滚动进度与导航高亮 ============ */
@@ -1076,6 +1019,7 @@
     const navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
     const sectionIds = ['scroll', 'film', 'wall'];
     const visitedSections = new Set();
+    let lastCurrentIdx = -1;
     let ticking = false;
     if (backTop) {
       backTop.addEventListener('click', function () {
@@ -1097,7 +1041,15 @@
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= probe) current = id;
       });
-      if (current) visitedSections.add(current);
+      const currentIdx = sectionIds.indexOf(current);
+      if (currentIdx >= 0) visitedSections.add(sectionIds[currentIdx]);
+      /* 向上退回时，移除退回点之后的已访问分区 */
+      if (currentIdx < lastCurrentIdx || currentIdx < 0) {
+        Array.from(visitedSections).forEach(function (id) {
+          if (sectionIds.indexOf(id) > currentIdx) visitedSections.delete(id);
+        });
+      }
+      if (currentIdx >= 0) lastCurrentIdx = currentIdx;
       navLinks.forEach(function (a) {
         const href = a.getAttribute('href') || '';
         const id = href.charAt(0) === '#' ? href.slice(1) : '';
