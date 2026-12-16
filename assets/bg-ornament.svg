@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8c36a" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#e8c36a" stop-opacity="0.26"/>
+      <stop offset="0.52" stop-color="#fff0c8" stop-opacity="0.46"/>
+      <stop offset="0.8" stop-color="#e8c36a" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#e8c36a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="redLine" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8102e" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#e63b4e" stop-opacity="0.22"/>
+      <stop offset="0.7" stop-color="#c8102e" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#c8102e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c8102e" stop-opacity="0.15"/>
+      <stop offset="0.55" stop-color="#7a0a18" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#7a0a18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e8c36a" stop-opacity="0.1"/>
+      <stop offset="0.6" stop-color="#b98b3a" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#b98b3a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <!-- 低饱和氛围光斑 -->
+  <ellipse cx="1310" cy="130" rx="560" ry="360" fill="url(#glowRed)"/>
+  <ellipse cx="170" cy="880" rx="520" ry="390" fill="url(#glowGold)"/>
+  <ellipse cx="820" cy="560" rx="620" ry="300" fill="url(#glowRed)" opacity="0.55"/>
+
+  <!-- 若隐若现的同心光环 -->
+  <g fill="none" stroke="#e8c36a">
+    <circle cx="1210" cy="360" r="300" stroke-opacity="0.05" stroke-width="1"/>
+    <circle cx="1210" cy="360" r="368" stroke-opacity="0.032" stroke-width="1"/>
+    <circle cx="1210" cy="360" r="452" stroke-opacity="0.02" stroke-width="1"/>
+  </g>
+
+  <!-- “一条路”抽象流线：暖金主路 + 暗红伴线 + 虚线星轨 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M -140 880 C 240 790, 430 590, 690 610 S 1090 500, 1320 230 S 1580 70, 1780 10"
+          stroke="url(#goldLine)" stroke-width="2.2"/>
+    <path d="M -140 915 C 270 825, 460 630, 710 655 S 1120 540, 1365 275 S 1630 110, 1800 55"
+          stroke="url(#redLine)" stroke-width="1.5"/>
+    <path d="M -100 990 C 320 902, 520 728, 760 742 S 1190 610, 1450 360 S 1700 190, 1840 130"
+          stroke="#e8c36a" stroke-opacity="0.11" stroke-width="1.1" stroke-dasharray="2 11"/>
+    <path d="M -80 760 C 290 700, 500 520, 720 500 S 1080 350, 1230 90 S 1380 -40, 1540 -80"
+          stroke="#e8c36a" stroke-opacity="0.075" stroke-width="1"/>
+    <path d="M -120 1020 C 420 930, 640 820, 900 840 S 1330 760, 1680 500"
+          stroke="#c8102e" stroke-opacity="0.12" stroke-width="1.3"/>
+  </g>
+
+  <!-- 极细星屑 -->
+  <g fill="#f6e3b4">
+    <circle cx="180" cy="140" r="1.2" opacity="0.28"/>
+    <circle cx="260" cy="230" r="0.8" opacity="0.2"/>
+    <circle cx="420" cy="120" r="1.5" opacity="0.22"/>
+    <circle cx="560" cy="200" r="0.9" opacity="0.18"/>
+    <circle cx="690" cy="90" r="1.1" opacity="0.3"/>
+    <circle cx="830" cy="170" r="0.7" opacity="0.2"/>
+    <circle cx="960" cy="80" r="1.3" opacity="0.24"/>
+    <circle cx="1120" cy="150" r="0.9" opacity="0.22"/>
+    <circle cx="1230" cy="240" r="1.4" opacity="0.26"/>
+    <circle cx="1380" cy="90" r="1" opacity="0.2"/>
+    <circle cx="1500" cy="200" r="1.6" opacity="0.18"/>
+    <circle cx="120" cy="420" r="1" opacity="0.16"/>
+    <circle cx="300" cy="520" r="1.4" opacity="0.18"/>
+    <circle cx="470" cy="420" r="0.8" opacity="0.2"/>
+    <circle cx="640" cy="520" r="1.2" opacity="0.16"/>
+    <circle cx="790" cy="400" r="0.9" opacity="0.22"/>
+    <circle cx="930" cy="480" r="1.5" opacity="0.16"/>
+    <circle cx="1090" cy="390" r="1" opacity="0.2"/>
+    <circle cx="1250" cy="520" r="1.3" opacity="0.14"/>
+    <circle cx="1410" cy="420" r="0.8" opacity="0.18"/>
+    <circle cx="1540" cy="540" r="1.2" opacity="0.16"/>
+    <circle cx="160" cy="720" r="1.3" opacity="0.15"/>
+    <circle cx="340" cy="820" r="0.9" opacity="0.14"/>
+    <circle cx="520" cy="700" r="1.1" opacity="0.16"/>
+    <circle cx="700" cy="860" r="1.5" opacity="0.12"/>
+    <circle cx="880" cy="720" r="0.8" opacity="0.16"/>
+    <circle cx="1050" cy="840" r="1.2" opacity="0.14"/>
+    <circle cx="1230" cy="700" r="1" opacity="0.15"/>
+    <circle cx="1380" cy="860" r="1.4" opacity="0.12"/>
+    <circle cx="1530" cy="760" r="0.9" opacity="0.14"/>
+  </g>
+</svg>
