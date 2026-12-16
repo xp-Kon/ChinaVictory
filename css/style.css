@@ -1492,7 +1492,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .rail-road-dot { fill: var(--ink); stroke: rgba(232, 195, 106, 0.45); stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
 .rail-road-dot.is-passed { fill: var(--gold); stroke: var(--gold); }
 #railList { position: relative; z-index: 1; }
-#railList button::before { background: transparent; border-color: transparent; box-shadow: none; }
+#railList button::before,
+#railList li.is-lit button::before,
+#railList li.is-visited button::before,
+#railList li.is-active button::before { content: none; }
 .rail-track { display: none; }
 
 /* 点亮按钮旁分享 */

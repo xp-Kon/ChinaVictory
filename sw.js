@@ -1,11 +1,11 @@
 /* 《一条路，走到百年》离线 Service Worker
  * 策略：核心壳预缓存；同源资源 stale-while-revalidate；页面导航网络优先、失败回退缓存。
  * 仅缓存同源 GET 请求，不拦截跨域请求。 */
-const VER = 'cv-v2.0';
+const VER = 'cv-v2.0.1';
 const CORE = [
   './',
   './index.html',
-  './css/style.css',
+  './css/style.css?v=2.0.1',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
