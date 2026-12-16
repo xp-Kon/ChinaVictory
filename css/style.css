@@ -806,7 +806,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   text-align: center;
   border-top: 1px solid var(--line);
 }
-.scroll-end p { margin: 0 0 22px; font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); color: var(--gold-light); letter-spacing: 0.06em; }
+.scroll-end > p { margin: 0 0 22px; font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); color: var(--gold-light); letter-spacing: 0.06em; }
 
 @media (min-width: 960px) {
   .scroll-layout {
@@ -1566,7 +1566,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .birthmap-kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.3em; color: var(--gold); }
 .birthmap h3 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(19px, 2.4vw, 26px); color: var(--gold-light); letter-spacing: 0.04em; }
-.birthmap-desc { margin: 0 auto 16px; max-width: 520px; font-size: 13px; color: var(--muted); }
+.birthmap-desc { margin: 0 auto 16px; max-width: 640px; font-size: 13.5px; line-height: 1.8; letter-spacing: 0.02em; color: var(--muted); text-align: center; }
 .birthmap-form { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .birthmap-form input {
   width: 140px;
