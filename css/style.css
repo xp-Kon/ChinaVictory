@@ -37,8 +37,8 @@ body::before {
   z-index: 0;
   background-color: #070405;
   background-image:
-    url("../assets/bg-grain.svg"),
-    url("../assets/bg-ornament.svg"),
+    url("../assets/bg-grain.svg?v=2.0.14"),
+    url("../assets/bg-ornament.svg?v=2.0.14"),
     radial-gradient(65% 45% at 82% 0%, rgba(200, 16, 46, 0.16), transparent 72%),
     radial-gradient(55% 45% at 8% 100%, rgba(122, 10, 24, 0.2), transparent 72%),
     linear-gradient(180deg, #080406 0%, #0b0609 45%, #0d0508 100%);
