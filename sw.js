@@ -1,21 +1,21 @@
 /* 《一条路，走到百年》离线 Service Worker
  * 策略：核心壳预缓存；同源资源 stale-while-revalidate；页面导航网络优先、失败回退缓存。
  * 仅缓存同源 GET 请求，不拦截跨域请求。 */
-const VER = 'cv-v2.0.3';
+const VER = 'cv-v2.0.6';
 const CORE = [
   './',
   './index.html',
-  './css/style.css?v=2.0.3',
+  './css/style.css?v=2.0.6',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './js/webp-map.js',
-  './js/vendor/qrcode.js',
-  './js/data.js',
-  './js/wall.js',
-  './js/film.js',
-  './js/main.js',
+  './js/webp-map.js?v=2.0.6',
+  './js/vendor/qrcode.js?v=2.0.6',
+  './js/data.js?v=2.0.6',
+  './js/wall.js?v=2.0.6',
+  './js/film.js?v=2.0.6',
+  './js/main.js?v=2.0.6',
   './assets/media/film-wave.json'
 ];
 

@@ -1495,6 +1495,17 @@
       info.appendChild(tag);
       info.appendChild(title);
       info.appendChild(desc);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'birthmap-more';
+      more.textContent = '展开全文 ▾';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        const open = info.classList.toggle('is-open');
+        more.textContent = open ? '收起 ▴' : '展开全文 ▾';
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      info.appendChild(more);
       const jump = document.createElement('button');
       jump.type = 'button';
       jump.className = 'btn btn-ghost birthmap-jump';
