@@ -958,6 +958,7 @@
       updateUI(DURATION, true);
       updatePlayUI();
       setAudioPlaying(false);
+      document.dispatchEvent(new CustomEvent('cv:filmstop', { detail: { reason: 'ended' } }));
       // 结尾字幕
       els.subtitle.textContent = '一条路，走到百年 —— 1927—2027';
       els.subtitle.classList.add('is-on');
@@ -979,6 +980,7 @@
     if (ended || time >= DURATION) { time = 0; ended = false; curChapter = -1; }
     playing = true;
     lastTs = 0;
+    document.dispatchEvent(new CustomEvent('cv:filmstart'));
     updatePlayUI();
     const a = ensureAudio();
     if (a) setAudioPlaying(true);
@@ -992,14 +994,19 @@
     cancelAnimationFrame(rafId);
     setAudioPlaying(false);
     updatePlayUI();
+    document.dispatchEvent(new CustomEvent('cv:filmstop', { detail: { reason: 'pause' } }));
   }
 
   function toggle() { if (playing) pause(); else play(); }
 
   function seek(t) {
+    const wasPlaying = playing;
     time = clamp(t, 0, DURATION);
     ended = false;
-    if (time >= DURATION) { ended = true; playing = false; cancelAnimationFrame(rafId); setAudioPlaying(false); }
+    if (time >= DURATION) {
+      ended = true; playing = false; cancelAnimationFrame(rafId); setAudioPlaying(false);
+      if (wasPlaying) document.dispatchEvent(new CustomEvent('cv:filmstop', { detail: { reason: 'ended' } }));
+    }
     curChapter = -1;
     draw(time);
     updateUI(time, true);

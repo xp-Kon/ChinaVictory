@@ -918,6 +918,7 @@
     document.addEventListener('play', function (e) {
       const target = e.target;
       if (!target || (target.tagName !== 'AUDIO' && target.tagName !== 'VIDEO')) return;
+      if (target.id === 'bgmAudio') return; /* 全局背景音乐由 initBgm 单独协调 */
       document.querySelectorAll('audio, video').forEach(function (m) {
         if (m !== target && !m.paused) {
           try { m.pause(); } catch (err) {}
@@ -929,6 +930,135 @@
         } catch (err) {}
       }
     }, true);
+  }
+
+  /* ============ 全局背景音乐（HTMLAudioElement，非 Web Audio） ============ */
+  function initBgm() {
+    const audio = document.getElementById('bgmAudio');
+    const btn = document.getElementById('bgmToggle');
+    const label = document.getElementById('bgmLabel');
+    if (!audio) return;
+    const KEY = 'cv' + '_bgm_' + 'v1';
+    let enabled = true;
+    try {
+      if (localStorage.getItem(KEY) === 'off') enabled = false;
+    } catch (e) {}
+    let gestureBound = false;
+
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.42;
+
+    function otherPlaying() {
+      const medias = document.querySelectorAll('audio, video');
+      for (let i = 0; i < medias.length; i++) {
+        const m = medias[i];
+        if (m !== audio && !m.paused && !m.ended) return true;
+      }
+      if (window.CV_FILM && window.CV_FILM.getState) {
+        try { if (window.CV_FILM.getState().playing) return true; } catch (e) {}
+      }
+      return false;
+    }
+
+    function updateUI() {
+      const playing = enabled && !audio.paused;
+      if (btn) {
+        btn.classList.toggle('is-on', enabled);
+        btn.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      }
+      if (label) label.textContent = enabled ? '背景音乐：开' : '背景音乐：关';
+    }
+
+    function bindFirstGesture() {
+      if (gestureBound) return;
+      gestureBound = true;
+      const onGesture = function () {
+        document.removeEventListener('pointerdown', onGesture, true);
+        document.removeEventListener('keydown', onGesture, true);
+        document.removeEventListener('touchstart', onGesture, true);
+        setTimeout(function () {
+          if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+        }, 80);
+      };
+      document.addEventListener('pointerdown', onGesture, true);
+      document.addEventListener('keydown', onGesture, true);
+      document.addEventListener('touchstart', onGesture, true);
+    }
+
+    function attemptPlay() {
+      if (!enabled || document.hidden || otherPlaying()) { updateUI(); return; }
+      try {
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(function () {
+            bindFirstGesture();
+            updateUI();
+          });
+        }
+      } catch (e) {
+        bindFirstGesture();
+      }
+      updateUI();
+    }
+
+    function holdForMedia() {
+      if (!audio.paused) audio.pause();
+      updateUI();
+    }
+
+    function resumeLater() {
+      setTimeout(function () {
+        if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+      }, 260);
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        enabled = !enabled;
+        try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {}
+        if (enabled) {
+          if (otherPlaying()) {
+            if (window.CV_TOAST) window.CV_TOAST('当前音视频结束后将自动恢复背景音乐');
+          } else {
+            attemptPlay();
+          }
+        } else {
+          audio.pause();
+        }
+        updateUI();
+      });
+    }
+
+    /* 其他音视频 / 影片开始播放时暂停背景音乐；结束后恢复 */
+    document.addEventListener('play', function (e) {
+      const t = e.target;
+      if (!t || t === audio) return;
+      if (t.tagName === 'AUDIO' || t.tagName === 'VIDEO') holdForMedia();
+    }, true);
+    document.addEventListener('ended', function (e) {
+      const t = e.target;
+      if (!t || t === audio) return;
+      if (t.tagName === 'AUDIO' || t.tagName === 'VIDEO') resumeLater();
+    }, true);
+    document.addEventListener('cv:filmstart', holdForMedia);
+    document.addEventListener('cv:filmstop', resumeLater);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!audio.paused) audio.pause(); }
+      else if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+      updateUI();
+    });
+
+    audio.addEventListener('play', updateUI);
+    audio.addEventListener('pause', updateUI);
+    window.CV_BGM = {
+      audio: audio,
+      isEnabled: function () { return enabled; },
+      pause: holdForMedia
+    };
+    updateUI();
+    if (enabled) attemptPlay();
   }
 
   /* ============ 滚动进度与导航高亮 ============ */
@@ -981,6 +1111,7 @@
     initScrollSection();
     initScrollFX();
     initMediaExclusivity();
+    initBgm();
     if (window.CV_WALL) window.CV_WALL.init();
     if (window.CV_FILM) window.CV_FILM.init();
 

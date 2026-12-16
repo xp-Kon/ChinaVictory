@@ -203,6 +203,11 @@
   </div>
 
   <canvas id="posterCanvas" width="1080" height="1440" hidden></canvas>
+  <audio id="bgmAudio" src="assets/media/bgm-origin.mp3" loop preload="auto"></audio>
+  <button class="bgm-toggle" id="bgmToggle" type="button" aria-label="背景音乐开关" aria-pressed="true" title="背景音乐开/关（音视频播放时自动暂停）">
+    <span class="bgm-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="bgm-label" id="bgmLabel">背景音乐：开</span>
+  </button>
   <button class="back-top" id="backTop" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

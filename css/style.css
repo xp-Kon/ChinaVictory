@@ -1287,6 +1287,39 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
+.bgm-toggle {
+  position: fixed;
+  left: clamp(14px, 3vw, 30px);
+  bottom: 26px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 106, 0.4);
+  background: rgba(14, 8, 10, 0.82);
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.25s;
+  white-space: nowrap;
+}
+.bgm-toggle:hover { border-color: var(--gold); background: rgba(34, 18, 22, 0.92); }
+.bgm-toggle:not(.is-on) { color: var(--faint); border-color: rgba(232, 195, 106, 0.22); }
+.bgm-icon { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.bgm-icon i { display: block; width: 2px; height: 5px; border-radius: 1px; background: var(--gold); opacity: 0.55; }
+.bgm-toggle.is-on .bgm-icon i { opacity: 1; }
+.bgm-toggle.is-playing .bgm-icon i { animation: bgmEq 0.9s ease-in-out infinite; }
+.bgm-toggle.is-playing .bgm-icon i:nth-child(1) { animation-delay: -0.2s; }
+.bgm-toggle.is-playing .bgm-icon i:nth-child(2) { animation-delay: -0.55s; }
+.bgm-toggle.is-playing .bgm-icon i:nth-child(3) { animation-delay: -0.35s; }
+@keyframes bgmEq {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
 .back-top {
   position: fixed;
   right: clamp(14px, 3vw, 30px);
@@ -1404,6 +1437,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   .wish-card { padding: 16px 16px 12px; }
   .film-shortcuts { font-size: 10.5px; }
   .back-top { width: 42px; height: 42px; font-size: 16px; bottom: 18px; right: 14px; }
+  .bgm-toggle { left: 14px; bottom: 18px; padding: 8px 12px; font-size: 11px; gap: 7px; }
   .node-lit { padding: 7px 15px; font-size: 12px; }
   .btn { padding: 11px 22px; }
 }
