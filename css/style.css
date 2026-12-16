@@ -769,6 +769,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   display: block;
   border-radius: 10px;
   background: #000;
+  color-scheme: dark;
+}
+.media-card audio {
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 106, 0.28);
+  background: linear-gradient(180deg, rgba(28, 12, 16, 0.95), rgba(12, 6, 8, 0.95));
+  box-shadow: inset 0 0 18px rgba(232, 195, 106, 0.06);
+  accent-color: var(--gold);
+}
+.media-card audio::-webkit-media-controls-panel {
+  background: transparent;
 }
 .media-card figcaption {
   margin-top: 10px;
