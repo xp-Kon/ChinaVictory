@@ -970,6 +970,12 @@
 
   function play() {
     if (playing) return;
+    /* 播放《百秒百年》前暂停页面内其他音视频，避免声音叠加 */
+    document.querySelectorAll('audio, video').forEach(function (m) {
+      if (m && !m.paused) {
+        try { m.pause(); } catch (e) {}
+      }
+    });
     if (ended || time >= DURATION) { time = 0; ended = false; curChapter = -1; }
     playing = true;
     lastTs = 0;

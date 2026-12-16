@@ -913,6 +913,24 @@
     }
   }
 
+  /* ============ 页面音视频互斥播放 ============ */
+  function initMediaExclusivity() {
+    document.addEventListener('play', function (e) {
+      const target = e.target;
+      if (!target || (target.tagName !== 'AUDIO' && target.tagName !== 'VIDEO')) return;
+      document.querySelectorAll('audio, video').forEach(function (m) {
+        if (m !== target && !m.paused) {
+          try { m.pause(); } catch (err) {}
+        }
+      });
+      if (window.CV_FILM && window.CV_FILM.getState) {
+        try {
+          if (window.CV_FILM.getState().playing) window.CV_FILM.pause();
+        } catch (err) {}
+      }
+    }, true);
+  }
+
   /* ============ 滚动进度与导航高亮 ============ */
   function initScrollFX() {
     const topBar = document.getElementById('topProgress');
@@ -962,6 +980,7 @@
     initHero();
     initScrollSection();
     initScrollFX();
+    initMediaExclusivity();
     if (window.CV_WALL) window.CV_WALL.init();
     if (window.CV_FILM) window.CV_FILM.init();
 
