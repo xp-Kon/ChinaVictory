@@ -152,6 +152,7 @@
     if (!it || it.img) return;
     const img = new Image();
     img.decoding = 'async';
+    img.crossOrigin = 'anonymous'; /* 照片来自 jsDelivr CDN（带 ACAO:*），避免污染 canvas 导致纪念卡导出失败 */
     /* 图片异步加载完成后重绘当前帧，避免初始画面黑屏 */
     img.addEventListener('load', function () {
       if (canvas && ctx) draw(time);

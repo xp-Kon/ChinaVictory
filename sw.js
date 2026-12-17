@@ -2,6 +2,7 @@
  * 策略：核心壳预缓存；同源资源 stale-while-revalidate；页面导航网络优先、失败回退缓存。
  * 仅缓存同源 GET 请求，不拦截跨域请求。 */
 const VER = 'cv-v2.0.14';
+const RT = 'cv-v2.0.14-runtime';
 const CORE = [
   './',
   './index.html',
@@ -32,7 +33,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== VER; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== VER && k !== RT; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -41,7 +42,24 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+
+  /* 跨域 CDN 资源（jsDelivr）：运行时缓存，保持离线可用 */
+  if (url.origin !== location.origin) {
+    if (/jsdelivr\.net$/.test(url.hostname) && /^(image|style|script|font)$/.test(req.destination)) {
+      e.respondWith(
+        caches.open(RT).then(function (cache) {
+          return cache.match(req).then(function (hit) {
+            if (hit) return hit;
+            return fetch(req).then(function (res) {
+              if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+              return res;
+            }).catch(function () { return hit; });
+          });
+        })
+      );
+    }
+    return;
+  }
 
   // 页面导航：网络优先，离线回退缓存
   if (req.mode === 'navigate') {

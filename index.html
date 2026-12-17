@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0608">
   <title>一条路，走到百年 · 1927—2027</title>
+  <base href="https://testingcf.jsdelivr.net/gh/xp-Kon/ChinaVictory@main/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -254,5 +255,20 @@
   <script src="js/wall.js?v=2.0.14"></script>
   <script src="js/film.js?v=2.0.14"></script>
   <script src="js/main.js?v=2.0.14"></script>
+  <script>
+  /* CDN 资源回退：jsDelivr 不可达时移除 <base>，回退到同源（GitHub Pages）加载 */
+  (function () {
+    setTimeout(function () {
+      if (window.CV_DATA) return;
+      try {
+        if (sessionStorage.getItem('cv-cdn-fallback') === '1') return;
+        sessionStorage.setItem('cv-cdn-fallback', '1');
+        var b = document.querySelector('base');
+        if (b) b.parentNode.removeChild(b);
+        location.reload();
+      } catch (e) {}
+    }, 6000);
+  })();
+  </script>
 </body>
 </html>

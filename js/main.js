@@ -1753,7 +1753,9 @@
 
     /* PWA：https/http 环境下注册离线服务线程（file:// 直接打开时自动跳过） */
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      /* 页面资源经 <base> 指向 CDN，SW 脚本必须用同源绝对路径（以页面真实地址为准，而非 <base>） */
+      var swUrl = location.href.replace(/[^/]*$/, '') + 'sw.js';
+      navigator.serviceWorker.register(swUrl).catch(function () {});
     }
 
     const loader = document.getElementById('loader');
