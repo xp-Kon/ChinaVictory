@@ -14,7 +14,7 @@
   <style>html,body{margin:0;background:#0a0608;color-scheme:dark}</style>
   <script>
   (function () {
-    var version = '2.0.37';
+    var version = '2.0.38';
     var params = new URLSearchParams(location.search || '');
     var forced = params.get('cdn');
     var production = location.hostname === 'xp-kon.github.io';
@@ -106,7 +106,7 @@
       if (!useCdn) return Promise.resolve(localBase);
       return new Promise(function (resolve) {
         var finished = false;
-        var pending = defaultBases.length;
+        var pending = cdnBases.length;
         var controllers = [];
         var timers = [];
         function finish(base) {
@@ -128,7 +128,7 @@
           resolve(assetBase);
         }
         timers.push(setTimeout(function () { finish(''); }, 2600));
-        defaultBases.forEach(function (base) {
+        cdnBases.forEach(function (base) {
           var controller = window.AbortController ? new AbortController() : null;
           if (controller) controllers.push(controller);
           timers.push(setTimeout(function () {

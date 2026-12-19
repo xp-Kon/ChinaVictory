@@ -1,30 +1,30 @@
 /* 《一条路，走到百年》离线 Service Worker
  * 策略：核心壳预缓存；页面与静态资源立即读缓存并后台更新。
  * GitHub Pages 环境同时缓存多个 jsDelivr 边缘节点上的同版本资源；本地环境只走本地同源文件。 */
-const VER = 'cv-v2.0.37';
+const VER = 'cv-v2.0.38';
 const CDN_ROOTS = [
-  'https://gcore.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.37/',
-  'https://testingcf.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.37/',
-  'https://fastly.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.37/',
-  'https://cdn.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.37/'
+  'https://gcore.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.38/',
+  'https://testingcf.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.38/',
+  'https://fastly.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.38/',
+  'https://cdn.jsdelivr.net/gh/xp-Kon/ChinaVictory@v2.0.38/'
 ];
 const USE_CDN = self.location.hostname === 'xp-kon.github.io';
 const LOCAL_ROOT = new URL('./', self.location.href).href;
 const RES_ROOT = USE_CDN ? CDN_ROOTS[0] : LOCAL_ROOT;
 const CORE_PATHS = [
-  'css/style.css?v=2.0.37',
+  'css/style.css?v=2.0.38',
   'favicon.svg',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'js/webp-map.js?v=2.0.37',
-  'js/vendor/qrcode.js?v=2.0.37',
-  'js/data.js?v=2.0.37',
-  'js/wall.js?v=2.0.37',
-  'js/film.js?v=2.0.37',
-  'js/main.js?v=2.0.37',
-  'assets/bg-ornament.svg?v=2.0.37',
-  'assets/bg-grain.svg?v=2.0.37',
+  'js/webp-map.js?v=2.0.38',
+  'js/vendor/qrcode.js?v=2.0.38',
+  'js/data.js?v=2.0.38',
+  'js/wall.js?v=2.0.38',
+  'js/film.js?v=2.0.38',
+  'js/main.js?v=2.0.38',
+  'assets/bg-ornament.svg?v=2.0.38',
+  'assets/bg-grain.svg?v=2.0.38',
   'assets/media/film-wave.json'
 ];
 const CORE = [
