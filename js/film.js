@@ -10,7 +10,8 @@
   let dpr = 1, scale = 1, offX = 0, offY = 0;
   let time = 0, playing = false, ended = false, muted = false, rafId = 0, lastTs = 0;
   let curChapter = -1;
-  let audio = null, dragging = false, uiLast = 0, lastAudioSync = 0;
+  let audio = null, audioSourceReady = false, audioSourceLoading = false, audioObjectUrl = '';
+  let dragging = false, uiLast = 0, lastAudioSync = 0;
   let bgLayers = [], photoFrame = null, photoLayers = [], lastCanvasSig = '';
   let qPlanT = -1, qPlan = [];
   const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -310,7 +311,7 @@
     img.src = sources[0];
   }
 
-  let warmedChapter = -1, warmedFull = false;
+  let warmedChapter = -1, warmedFull = false, filmActivated = false;
   /* 逐张空闲预载：避免一次创建多张大图导致解码峰值（播放起播/切章卡顿的来源之一） */
   const warmQueue = [];
   let warmScheduled = false;
@@ -354,6 +355,7 @@
   }
 
   function warmAround(idx, full) {
+    if (!filmActivated && !playing) return;
     if (idx < 0) return;
     if (warmedChapter === idx && (!full || warmedFull)) return;
     const changed = warmedChapter !== idx;
@@ -740,8 +742,58 @@
   /* ---------- 音频：本地原创管弦配乐 film-bgm.mp3（HTMLAudioElement，不使用 Web Audio） ----------
      配乐由 tools/gen-music.py 离线合成，随工程打包；九篇章从暗夜星火、远征抗争到涅槃新生与雄伟终章。 */
   function setAudioClock(t) {
-    if (!audio) return;
+    if (!audio || audio.readyState < 1) return;
     try { audio.currentTime = clamp(t, 0, DURATION); } catch (e) {}
+  }
+
+  function playPreparedAudio() {
+    if (!audio || !audioSourceReady || !playing) return;
+    audio.muted = muted;
+    try {
+      const p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function finishAudioSource(src, autoplay) {
+    if (!audio || !src) {
+      audioSourceLoading = false;
+      return;
+    }
+    audio.src = src;
+    audio.load();
+    audioSourceReady = true;
+    audioSourceLoading = false;
+    if (autoplay) playPreparedAudio();
+  }
+
+  /* 配乐只在首次播放/拖动时加载。GitHub Pages 支持 Range，直接流式播放；
+     仅本机无 Range 的简易静态服务器先取 Blob，保证本地也能任意拖动定位。 */
+  function prepareFilmAudio() {
+    if (!audio) return false;
+    if (audioSourceReady) return true;
+    if (audioSourceLoading) return false;
+    const src = audio.dataset.src || audio.getAttribute('src');
+    if (!src) return false;
+    audioSourceLoading = true;
+    audio.preload = 'auto';
+    const localHttp = /^https?:$/.test(location.protocol)
+      && /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+    if (localHttp && window.fetch) {
+      fetch(src).then(function (r) {
+        if (!r.ok) throw new Error('audio fetch failed');
+        return r.blob();
+      }).then(function (blob) {
+        if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+        audioObjectUrl = URL.createObjectURL(blob);
+        finishAudioSource(audioObjectUrl, true);
+      }).catch(function () {
+        finishAudioSource(src, true);
+      });
+      return false;
+    }
+    finishAudioSource(src, false);
+    return true;
   }
 
   /* ---------- 显式交互反馈 ---------- */
@@ -818,18 +870,18 @@
     });
     if (ended || time >= DURATION) { time = 0; ended = false; curChapter = -1; }
     playing = true;
+    filmActivated = true;
     warmAround(chapterIndex(time), true);
     lastTs = 0;
     lastAudioSync = 0;
     document.dispatchEvent(new CustomEvent('cv:filmstart'));
     updatePlayUI();
     if (audio) {
-      setAudioClock(time);
-      audio.muted = muted;
-      try {
-        const p = audio.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
+      prepareFilmAudio();
+      if (audioSourceReady) {
+        setAudioClock(time);
+        playPreparedAudio();
+      }
     }
     cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(tick);
@@ -862,12 +914,10 @@
     updatePlayUI();
     /* 拖动进度时同步配乐时间，避免音乐与画面错位 */
     if (audio) {
-      setAudioClock(time);
-      if (playing) {
-        try {
-          const p = audio.play();
-          if (p && p.catch) p.catch(function () {});
-        } catch (e) {}
+      if (playing) prepareFilmAudio();
+      if (audioSourceReady) {
+        setAudioClock(time);
+        if (playing) playPreparedAudio();
       }
     }
   }
@@ -1203,39 +1253,20 @@
     if (els.endcard) els.endcard.addEventListener('click', function (e) { e.stopPropagation(); openEndCard(); });
     audio = document.getElementById('filmAudio');
     if (audio) {
-      audio.preload = 'auto';
+      audio.preload = 'none';
       audio.volume = 0.90;
       audio.muted = muted;
-      /* 部分本地静态服务器不支持 Range 请求，拖动进度会失效；
-         在 http(s) 下先把配乐完整取回为 Blob URL，保证离线/本地服务也能任意定位 */
-      if (window.fetch && /^https?:$/.test(location.protocol)) {
-        const originalSrc = audio.currentSrc || audio.src;
-        fetch(originalSrc).then(function (r) {
-          if (!r.ok) throw new Error('audio fetch failed');
-          return r.blob();
-        }).then(function (blob) {
-          if (!audio) return;
-          const url = URL.createObjectURL(blob);
-          audio.src = url;
-          audio.load();
-          const resume = function () {
-            audio.removeEventListener('canplay', resume);
-            lastAudioSync = 0;
-            setAudioClock(time);
-            if (playing) {
-              try {
-                const p = audio.play();
-                if (p && p.catch) p.catch(function () {});
-              } catch (e) {}
-            }
-          };
-          audio.addEventListener('canplay', resume);
-        }).catch(function () {});
-      } else {
-        audio.addEventListener('loadedmetadata', function () {
-          if (playing && time > 0.5 && audio.currentTime === 0) setAudioClock(time);
-        });
-      }
+      audio.addEventListener('loadedmetadata', function () {
+        if (!playing) return;
+        lastAudioSync = 0;
+        setAudioClock(time);
+        playPreparedAudio();
+      });
+      audio.addEventListener('canplay', function () {
+        if (!playing) return;
+        if (Math.abs(audio.currentTime - time) > 0.55) setAudioClock(time);
+        if (audio.paused) playPreparedAudio();
+      });
     }
     ctx = canvas.getContext('2d');
     chapters = (window.CV_DATA.nodes || []).map(function (n) { return n.film; }).filter(Boolean);
@@ -1243,7 +1274,6 @@
 
     buildChaptersUI();
     preloadPhotos();
-    preloadChapter(0, false);
     resize();
     bindTrack();
     updatePlayUI();
@@ -1278,7 +1308,9 @@
       if (sec) {
         new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting && !playing) warmAround(chapterIndex(time), true);
+            if (!entry.isIntersecting) return;
+            filmActivated = true;
+            if (!playing) warmAround(chapterIndex(time), false);
           });
         }, { rootMargin: '240px 0px', threshold: 0.05 }).observe(sec);
       }
@@ -1351,6 +1383,7 @@
       audioState: audio ? (audio.paused ? 'paused' : 'running') : 'none',
       audioPaused: audio ? audio.paused : true,
       audioTime: audio ? audio.currentTime : 0,
+      audioReadyState: audio ? audio.readyState : 0,
       audioMuted: audio ? audio.muted : false,
       masterGain: audio ? (audio.muted ? 0 : audio.volume) : 0,
       audioLevel: audio && !audio.paused && !audio.muted ? 1 : 0,

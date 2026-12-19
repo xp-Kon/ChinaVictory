@@ -370,6 +370,29 @@
   /* ============ 灯箱（查看大图与完整署名，支持翻页 / 缩放 / 平移） ============ */
   let lbState = null;
 
+  function photoThumbSrc(src) {
+    return (src || '').replace(/(^|\/)assets\/photos\//, '$1assets/photos/thumbs/');
+  }
+
+  function setLazyPhoto(img, src) {
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.fetchPriority = 'low';
+    img.src = src;
+  }
+
+  function setLazyThumb(img, fallbackSrc) {
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.fetchPriority = 'low';
+    img.addEventListener('error', function () {
+      if (img.dataset.thumbFallback === '1') return;
+      img.dataset.thumbFallback = '1';
+      img.src = fallbackSrc;
+    }, { once: true });
+    img.src = photoThumbSrc(fallbackSrc);
+  }
+
   function renderLightbox() {
     const box = document.getElementById('lightboxModal');
     if (!box || !lbState) return;
@@ -620,10 +643,8 @@
         const frame = document.createElement('div');
         frame.className = 'gallery-main';
         const img = document.createElement('img');
-        img.src = items[0].src;
         img.alt = items[0].alt || items[0].caption || '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
+        setLazyPhoto(img, items[0].src);
         img.addEventListener('click', function () {
           if (img.dataset.swiped === '1') { img.dataset.swiped = ''; return; }
           openLightbox(items, cur);
@@ -720,10 +741,8 @@
             tb.type = 'button';
             tb.setAttribute('aria-label', '查看第' + (k + 1) + '张：' + (it.caption || ''));
             const ti = document.createElement('img');
-            ti.src = it.src;
             ti.alt = '';
-            ti.loading = 'lazy';
-            ti.decoding = 'async';
+            setLazyThumb(ti, it.src);
             tb.appendChild(ti);
             tb.addEventListener('click', function () { show(k, cur !== k); });
             strip.appendChild(tb);
@@ -995,10 +1014,8 @@
           const thumb = document.createElement('span');
           thumb.className = 'rail-thumb';
           const ti = document.createElement('img');
-          ti.src = g0.src;
           ti.alt = '';
-          ti.loading = 'lazy';
-          ti.decoding = 'async';
+          setLazyThumb(ti, g0.src);
           thumb.appendChild(ti);
           btn.appendChild(thumb);
         }
@@ -1194,14 +1211,14 @@
     const label = document.getElementById('bgmLabel');
     if (!audio) return;
 
-    /* 进入页面默认开启并尝试自动播放；若被浏览器自动播放策略拦截，
-       则在用户首次点击 / 触摸 / 按键 / 滚动页面时立即解锁播放 */
-    let enabled = true;
+    /* 首屏不下载背景音乐；仅在用户明确开启后加载并播放 */
+    let enabled = false;
     let blocked = false;
     let unlockBound = false;
+    let sourceReady = false;
 
     audio.loop = true;
-    audio.preload = 'auto';
+    audio.preload = 'none';
     audio.volume = 0.42;
     audio.muted = false;
     audio.defaultMuted = false;
@@ -1256,6 +1273,14 @@
 
     function attemptPlay() {
       if (!enabled || document.hidden || otherPlaying()) { updateUI(); return; }
+      if (!sourceReady) {
+        const src = audio.dataset.src || audio.currentSrc || audio.src;
+        if (!src) { updateUI(); return; }
+        sourceReady = true;
+        audio.preload = 'auto';
+        audio.src = src;
+        audio.load();
+      }
       try {
         audio.muted = false;
         const p = audio.play();
@@ -1291,8 +1316,8 @@
 
     if (btn) {
       btn.addEventListener('click', function () {
-        /* 未播放（含被浏览器拦截）时点击 = 立即播放；正在播放时点击 = 关闭 */
-        if (!audio.paused && enabled) {
+        /* 已开启时点击 = 关闭；关闭时点击 = 加载并立即播放 */
+        if (enabled) {
           enabled = false;
           audio.pause();
         } else {
@@ -1351,15 +1376,6 @@
     };
 
     updateUI();
-    /* 立即尝试自动播放；同时绑定首次交互解锁，兼容浏览器自动播放限制 */
-    attemptPlay();
-    bindUnlock();
-    window.addEventListener('load', function () {
-      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
-    });
-    setTimeout(function () {
-      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
-    }, 500);
   }
 
   /* ============ 滚动进度与导航高亮 ============ */

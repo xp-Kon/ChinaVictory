@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""离线素材优化：把 assets 下照片批量转为 WebP（最长边≤1600px，质量 80），
-仅保留比原图明显更小的文件，并生成 js/webp-map.js 映射表供前端按需替换。
+"""离线素材优化：把 assets 下照片批量转为 WebP（最长边≤1280px，质量 80），
+同步生成 480px 图集缩略图，并生成 js/webp-map.js 映射表供前端按需替换。
 运行：python3 tools/gen-webp.py"""
 import os, glob, json, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAXDIM = 1600
+MAXDIM = 1280
+THUMB_DIM = 480
 QUALITY = 80
 
 targets = sorted(glob.glob(os.path.join(ROOT, 'assets/photos', '*.jpg')) +
@@ -33,6 +34,16 @@ for src in targets:
     else:
         os.remove(dst)
         skipped.append(rel)
+    if rel.startswith('assets/photos/'):
+        thumb_dir = os.path.join(ROOT, 'assets/photos/thumbs')
+        os.makedirs(thumb_dir, exist_ok=True)
+        stem = os.path.splitext(os.path.basename(src))[0]
+        tvf = "scale='min(%d,iw)':'min(%d,ih)':force_original_aspect_ratio=decrease" % (THUMB_DIM, THUMB_DIM)
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', tvf,
+                        '-c:v', 'libwebp', '-quality', '78', '-y',
+                        os.path.join(thumb_dir, stem + '.webp')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', tvf,
+                        '-q:v', '4', '-y', os.path.join(thumb_dir, stem + '.jpg')], check=True)
 
 js = ('/* 由 tools/gen-webp.py 离线生成：浏览器支持 WebP 时，把下列素材替换为更小的 WebP 版本 */\n'
       'window.CV_WEBP_MAP = ' + json.dumps(mapping, ensure_ascii=False, indent=0).replace('\n', '') + ';\n')

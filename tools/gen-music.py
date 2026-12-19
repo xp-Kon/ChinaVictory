@@ -357,7 +357,7 @@ def gen_global_bgm():
     tail_n = min(len(tail), n)
     dry[:tail_n] += tail[:tail_n]
     L, R = master(dry, DUR, fade_in=0.0, fade_out=0.0, target_rms=0.155)
-    write_mp3(L, R, 'bgm-origin.mp3', 160)
+    write_mp3(L, R, 'bgm-origin.mp3', 96)
     print(f'bgm-origin.mp3: {DUR:.1f}s loop rms={rms(L,R):.3f}')
 
 
@@ -446,7 +446,7 @@ def gen_film_bgm():
             add_bell(f, start + 0.05, notes=(CHORDS[chords[0][0]]['triad'][0] + 24, CHORDS[chords[0][0]]['triad'][2] + 24), inst='bells', vel=68, dur=2.2)
     dry, tail = f.render(DUR, tail=2.0)
     L, R = master(dry, DUR, fade_in=0.12, fade_out=1.3, target_rms=0.17)
-    write_mp3(L, R, 'film-bgm.mp3', 192)
+    write_mp3(L, R, 'film-bgm.mp3', 128)
     print(f'film-bgm.mp3: {DUR:.1f}s rms={rms(L,R):.3f}')
 
 
