@@ -5,16 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0608">
   <title>一条路，走到百年 · 1927—2027</title>
-  <script>
-  /* 仅在已确认的线上站点启用 CDN，本地和其他托管环境始终加载同源资源 */
-  (function () {
-    if (location.protocol === 'https:' && location.hostname === 'xp-kon.github.io') {
-      var base = document.createElement('base');
-      base.href = 'https://testingcf.jsdelivr.net/gh/xp-Kon/ChinaVictory@main/';
-      document.head.appendChild(base);
-    }
-  })();
-  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -23,7 +13,7 @@
   <meta name="description" content="中国人民解放军建军100周年主题交互作品：交互长卷《一条路，走到百年》、百秒动态影像《百秒百年》与青春寄语墙。">
   <meta name="ai-content-declaration" content="本作品含人工智能辅助创作内容（AI辅助编程、文案润色）；未使用AI生成图片、音频、视频。">
   <meta name="AIGC" content='{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}'>
-  <link rel="stylesheet" href="css/style.css?v=2.0.32">
+  <link rel="stylesheet" href="css/style.css?v=2.0.34">
 </head>
 <body>
 
@@ -268,26 +258,11 @@
   <script type="application/json" id="aigc-metadata">
   {"AIGC":{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}}
   </script>
-  <script src="js/webp-map.js?v=2.0.16"></script>
-  <script src="js/vendor/qrcode.js?v=2.0.16"></script>
-  <script src="js/data.js?v=2.0.18"></script>
-  <script src="js/wall.js?v=2.0.19"></script>
-  <script src="js/film.js?v=2.0.30"></script>
-  <script src="js/main.js?v=2.0.20"></script>
-  <script>
-  /* CDN 资源回退：jsDelivr 不可达时移除 <base>，回退到同源（GitHub Pages）加载 */
-  (function () {
-    setTimeout(function () {
-      if (window.CV_DATA) return;
-      try {
-        if (sessionStorage.getItem('cv-cdn-fallback') === '1') return;
-        sessionStorage.setItem('cv-cdn-fallback', '1');
-        var b = document.querySelector('base');
-        if (b) b.parentNode.removeChild(b);
-        location.reload();
-      } catch (e) {}
-    }, 6000);
-  })();
-  </script>
+  <script src="js/webp-map.js?v=2.0.34"></script>
+  <script src="js/vendor/qrcode.js?v=2.0.34"></script>
+  <script src="js/data.js?v=2.0.34"></script>
+  <script src="js/wall.js?v=2.0.34"></script>
+  <script src="js/film.js?v=2.0.34"></script>
+  <script src="js/main.js?v=2.0.34"></script>
 </body>
 </html>

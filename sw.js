@@ -1,24 +1,23 @@
 /* 《一条路，走到百年》离线 Service Worker
  * 策略：核心壳预缓存；同源资源 stale-while-revalidate；页面导航网络优先、失败回退缓存。
- * 仅缓存同源 GET 请求，不拦截跨域请求。 */
-const VER = 'cv-v2.0.33';
-const RT = 'cv-v2.0.33-runtime';
+ * 仅缓存同源 GET 请求，不拦截或混用跨域资源。 */
+const VER = 'cv-v2.0.34';
 const CORE = [
   './',
   './index.html',
-  './css/style.css?v=2.0.32',
+  './css/style.css?v=2.0.34',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './js/webp-map.js?v=2.0.16',
-  './js/vendor/qrcode.js?v=2.0.16',
-  './js/data.js?v=2.0.18',
-  './js/wall.js?v=2.0.19',
-  './js/film.js?v=2.0.30',
-  './js/main.js?v=2.0.20',
-  './assets/bg-ornament.svg?v=2.0.16',
-  './assets/bg-grain.svg?v=2.0.16',
+  './js/webp-map.js?v=2.0.34',
+  './js/vendor/qrcode.js?v=2.0.34',
+  './js/data.js?v=2.0.34',
+  './js/wall.js?v=2.0.34',
+  './js/film.js?v=2.0.34',
+  './js/main.js?v=2.0.34',
+  './assets/bg-ornament.svg?v=2.0.34',
+  './assets/bg-grain.svg?v=2.0.34',
   './assets/media/film-wave.json'
 ];
 
@@ -33,7 +32,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== VER && k !== RT; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== VER; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -43,23 +42,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
 
-  /* 跨域 CDN 资源（jsDelivr）：运行时缓存，保持离线可用 */
-  if (url.origin !== location.origin) {
-    if (/jsdelivr\.net$/.test(url.hostname) && /^(image|style|script|font)$/.test(req.destination)) {
-      e.respondWith(
-        caches.open(RT).then(function (cache) {
-          return cache.match(req).then(function (hit) {
-            if (hit) return hit;
-            return fetch(req).then(function (res) {
-              if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
-              return res;
-            }).catch(function () { return hit; });
-          });
-        })
-      );
-    }
-    return;
-  }
+  /* 页面、脚本、样式与媒体全部同源；跨域请求交还浏览器处理 */
+  if (url.origin !== location.origin) return;
 
   // 页面导航：网络优先，离线回退缓存
   if (req.mode === 'navigate') {

@@ -242,6 +242,11 @@
       .replace(/\.(?:jpe?g|png|webp)(?:\?.*)?$/i, '.webp');
   }
 
+  function photoFallbackSrc(src) {
+    const match = /^(.*)\.webp(\?.*)?$/i.exec(src || '');
+    return match ? match[1] + '.jpg' + (match[2] || '') : '';
+  }
+
   function preloadPhotos() {
     const nodes = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
     photoSets = nodes.map(function (n) {
@@ -252,25 +257,57 @@
 
   function ensurePhoto(set, i) {
     const it = set && set[i];
-    if (!it || it.img) return;
+    if (!it) return;
+    if (it.img && !it.failed) return;
+    if (it.failed && it.failedAt && Date.now() - it.failedAt < 4000) return;
+
+    const src = (it.meta && it.meta.src) || '';
+    const fallback = photoFallbackSrc(src);
+    const sources = fallback && fallback !== src ? [src, fallback] : [src];
+    let sourceIndex = 0;
     const img = new Image();
     img.decoding = 'async';
-    const bgImg = new Image();
-    bgImg.decoding = 'async';
-    bgImg.src = filmBgSrc(it.meta.src);
-    it.bgImg = bgImg;
+
+    if (!it.bgImg) {
+      const bgImg = new Image();
+      bgImg.decoding = 'async';
+      bgImg.src = filmBgSrc(src);
+      it.bgImg = bgImg;
+    }
+
+    it.img = img;
+    it.loading = true;
+    it.failed = false;
+
+    function markReady() {
+      if (it.img !== img) return;
+      it.loading = false;
+      it.failed = false;
+      it.failedAt = 0;
+      it.ready = true;
+      if (canvas && ctx) draw(time);
+    }
+
     /* 解码在播放前完成，章节切换时不等待图片解码 */
     img.addEventListener('load', function () {
-      const finish = function () {
-        if (it.img !== img) return;
-        it.ready = true;
-        if (canvas && ctx) draw(time);
-      };
-      if (img.decode) img.decode().then(finish, finish);
-      else finish();
+      if (it.img !== img) return;
+      if (img.decode) img.decode().then(markReady, markReady);
+      else markReady();
     });
-    it.img = img;
-    img.src = it.meta.src;
+    img.addEventListener('error', function () {
+      if (it.img !== img) return;
+      sourceIndex += 1;
+      if (sourceIndex < sources.length) {
+        img.src = sources[sourceIndex];
+        return;
+      }
+      it.loading = false;
+      it.ready = false;
+      it.failed = true;
+      it.failedAt = Date.now();
+      if (canvas && ctx) draw(time);
+    });
+    img.src = sources[0];
   }
 
   let warmedChapter = -1, warmedFull = false;
@@ -346,6 +383,9 @@
       set.forEach(function (it) {
         if (!it.img) return;
         it.ready = false;
+        it.loading = false;
+        it.failed = false;
+        it.failedAt = 0;
         it.queued = false;
         it.img.src = '';
         it.img = null;
@@ -1203,6 +1243,7 @@
 
     buildChaptersUI();
     preloadPhotos();
+    preloadChapter(0, false);
     resize();
     bindTrack();
     updatePlayUI();
