@@ -768,60 +768,65 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160503_China_5680_crop_Beijing_sRGB_(29367734464).jpg"
     },
-    "14-learning-computer.jpg": {
+    "14-nudt-gate.jpg": {
       "node": "n14",
-      "nodeTitle": "改革开放 强基蓄力",
-      "title": "中华学习机 CEC-I（科教实物）",
-      "alt": "中华学习机 CEC-I",
-      "role": "科教实物",
-      "artist": "Cangminzho",
+      "nodeTitle": "精兵之路 科技强军",
+      "title": "国防科技大学校门",
+      "alt": "国防科技大学校门",
+      "role": "实景影像",
+      "place": "长沙",
+      "artist": "Huangdan2060",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_University_of_Defense_Technology1.jpg"
+    },
+    "14-hk-garrison-building.jpg": {
+      "node": "n14",
+      "nodeTitle": "精兵之路 科技强军",
+      "title": "中国人民解放军驻香港部队大厦",
+      "alt": "中国人民解放军驻香港部队大厦",
+      "role": "实景影像",
+      "place": "香港中环",
+      "artist": "Choinowski",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%8D%8E%E5%AD%A6%E4%B9%A0%E6%9C%BACEC-I.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_People%27s_Liberation_Army_Forces_Hong_Kong_Building_2016.jpg"
     },
-    "14-campus-gate.jpg": {
-      "node": "n14",
-      "nodeTitle": "改革开放 强基蓄力",
-      "title": "20世纪80年代校园入口旧照",
-      "alt": "20世纪80年代校园入口旧照",
-      "role": "历史资料照片",
-      "artist": "d/k",
-      "license": "Public domain",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_International_Studies_University_North_Entrance,_1980s.png"
-    },
-    "15-robotics-kit.jpg": {
+    "15-parade-band.jpg": {
       "node": "n15",
-      "nodeTitle": "创新驱动 向新而行",
-      "title": "中学生制作的机器人竞赛模型",
-      "alt": "中学生制作的机器人竞赛模型",
-      "role": "科普与创新",
-      "artist": "Bobjgalindo",
+      "nodeTitle": "科技强军 向新而行",
+      "title": "2025年9月3日阅兵式上的联合军乐团",
+      "alt": "2025年9月3日纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵式上的联合军乐团",
+      "role": "实景影像",
+      "place": "北京天安门广场",
+      "artist": "President of Russia",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_VEX_model_constructed_by_high_school_student_robotics_competition.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_China_Victory_Day_Parade.jpg"
     },
-    "15-maglev-museum.jpg": {
+    "15-flag-helicopters.jpg": {
       "node": "n15",
-      "nodeTitle": "创新驱动 向新而行",
-      "title": "上海磁浮交通科技馆展项",
-      "alt": "上海磁浮交通科技馆展项",
-      "role": "科普实景",
-      "artist": "そらみみ",
+      "nodeTitle": "科技强军 向新而行",
+      "title": "2025年9月3日阅兵式上的直升机编队",
+      "alt": "2025年9月3日阅兵式上悬挂旗帜的直升机编队",
+      "role": "实景影像",
+      "place": "北京",
+      "artist": "N509FZ",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shanghai_Maglev_Museum_20181003.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag-bearing_helicopters_for_V-J_Day_2025_Parade_(20250903094334).jpg"
     },
-    "15-students-after-class.jpg": {
+    "15-peacekeepers.jpg": {
       "node": "n15",
-      "nodeTitle": "创新驱动 向新而行",
-      "title": "中国学生课后校园活动",
-      "alt": "中国学生课后校园活动",
-      "role": "校园生活",
-      "artist": "O01326",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:After_Class_Zqzx.JPG"
+      "nodeTitle": "科技强军 向新而行",
+      "title": "2025年9月3日阅兵式上的维和部队方队",
+      "alt": "2025年9月3日阅兵式上的维和部队方队",
+      "role": "实景影像",
+      "place": "北京",
+      "artist": "President of Russia",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_UN_Peacekeepers_at_the_2025_China_Victory_Day_Parade.jpg"
     }
   },
   "media": [

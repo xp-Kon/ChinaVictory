@@ -69,7 +69,7 @@ ChinaVictory/
 - 学校服务器 / 对象存储静态网站
 - Gitee Pages / GitHub Pages / Cloudflare Pages 等
 
-使用 GitHub Pages 的 CDN 加速时，请让 Git 标签与 `index.html`、`sw.js` 中的版本号一致（当前为 `v2.0.39`）。页面只请求固定版本标签，避免 CDN 缓存与代码版本错位；调试时也可用 `?cdn=1` 强制启用 CDN、`?cdn=0` 强制走同源文件，或用 `?cdnref=<标签>` 指定版本。
+使用 GitHub Pages 的 CDN 加速时，请让 Git 标签与 `index.html`、`sw.js` 中的版本号一致（当前为 `v2.0.40`）。页面只请求固定版本标签，避免 CDN 缓存与代码版本错位；调试时也可用 `?cdn=1` 强制启用 CDN、`?cdn=0` 强制走同源文件，或用 `?cdnref=<标签>` 指定版本。
 
 部署后请用手机与电脑各完整自测一遍，并保持评审期间公开可访问。
 

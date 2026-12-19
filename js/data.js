@@ -195,15 +195,15 @@ window.CV_DATA = {
       no: '10',
       year: '1978—1997',
       dateLabel: '1978—1997',
-      tag: '改革发展',
-      title: '改革开放 强基蓄力',
-      text: '改革开放和社会主义现代化建设持续推进，经济社会发展不断打开新局面。教育事业恢复发展，科学技术加快进步，各类人才在实践中成长，正规化、现代化建设在探索中积累经验。物质基础、人才基础与制度基础相互支撑，为后续发展注入持久动力。',
-      keywords: ['改革开放', '科教进步', '人才培养', '现代化建设'],
+      tag: '科技强军',
+      title: '精兵之路 科技强军',
+      text: '改革开放新时期，人民军队建设指导思想实行战略性转变，走中国特色精兵之路。1985年，中国人民解放军裁减员额100万；科技强军成为鲜明导向，军队院校教育、国防科技和新型军事人才培养不断加强。1997年7月1日，中国人民解放军驻香港部队进驻香港，履行香港防务职责。',
+      keywords: ['精兵之路', '百万大裁军', '科技强军', '驻港部队'],
       art: 'reform',
-      photo: { src: 'assets/photos/14-learning-computer.jpg', role: '科教实物', alt: '中华学习机 CEC-I', caption: '中华学习机 CEC-I——计算机教育走入校园与家庭的一个时代缩影', artist: 'Cangminzho', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%8D%8E%E5%AD%A6%E4%B9%A0%E6%9C%BACEC-I.jpg' },
+      photo: { src: 'assets/photos/14-nudt-gate.jpg', role: '实景影像', place: '长沙', alt: '国防科技大学校门', caption: '国防科技大学校门——军队院校是军事科技人才培养的重要阵地', artist: 'Huangdan2060', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:National_University_of_Defense_Technology1.jpg' },
       gallery: [
-        { src: 'assets/photos/14-learning-computer.jpg', role: '科教实物', alt: '中华学习机 CEC-I', caption: '中华学习机 CEC-I——计算机教育走入校园与家庭的一个时代缩影', artist: 'Cangminzho', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%8D%8E%E5%AD%A6%E4%B9%A0%E6%9C%BACEC-I.jpg' },
-        { src: 'assets/photos/14-campus-gate.jpg', role: '历史资料照片', alt: '20世纪80年代校园入口旧照', caption: '20世纪80年代校园入口——教育事业发展的一帧缩影', artist: 'd/k', license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Beijing_International_Studies_University_North_Entrance,_1980s.png' }
+        { src: 'assets/photos/14-nudt-gate.jpg', role: '实景影像', place: '长沙', alt: '国防科技大学校门', caption: '国防科技大学校门——军队院校是军事科技人才培养的重要阵地', artist: 'Huangdan2060', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:National_University_of_Defense_Technology1.jpg' },
+        { src: 'assets/photos/14-hk-garrison-building.jpg', role: '实景影像', place: '香港中环', alt: '中国人民解放军驻香港部队大厦', caption: '位于香港中环的中国人民解放军驻香港部队大厦——1997年7月1日，驻港部队进驻香港履行防务职责', artist: 'Choinowski', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chinese_People%27s_Liberation_Army_Forces_Hong_Kong_Building_2016.jpg' }
       ]
     },
     {
@@ -267,16 +267,16 @@ window.CV_DATA = {
       no: '14',
       year: '2023—2026',
       dateLabel: '2023—2026',
-      tag: '创新与青年',
-      title: '创新驱动 向新而行',
-      text: '面向建军一百年奋斗目标，创新驱动、人才支撑与科学普及同向发力。课堂里的求知、实验室里的探索、科普场馆里的发现、生产一线的实践，让青年在真实问题中增长本领。把好奇心化为行动，把专业学习同国家需要相连，新时代青年正以脚踏实地的创新创造接续奋斗。',
-      keywords: ['创新驱动', '科学普及', '人才成长', '青年担当'],
+      tag: '冲刺百年',
+      title: '科技强军 向新而行',
+      text: '2023年以来，全军聚焦实现建军一百年奋斗目标，加快国防科技创新和新型军事人才培养，推进国防和军队现代化建设。2025年9月3日，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵在北京举行，受阅部队以严整阵容接受检阅，中国维和部队方队也亮相阅兵场。2026年，强军事业进入冲刺阶段，广大官兵以昂扬姿态迎接建军100周年。',
+      keywords: ['建军一百年奋斗目标', '国防科技创新', '新型军事人才', '2025年阅兵'],
       art: 'future',
-      photo: { src: 'assets/photos/15-robotics-kit.jpg', role: '科普与创新', alt: '中学生制作的机器人竞赛模型', caption: '中学生制作的机器人竞赛模型——在动手实践中学习科学、工程与协作', artist: 'Bobjgalindo', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_VEX_model_constructed_by_high_school_student_robotics_competition.jpg' },
+      photo: { src: 'assets/photos/15-parade-band.jpg', role: '实景影像', place: '北京天安门广场', alt: '2025年9月3日纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵式上的联合军乐团', caption: '2025年9月3日，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵式在北京天安门广场举行（实景影像）', artist: 'President of Russia', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:2025_China_Victory_Day_Parade.jpg' },
       gallery: [
-        { src: 'assets/photos/15-robotics-kit.jpg', role: '科普与创新', alt: '中学生制作的机器人竞赛模型', caption: '中学生制作的机器人竞赛模型——在动手实践中学习科学、工程与协作', artist: 'Bobjgalindo', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_VEX_model_constructed_by_high_school_student_robotics_competition.jpg' },
-        { src: 'assets/photos/15-maglev-museum.jpg', role: '科普实景', alt: '上海磁浮交通科技馆展项', caption: '上海磁浮交通科技馆展项——在沉浸式体验中理解交通科技', artist: 'そらみみ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shanghai_Maglev_Museum_20181003.jpg' },
-        { src: 'assets/photos/15-students-after-class.jpg', role: '校园生活', alt: '中国学生课后校园活动', caption: '课后校园活动——在交流与实践中共同成长', artist: 'O01326', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:After_Class_Zqzx.JPG' }
+        { src: 'assets/photos/15-parade-band.jpg', role: '实景影像', place: '北京天安门广场', alt: '2025年9月3日纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵式上的联合军乐团', caption: '2025年9月3日，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年阅兵式在北京天安门广场举行（实景影像）', artist: 'President of Russia', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:2025_China_Victory_Day_Parade.jpg' },
+        { src: 'assets/photos/15-flag-helicopters.jpg', role: '实景影像', place: '北京', alt: '2025年9月3日阅兵式上悬挂旗帜的直升机编队', caption: '阅兵式上，悬挂旗帜的直升机编队飞过北京上空（2025年9月3日·实景影像）', artist: 'N509FZ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Flag-bearing_helicopters_for_V-J_Day_2025_Parade_(20250903094334).jpg' },
+        { src: 'assets/photos/15-peacekeepers.jpg', role: '实景影像', place: '北京', alt: '2025年9月3日阅兵式上的维和部队方队', caption: '维和部队方队接受检阅——中国军队参与联合国维和行动，为维护世界和平贡献力量（2025年9月3日·实景影像）', artist: 'President of Russia', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chinese_UN_Peacekeepers_at_the_2025_China_Victory_Day_Parade.jpg' }
       ]
     },
     {
@@ -382,8 +382,8 @@ window.CV_DATA = {
 
   /* ============ C. 百年问答（点亮坐标的解锁问题，史实与节点文案一致） ============ */
   quiz: {
-    n14: { q: '改革开放和社会主义现代化建设时期，教育、科技与人才培养为现代化建设起到了什么作用？', options: ['提供基础支撑', '只影响单一行业', '与建设发展无关'], a: 0, explain: '教育、科技和人才为经济社会发展积蓄力量，是现代化建设的重要基础。' },
-    n15: { q: '面向2027年目标，新时代青年可以从哪些方面接续奋斗？', options: ['学习本领、勇于创新、脚踏实地', '只依赖他人、等待现成答案', '停留在口号、回避实践'], a: 0, explain: '把求知、创新和行动结合起来，在学习和岗位实践中增长才干，是青年接续奋斗的踏实路径。' },
+    n14: { q: '1985年，人民军队建设的一项重大举措是什么？', options: ['裁减员额100万，走精兵之路', '取消全部军队院校', '停止国防科技研究'], a: 0, explain: '1985年裁减员额100万，推动军队建设走中国特色精兵之路。' },
+    n15: { q: '2023—2026年，人民军队建设聚焦哪个奋斗目标？', options: ['实现建军一百年奋斗目标', '停止国防和军队现代化', '只保留单一兵种'], a: 0, explain: '全军聚焦实现建军一百年奋斗目标，加快国防科技创新和新型军事人才培养。' },
     n1: { q: '打响了武装反抗国民党反动派第一枪的起义是？', options: ['秋收起义', '南昌起义', '广州起义'], a: 1, explain: '1927年8月1日的南昌起义，标志着中国共产党独立领导革命战争、创建人民军队的开端。' },
     n2: { q: '三湾改编把党的基层组织建在哪一级，从此确立党对军队的绝对领导？', options: ['连上', '团部', '师部'], a: 0, explain: '“支部建在连上”，党的领导在基层扎下根来。' },
     n3: { q: '确立思想建党、政治建军原则的会议是？', options: ['遵义会议', '八七会议', '古田会议'], a: 2, explain: '1929年12月古田会议回答了“建设一支什么样的军队、怎样建设军队”的根本问题。' },
