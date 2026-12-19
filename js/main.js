@@ -751,7 +751,11 @@
       title.className = 'node-title';
       const parts = n.title.split(' ');
       if (parts.length > 1) {
-        title.appendChild(document.createTextNode(parts[0] + ' '));
+        const lead = document.createElement('span');
+        lead.className = 'node-title-lead';
+        lead.textContent = parts[0];
+        title.appendChild(lead);
+        title.appendChild(document.createTextNode(' '));
         const em = document.createElement('em');
         em.textContent = parts.slice(1).join(' ');
         title.appendChild(em);
@@ -859,10 +863,91 @@
           card.appendChild(v);
         } else {
           const a = document.createElement('audio');
-          a.controls = true;
           a.preload = 'none';
           a.src = m.src;
-          card.appendChild(a);
+          a.setAttribute('playsinline', '');
+          const player = document.createElement('div');
+          player.className = 'audio-player';
+          player.dataset.state = 'paused';
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'audio-toggle';
+          toggle.setAttribute('aria-label', '播放历史声音');
+          toggle.innerHTML = '<span class="audio-icon-play" aria-hidden="true"></span><span class="audio-icon-pause" aria-hidden="true"></span>';
+          const track = document.createElement('div');
+          track.className = 'audio-track';
+          track.tabIndex = 0;
+          track.setAttribute('role', 'slider');
+          track.setAttribute('aria-label', '历史声音播放进度');
+          track.setAttribute('aria-valuemin', '0');
+          track.setAttribute('aria-valuemax', '0');
+          track.setAttribute('aria-valuenow', '0');
+          track.setAttribute('aria-valuetext', '0 秒');
+          const rail = document.createElement('span');
+          rail.className = 'audio-rail';
+          const fill = document.createElement('span');
+          fill.className = 'audio-fill';
+          const thumb = document.createElement('span');
+          thumb.className = 'audio-thumb';
+          const time = document.createElement('span');
+          time.className = 'audio-time';
+          time.textContent = '0:00 / 0:00';
+          track.appendChild(rail); track.appendChild(fill); track.appendChild(thumb);
+          player.appendChild(toggle); player.appendChild(track); player.appendChild(time);
+          card.appendChild(a); card.appendChild(player);
+          const fmt = function (v) {
+            if (!isFinite(v) || v < 0) v = 0;
+            const total = Math.floor(v);
+            return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+          };
+          const setRatio = function (ratio) {
+            const pct = Math.max(0, Math.min(1, ratio || 0)) * 100;
+            fill.style.width = pct + '%';
+            thumb.style.left = pct + '%';
+          };
+          const update = function () {
+            const state = a.paused ? 'paused' : 'playing';
+            player.dataset.state = state;
+            toggle.setAttribute('aria-label', state === 'paused' ? '播放历史声音' : '暂停历史声音');
+            time.textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration || 0);
+            setRatio(a.currentTime / (a.duration || 1));
+            const duration = Math.max(0, Math.floor(a.duration || 0));
+            track.setAttribute('aria-valuemax', String(duration));
+            track.setAttribute('aria-valuenow', String(Math.floor(a.currentTime || 0)));
+            track.setAttribute('aria-valuetext', Math.floor(a.currentTime || 0) + ' 秒');
+          };
+          toggle.addEventListener('click', function () {
+            if (a.paused) {
+              const p = a.play();
+              if (p && p.catch) p.catch(function () { update(); });
+            } else a.pause();
+          });
+          let dragging = false;
+          const seekFromEvent = function (event) {
+            const rect = track.getBoundingClientRect();
+            const ratio = (event.clientX - rect.left) / rect.width;
+            if (a.duration && isFinite(a.duration)) {
+              try { a.currentTime = Math.max(0, Math.min(1, ratio)) * a.duration; } catch (e) {}
+            }
+            setRatio(ratio);
+          };
+          track.addEventListener('pointerdown', function (event) {
+            dragging = true; track.setPointerCapture(event.pointerId); seekFromEvent(event);
+          });
+          track.addEventListener('pointermove', function (event) { if (dragging) seekFromEvent(event); });
+          track.addEventListener('pointerup', function (event) { dragging = false; track.releasePointerCapture(event.pointerId); });
+          track.addEventListener('keydown', function (event) {
+            if (!a.duration || !isFinite(a.duration)) return;
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            const next = event.key === 'ArrowLeft' ? a.currentTime - 2 : a.currentTime + 2;
+            try { a.currentTime = Math.max(0, Math.min(a.duration, next)); } catch (e) {}
+          });
+          a.addEventListener('loadedmetadata', update);
+          a.addEventListener('timeupdate', update);
+          a.addEventListener('play', update);
+          a.addEventListener('pause', update);
+          a.addEventListener('ended', update);
         }
         const mc = document.createElement('figcaption');
         const mc1 = document.createElement('span');
@@ -1768,7 +1853,7 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
   } else {
     init();
   }

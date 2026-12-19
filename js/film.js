@@ -11,6 +11,8 @@
   let time = 0, playing = false, ended = false, muted = false, rafId = 0, lastTs = 0;
   let curChapter = -1;
   let audio = null, dragging = false, uiLast = 0, lastAudioSync = 0;
+  let bgLayers = [], photoFrame = null, photoLayers = [], lastCanvasSig = '';
+  let qPlanT = -1, qPlan = [];
   const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const els = {};
@@ -29,22 +31,58 @@
     return a;
   })();
 
+  const starGroups = (function () {
+    if (!window.Path2D) return null;
+    const groups = [];
+    for (let g = 0; g < 6; g++) {
+      groups.push({ path: new Path2D(), sum: 0, count: 0, phase: (g + 0.5) * Math.PI / 3 });
+    }
+    starField.forEach(function (s) {
+      const g = groups[Math.min(5, Math.floor(s.p / (Math.PI * 2) * 6))];
+      g.path.moveTo(s.x + s.r, s.y);
+      g.path.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      g.sum += s.s;
+      g.count++;
+    });
+    groups.forEach(function (g) { g.speed = g.count ? g.sum / g.count : 1; });
+    return groups;
+  })();
+
   const snowField = (function () {
     const r = makeRand(2026), a = [];
     for (let i = 0; i < 95; i++) a.push({ x: r() * W, y: r() * H, r: 1.2 + r() * 2.8, sp: 26 + r() * 62, ph: r() * 6.28, a: 0.25 + r() * 0.55 });
     return a;
   })();
 
+  const snowGroups = [0, 1, 2, 3].map(function () { return { items: [], a: 0 }; });
+  snowField.forEach(function (f) {
+    const g = snowGroups[Math.min(3, Math.floor((f.a - 0.25) / 0.55 * 4))];
+    g.items.push(f);
+    g.a += f.a;
+  });
+  snowGroups.forEach(function (g) { if (g.items.length) g.a /= g.items.length; });
+
   const emberField = (function () {
     const r = makeRand(1927), a = [];
     for (let i = 0; i < 48; i++) a.push({ x: r() * W, sp: 0.04 + r() * 0.12, ph: r(), r: 1.4 + r() * 2.4, a: 0.35 + r() * 0.55 });
     return a;
   })();
+  const emberPositions = new Float32Array(emberField.length * 2);
+  const emberBuckets = [[], [], [], []];
+  const emberAlphaSums = [0, 0, 0, 0];
 
   /* ---------- 氛围粒子（仅环境光点，不含任何代码绘制的具象形状） ---------- */
   function drawStars(c, t, intensity) {
     c.save();
     c.fillStyle = '#f6e3b4';
+    if (starGroups) {
+      starGroups.forEach(function (g) {
+        c.globalAlpha = (0.3 + 0.7 * Math.abs(Math.sin(t * g.speed + g.phase))) * intensity;
+        c.fill(g.path);
+      });
+      c.restore();
+      return;
+    }
     for (let i = 0; i < starField.length; i++) {
       const s = starField[i];
       c.globalAlpha = (0.3 + 0.7 * Math.abs(Math.sin(t * s.s + s.p))) * intensity;
@@ -56,26 +94,50 @@
   function drawSnow(c, t, intensity) {
     c.save();
     c.fillStyle = '#f5efe2';
-    for (let i = 0; i < snowField.length; i++) {
-      const f = snowField[i];
-      const y = ((f.y + t * f.sp) % (H + 30)) - 15;
-      const x = ((f.x + Math.sin(t * 0.8 + f.ph) * 26) % W + W) % W;
-      c.globalAlpha = f.a * intensity;
-      c.beginPath(); c.arc(x, y, f.r, 0, Math.PI * 2); c.fill();
-    }
+    snowGroups.forEach(function (group) {
+      if (!group.items.length) return;
+      c.globalAlpha = group.a * intensity;
+      c.beginPath();
+      group.items.forEach(function (f) {
+        const y = ((f.y + t * f.sp) % (H + 30)) - 15;
+        const x = ((f.x + Math.sin(t * 0.8 + f.ph) * 26) % W + W) % W;
+        c.moveTo(x + f.r, y);
+        c.arc(x, y, f.r, 0, Math.PI * 2);
+      });
+      c.fill();
+    });
     c.restore();
   }
 
   function drawEmbers(c, t, intensity) {
-    c.save();
+    for (let b = 0; b < emberBuckets.length; b++) {
+      emberBuckets[b].length = 0;
+      emberAlphaSums[b] = 0;
+    }
     for (let i = 0; i < emberField.length; i++) {
       const e = emberField[i];
       const cyc = (t * e.sp + e.ph) % 1;
-      const y = H - cyc * H * 0.75;
-      const x = ((e.x + Math.sin(t * 0.8 + e.ph * 9) * 34) % W + W) % W;
-      c.fillStyle = 'rgba(255,190,110,' + ((1 - cyc) * e.a * intensity).toFixed(2) + ')';
-      c.beginPath(); c.arc(x, y, e.r, 0, Math.PI * 2); c.fill();
+      emberPositions[i * 2] = ((e.x + Math.sin(t * 0.8 + e.ph * 9) * 34) % W + W) % W;
+      emberPositions[i * 2 + 1] = H - cyc * H * 0.75;
+      const b = Math.min(3, Math.floor(cyc * 4));
+      emberBuckets[b].push(i);
+      emberAlphaSums[b] += e.a;
     }
+    c.save();
+    c.fillStyle = '#ffbe6e';
+    emberBuckets.forEach(function (bucket, b) {
+      if (!bucket.length) return;
+      c.globalAlpha = (1 - (b + 0.5) / 4) * intensity * (emberAlphaSums[b] / bucket.length);
+      c.beginPath();
+      bucket.forEach(function (i) {
+        const x = emberPositions[i * 2];
+        const y = emberPositions[i * 2 + 1];
+        const r = emberField[i].r;
+        c.moveTo(x + r, y);
+        c.arc(x, y, r, 0, Math.PI * 2);
+      });
+      c.fill();
+    });
     c.restore();
   }
 
@@ -94,7 +156,7 @@
     { bg: ['#2e0b16', '#41101a', '#150609'], radial: false, stars: 0.6,  snow: 0,   embers: 0.5 }
   ];
 
-  function drawBg(c, conf) {
+  function paintBg(c, conf) {
     let g;
     if (conf.radial) {
       g = c.createRadialGradient(640, 320, 40, 640, 320, 780);
@@ -106,8 +168,22 @@
     c.fillRect(0, 0, W, H);
   }
 
+  const sceneBgCache = [];
+  function prepareBg(idx, conf) {
+    if (sceneBgCache[idx]) return;
+    const layer = document.createElement('canvas');
+    layer.width = W;
+    layer.height = H;
+    paintBg(layer.getContext('2d'), conf);
+    sceneBgCache[idx] = layer;
+  }
+  function drawBg(c, idx, conf) {
+    prepareBg(idx, conf);
+    c.drawImage(sceneBgCache[idx], 0, 0);
+  }
+
   /* ---------- 统一帧绘制 ---------- */
-  function drawHeader(c, idx) {
+  function paintHeader(c, idx) {
     const ch = chapters[idx];
     c.save();
     c.textAlign = 'left';
@@ -135,15 +211,42 @@
     c.restore();
   }
 
+  const headerCache = [];
+  function prepareHeader(idx) {
+    if (idx < 0 || idx >= chapters.length || headerCache[idx]) return;
+    const layer = document.createElement('canvas');
+    layer.width = W * 2;
+    layer.height = 230 * 2;
+    const g = layer.getContext('2d');
+    g.scale(2, 2);
+    paintHeader(g, idx);
+    headerCache[idx] = layer;
+  }
+  function drawHeader(c, idx) {
+    prepareHeader(idx);
+    c.drawImage(headerCache[idx], 0, 0, W, 230);
+  }
+
+  function deferTask(fn) {
+    if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 500 });
+    else window.setTimeout(fn, 40);
+  }
+
   /* ---------- 史料照片蒙太奇（Wikimedia Commons 公共领域 / CC 许可，逐张署名） ----------
      按篇章惰性加载：仅加载当前/前后篇章所需照片，首屏不预拉全部 51 张 */
   let photoSets = [];
+
+  function filmBgSrc(src) {
+    return (src || '')
+      .replace(/(^|\/)assets\/photos\//, '$1assets/film-bg/')
+      .replace(/\.(?:jpe?g|png|webp)(?:\?.*)?$/i, '.webp');
+  }
 
   function preloadPhotos() {
     const nodes = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
     photoSets = nodes.map(function (n) {
       const items = (n.gallery && n.gallery.length ? n.gallery : (n.photo ? [n.photo] : []));
-      return items.map(function (it) { return { meta: it, img: null }; });
+      return items.map(function (it) { return { meta: it, img: null, ready: false }; });
     });
   }
 
@@ -152,78 +255,235 @@
     if (!it || it.img) return;
     const img = new Image();
     img.decoding = 'async';
-    img.crossOrigin = 'anonymous'; /* 照片来自 jsDelivr CDN（带 ACAO:*），避免污染 canvas 导致纪念卡导出失败 */
-    /* 图片异步加载完成后重绘当前帧，避免初始画面黑屏 */
+    const bgImg = new Image();
+    bgImg.decoding = 'async';
+    bgImg.src = filmBgSrc(it.meta.src);
+    it.bgImg = bgImg;
+    /* 解码在播放前完成，章节切换时不等待图片解码 */
     img.addEventListener('load', function () {
-      if (canvas && ctx) draw(time);
+      const finish = function () {
+        if (it.img !== img) return;
+        it.ready = true;
+        if (canvas && ctx) draw(time);
+      };
+      if (img.decode) img.decode().then(finish, finish);
+      else finish();
     });
     it.img = img;
     img.src = it.meta.src;
   }
 
-  function drawPhotoKB(c, item, zoomP, panDir, alpha) {
-    const img = item && item.img, meta = item && item.meta;
-    if (!img || !img.complete || !img.naturalWidth) return;
-    const iw = img.naturalWidth, ih = img.naturalHeight;
+  let warmedChapter = -1, warmedFull = false;
+  /* 逐张空闲预载：避免一次创建多张大图导致解码峰值（播放起播/切章卡顿的来源之一） */
+  const warmQueue = [];
+  let warmScheduled = false;
+  function drainWarmQueue() {
+    warmScheduled = false;
+    const job = warmQueue.shift();
+    if (!job) return;
+    if (job.type === 'photo') {
+      job.item.queued = false;
+      ensurePhoto(job.set, job.index);
+    } else if (job.type === 'header') {
+      prepareHeader(job.index);
+    } else if (job.type === 'bg') {
+      prepareBg(job.index, job.conf);
+    } else if (job.type === 'final') {
+      prepareFinalTitle();
+    }
+    if (warmQueue.length) scheduleWarmQueue();
+  }
+  function scheduleWarmQueue() {
+    if (warmScheduled || !warmQueue.length) return;
+    warmScheduled = true;
+    if (window.requestIdleCallback) window.requestIdleCallback(drainWarmQueue, { timeout: 300 });
+    else window.setTimeout(drainWarmQueue, 30);
+  }
+  function enqueueWarm(job) {
+    warmQueue.push(job);
+    scheduleWarmQueue();
+  }
+
+  function preloadChapter(idx, full, deferAll) {
+    const set = photoSets[idx] || [];
+    const count = full ? set.length : Math.min(3, set.length);
+    for (let i = 0; i < count; i++) {
+      const it = set[i];
+      if (!it || it.img || it.queued) continue;
+      if (!deferAll && i < 2) { ensurePhoto(set, i); continue; }
+      it.queued = true;
+      enqueueWarm({ type: 'photo', set: set, index: i, item: it });
+    }
+  }
+
+  function warmAround(idx, full) {
+    if (idx < 0) return;
+    if (warmedChapter === idx && (!full || warmedFull)) return;
+    const changed = warmedChapter !== idx;
+    warmedChapter = idx;
+    warmedFull = !!full || (warmedFull && !changed);
+    if (changed) releaseOldPhotos(idx);
+    preloadChapter(idx, warmedFull);
+    if (changed && idx + 1 < photoSets.length) preloadChapter(idx + 1, false, true);
+    if (changed) {
+      prepareHeader(idx);
+      const next = idx + 1;
+      deferTask(function () {
+        enqueueWarm({ type: 'header', index: next });
+        if (next < chapters.length) enqueueWarm({ type: 'bg', index: next, conf: SCENE_CONF[next] || SCENE_CONF[0] });
+        if (next >= 7) enqueueWarm({ type: 'final' });
+        Object.keys(headerCache).forEach(function (key) {
+          if (Math.abs(Number(key) - idx) > 1) delete headerCache[key];
+        });
+      });
+    }
+  }
+
+  /* 释放至少落后两个篇章的已解码位图，避免整段连播时内存与解码缓存持续累积 */
+  function releaseOldPhotos(idx) {
+    for (let si = 0; si < idx - 1; si++) {
+      const set = photoSets[si] || [];
+      set.forEach(function (it) {
+        if (!it.img) return;
+        it.ready = false;
+        it.queued = false;
+        it.img.src = '';
+        it.img = null;
+        if (it.bgImg) {
+          it.bgImg.src = '';
+          it.bgImg = null;
+        }
+      });
+    }
+  }
+
+  function setFilmBgLayer(layer, item, opacity) {
+    if (!layer) return;
+    const src = item ? filmBgSrc(item.meta.src) : '';
+    const alpha = item ? clamp(opacity, 0, 1) : 0;
+    if (layer._filmSrc !== src) {
+      layer._filmSrc = src;
+      if (src) layer.src = src;
+      else layer.removeAttribute('src');
+    }
+    const value = alpha.toFixed(3);
+    if (layer._filmOpacity !== value) {
+      layer._filmOpacity = value;
+      layer.style.opacity = value;
+    }
+  }
+
+  function syncFilmBackground(entries) {
+    if (!bgLayers.length) return;
+    const ready = entries.filter(function (entry) { return entry.item && entry.item.ready; });
+    if (!ready.length) {
+      setFilmBgLayer(bgLayers[0], null, 0);
+      setFilmBgLayer(bgLayers[1], null, 0);
+      return;
+    }
+    const previous = ready.length > 1 ? ready[0] : null;
+    const current = ready[ready.length - 1];
+    if (previous) {
+      setFilmBgLayer(bgLayers[0], previous.item, 1);
+      setFilmBgLayer(bgLayers[1], current.item, current.alpha);
+    } else {
+      const currentSrc = filmBgSrc(current.item.meta.src);
+      if (bgLayers[1] && bgLayers[1]._filmSrc === currentSrc) {
+        setFilmBgLayer(bgLayers[0], null, 0);
+        setFilmBgLayer(bgLayers[1], current.item, current.alpha);
+      } else {
+        setFilmBgLayer(bgLayers[0], current.item, current.alpha);
+        setFilmBgLayer(bgLayers[1], null, 0);
+      }
+    }
+  }
+
+  function setFilmPhotoLayer(layer, item, zoomP, panDir, opacity) {
+    if (!layer) return;
+    const source = item && item.img;
+    const alpha = item && item.ready && source && source.naturalWidth ? clamp(opacity, 0, 1) : 0;
+    const value = alpha.toFixed(3);
+    if (layer._filmOpacity !== value) {
+      layer._filmOpacity = value;
+      layer.style.opacity = value;
+    }
+    if (!alpha) return;
+
+    /* 直接复用预载且已 decode 的 Image：避免显示层按 src 重新解码产生掉帧 */
+    if (layer._filmImg !== source) {
+      layer._filmImg = source;
+      layer._filmSrc = item.meta.src;
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      source.className = 'film-photo';
+      source.alt = item.meta.alt || '';
+      layer.appendChild(source);
+      const iw = source.naturalWidth, ih = source.naturalHeight;
+      const fit = Math.min(W / iw, H / ih);
+      const fw = iw * fit, fh = ih * fit;
+      layer._filmWidth = fw;
+      layer.style.left = (((W - fw) / 2) / W * 100).toFixed(4) + '%';
+      layer.style.top = ((((H - fh) / 2) + 6) / H * 100).toFixed(4) + '%';
+      layer.style.width = (fw / W * 100).toFixed(4) + '%';
+      layer.style.height = (fh / H * 100).toFixed(4) + '%';
+      layer._filmTransform = '';
+    }
+
+    const zoom = clamp(zoomP, 0, 1);
+    const scaleValue = 0.965 + 0.035 * zoom;
+    const drift = panDir * (zoom - 0.5) * 8;
+    const dx = drift / Math.max(layer._filmWidth || W, 1) * 100;
+    const transform = 'translate3d(' + dx.toFixed(4) + '%,0,0) scale(' + scaleValue.toFixed(4) + ')';
+    if (layer._filmTransform !== transform) {
+      layer._filmTransform = transform;
+      layer.style.transform = transform;
+    }
+  }
+
+  function syncFilmPhotos(entries) {
+    if (!photoLayers.length) return;
+    const ready = entries.filter(function (entry) { return entry.item && entry.item.ready; });
+    if (!ready.length) {
+      setFilmPhotoLayer(photoLayers[0], null, 0, 1, 0);
+      setFilmPhotoLayer(photoLayers[1], null, 0, 1, 0);
+      return;
+    }
+    const previous = ready.length > 1 ? ready[0] : null;
+    const current = ready[ready.length - 1];
+    if (previous) {
+      setFilmPhotoLayer(photoLayers[0], previous.item, 1, previous.pan, 1);
+      setFilmPhotoLayer(photoLayers[1], current.item, current.zoom, current.pan, current.alpha);
+    } else {
+      const currentSrc = current.item.meta.src;
+      if (photoLayers[1] && photoLayers[1]._filmSrc === currentSrc) {
+        setFilmPhotoLayer(photoLayers[0], null, 0, 1, 0);
+        setFilmPhotoLayer(photoLayers[1], current.item, current.zoom, current.pan, current.alpha);
+      } else {
+        setFilmPhotoLayer(photoLayers[0], current.item, current.zoom, current.pan, current.alpha);
+        setFilmPhotoLayer(photoLayers[1], null, 0, 1, 0);
+      }
+    }
+  }
+
+  function drawPhotoLabel(c, item, alpha) {
+    const meta = item && item.meta;
+    if (!meta) return;
+    const label = (meta.role && meta.role !== '实景影像') ? meta.role : ('实景影像 · ' + (meta.place || ''));
     c.save();
     c.globalAlpha = alpha;
-
-    /* 背景：同一图片的高斯模糊铺底（保持画面满屏，不裁切前景） */
-    const bgScale = Math.max(W / iw, H / ih) * 1.16;
-    const bw = iw * bgScale, bh = ih * bgScale;
-    c.save();
-    try { c.filter = 'blur(26px) brightness(0.42) saturate(0.8)'; } catch (e) {}
-    c.drawImage(img, (W - bw) / 2, (H - bh) / 2, bw, bh);
-    try { c.filter = 'none'; } catch (e) {}
-    c.restore();
-
-    /* 前景：完整图片等比 contain，任何时刻不裁切（避免伟人肖像、历史人物被切掉） */
-    const fit = Math.min(W / iw, H / ih) * (0.965 + 0.035 * zoomP);
-    const fw = iw * fit, fh = ih * fit;
-    const drift = panDir * (zoomP - 0.5) * 8;
-    const fx = (W - fw) / 2 + drift;
-    const fy = (H - fh) / 2 + 6;
-    c.save();
-    c.shadowColor = 'rgba(0,0,0,0.65)';
-    c.shadowBlur = 28;
-    c.drawImage(img, fx, fy, fw, fh);
-    c.restore();
-
-    // 暖红压暗 + 上下渐变，保证标题与字幕清晰
-    const tint = c.createLinearGradient(0, 0, W, H);
-    tint.addColorStop(0, 'rgba(18,5,9,0.34)');
-    tint.addColorStop(0.45, 'rgba(28,8,12,0.08)');
-    tint.addColorStop(1, 'rgba(10,4,6,0.42)');
-    c.fillStyle = tint;
-    c.fillRect(0, 0, W, H);
-    const topG = c.createLinearGradient(0, 0, 0, 250);
-    topG.addColorStop(0, 'rgba(6,3,5,0.78)');
-    topG.addColorStop(1, 'rgba(6,3,5,0)');
-    c.fillStyle = topG;
-    c.fillRect(0, 0, W, 250);
-    const botG = c.createLinearGradient(0, H - 220, 0, H);
-    botG.addColorStop(0, 'rgba(6,3,5,0)');
-    botG.addColorStop(1, 'rgba(6,3,5,0.82)');
-    c.fillStyle = botG;
-    c.fillRect(0, H - 220, W, 220);
-
-    // 逐张署名
-    const label = (meta.role && meta.role !== '实景影像') ? meta.role : ('实景影像 · ' + (meta.place || ''));
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
-    c.shadowColor = 'rgba(0,0,0,0.85)';
-    c.shadowBlur = 10;
-    c.fillStyle = 'rgba(232,195,106,0.96)';
     c.font = '600 21px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    c.fillStyle = 'rgba(4,2,4,0.86)';
+    c.fillText(label, 85, 233);
+    c.fillStyle = 'rgba(232,195,106,0.96)';
     c.fillText(label, 84, 232);
-    c.shadowBlur = 0;
     c.restore();
   }
 
   /* 全篇章史料照片蒙太奇：每章按图集顺序逐张缓推、交叉淡入淡出 */
-  function drawMontage(c, idx, localSec, dur) {
+  function planMontage(idx, localSec, dur) {
     const set = photoSets[idx] || [];
-    if (!set.length) return;
+    if (!set.length) return [];
     const seg = dur / set.length;
     const cur = Math.min(Math.floor(localSec / seg), set.length - 1);
     /* 惰性加载：当前张、前一张（交叉淡入需要）与下一张提前预载 */
@@ -233,52 +493,47 @@
     const cross = Math.min(0.8, seg * 0.5);
     const segT = localSec - cur * seg;
     const fadeIn = cur === 0 ? 1 : clamp(segT / cross, 0, 1);
+    const entries = [];
     if (cur > 0 && fadeIn < 1) {
-      drawPhotoKB(c, set[cur - 1], 1, cur % 2 ? 1 : -1, 1 - fadeIn);
+      entries.push({ item: set[cur - 1], zoom: 1, pan: cur % 2 ? 1 : -1, alpha: 1 - fadeIn });
     }
-    drawPhotoKB(c, set[cur], clamp(segT / Math.max(seg - cross, 0.01), 0, 1), cur % 2 ? -1 : 1, fadeIn);
+    entries.push({
+      item: set[cur],
+      zoom: clamp(segT / Math.max(seg - cross, 0.01), 0, 1),
+      pan: cur % 2 ? -1 : 1,
+      alpha: fadeIn
+    });
+    return entries;
   }
 
-  /* ---------- 年代质感层：胶片颗粒、偶发划痕与篇章印章（纯氛围与文字排版） ---------- */
-  const grainTiles = (function () {
-    const tiles = [];
-    try {
-      for (let k = 0; k < 4; k++) {
-        const c = document.createElement('canvas');
-        c.width = 160; c.height = 90;
-        const g = c.getContext('2d');
-        const id = g.createImageData(160, 90);
-        for (let i = 0; i < id.data.length; i += 4) {
-          const v = Math.floor(Math.random() * 255);
-          id.data[i] = id.data[i + 1] = id.data[i + 2] = v;
-          id.data[i + 3] = 255;
-        }
-        g.putImageData(id, 0, 0);
-        tiles.push(c);
-      }
-    } catch (e) {}
-    return tiles;
-  })();
-
-  function drawGrainAndScratch(c, t) {
-    if (REDUCE || !grainTiles.length) return;
-    const tile = grainTiles[Math.floor(t * 12) % grainTiles.length];
+  /* ---------- 篇章印章（转场时短时绘制，静态质感层由 CSS 合成） ---------- */
+  let finalTitleCache = null;
+  function prepareFinalTitle() {
+    if (finalTitleCache) return;
+    const layer = document.createElement('canvas');
+    layer.width = W * 2;
+    layer.height = 290 * 2;
+    const g = layer.getContext('2d');
+    g.scale(2, 2);
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = '#fff5df';
+    g.shadowColor = 'rgba(0,0,0,0.6)';
+    g.shadowBlur = 22;
+    g.font = '900 64px "Noto Serif CJK SC", "Songti SC", serif';
+    g.fillText('一条路，走到百年', 640, 208);
+    g.shadowBlur = 0;
+    g.fillStyle = '#e8c36a';
+    g.font = '500 26px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    g.fillText('1927 — 2027 · 建军一百年奋斗目标 · 青春接力', 640, 260);
+    finalTitleCache = layer;
+  }
+  function drawFinalTitle(c, alpha) {
+    prepareFinalTitle();
     c.save();
-    c.globalAlpha = 0.045;
-    for (let gy = 0; gy < H; gy += 90) {
-      for (let gx = 0; gx < W; gx += 160) {
-        c.drawImage(tile, gx, gy);
-      }
-    }
+    c.globalAlpha = alpha;
+    c.drawImage(finalTitleCache, 0, 0, W, 290);
     c.restore();
-    if (Math.random() < 0.09) {
-      c.save();
-      c.globalAlpha = 0.05 + Math.random() * 0.04;
-      c.fillStyle = Math.random() > 0.5 ? '#f6efe2' : '#0a0508';
-      const x = Math.random() * W;
-      c.fillRect(x, 0, 1 + Math.random(), H);
-      c.restore();
-    }
   }
 
   function drawSeal(c, ch, alpha, zoom) {
@@ -315,83 +570,93 @@
   function draw(t) {
     if (!canvas || !ctx) return;
     const idx = chapterIndex(t);
+    const ch = chapters[idx];
+    const localSec = t - ch.start;
+    const dur = ch.end - ch.start;
+    const conf = SCENE_CONF[idx] || SCENE_CONF[0];
+    warmAround(idx, playing);
+
+    /* 虚化底图与前景照片均由合成层缓推、交叉淡化；Canvas 只保留文字与转场 */
+    const montagePlan = planMontage(idx, localSec, dur);
+    /* 合成层按 30fps 量化更新：观感不变，样式写入与图片重采样频率减半 */
+    const tq = Math.floor(t * 30) / 30;
+    if (tq !== qPlanT) {
+      qPlanT = tq;
+      const qIdx = chapterIndex(tq);
+      const qCh = chapters[qIdx];
+      qPlan = planMontage(qIdx, tq - qCh.start, qCh.end - qCh.start);
+    }
+    syncFilmBackground(qPlan);
+    syncFilmPhotos(qPlan);
+    const hasReadyPhoto = montagePlan.some(function (entry) { return entry.item.ready; });
+
+    const photoLabels = montagePlan.filter(function (entry) {
+      return entry.item.ready && entry.alpha > 0;
+    });
+
+    const remain = ch.end - t;
+    const edge = 0.5;
+    let blackA = 0;
+    if (localSec < edge && t > 0.02) blackA = 1 - localSec / edge;
+    if (remain < edge) blackA = Math.max(blackA, 1 - remain / edge);
+    const finalP = clamp(localSec / Math.max(dur, 0.01), 0, 1);
+    const finalA = idx === 8 && finalP > 0.56 ? clamp((finalP - 0.56) / 0.22, 0, 1) : 0;
+
+    /* Canvas 文字/遮罩按可见步进量化，避免交叉淡化期间每个 vsync 都整套重绘 */
+    const labelQ = function (a) { return Math.round(clamp(a, 0, 1) * 20) / 20; };
+    const alphaQ = function (a) { return Math.round(clamp(a, 0, 1) * 50) / 50; };
+    const sealSec = Math.floor(localSec * 30) / 30;
+    const finalQ = alphaQ(finalA);
+    const blackQ = alphaQ(blackA);
+
+    let sig = canvas.width + 'x' + canvas.height + '|' + idx;
+    if (!hasReadyPhoto) sig += '|ambient:' + (Math.floor(t * 30) / 30).toFixed(3);
+    else {
+      photoLabels.forEach(function (label) {
+        sig += '|label:' + label.item.meta.src + ':' + labelQ(label.alpha).toFixed(2);
+      });
+    }
+    if (localSec < 1.5 && !REDUCE) sig += '|seal:' + sealSec.toFixed(3);
+    if (finalA > 0) sig += '|final:' + finalQ.toFixed(2);
+    if (blackA > 0) sig += '|black:' + blackQ.toFixed(2);
+    if (sig === lastCanvasSig) return;
+    lastCanvasSig = sig;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#050305';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offX, dpr * offY);
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, W, H);
     ctx.clip();
 
-    const ch = chapters[idx];
-    const localSec = t - ch.start;
-    const dur = ch.end - ch.start;
-    const conf = SCENE_CONF[idx] || SCENE_CONF[0];
+    if (!hasReadyPhoto) {
+      drawBg(ctx, idx, conf);
+      if (conf.stars) drawStars(ctx, t, conf.stars);
+      if (conf.snow) drawSnow(ctx, t, conf.snow);
+      if (conf.embers) drawEmbers(ctx, t, conf.embers);
+    }
 
-    // 篇章背景色调与氛围粒子
-    drawBg(ctx, conf);
-    if (conf.stars) drawStars(ctx, t, conf.stars);
-    if (conf.snow) drawSnow(ctx, t, conf.snow);
-    if (conf.embers) drawEmbers(ctx, t, conf.embers);
-
-    // 真实史料照片蒙太奇（全篇章驱动）
-    drawMontage(ctx, idx, localSec, dur);
-
-    // 年代质感：胶片颗粒与偶发划痕
-    drawGrainAndScratch(ctx, t);
+    photoLabels.forEach(function (label) {
+      const a = labelQ(label.alpha);
+      if (a > 0) drawPhotoLabel(ctx, label.item, a);
+    });
 
     // 篇章印章转场
     if (localSec < 1.5 && !REDUCE) {
-      const sp = localSec / 1.5;
+      const sp = clamp(sealSec, 0, 1.5) / 1.5;
       const aIn = clamp(sp / 0.22, 0, 1) * (sp > 0.8 ? clamp((1 - sp) / 0.2, 0, 1) : 1);
       if (aIn > 0) drawSeal(ctx, ch, aIn, 1 + (1 - easeOut(clamp(sp / 0.3, 0, 1))) * 0.45);
     }
 
-    // 暗角（呼吸感）
-    const vg = ctx.createRadialGradient(640, 360, 230 + (REDUCE ? 0 : Math.sin(t * 0.6) * 12), 640, 360, 780);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.46)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
-
-    // 字幕底部压暗
-    const bg = ctx.createLinearGradient(0, 540, 0, H);
-    bg.addColorStop(0, 'rgba(0,0,0,0)');
-    bg.addColorStop(1, 'rgba(0,0,0,0.72)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 540, W, 180);
-
     drawHeader(ctx, idx);
 
     // 终章标题
-    const p = clamp(localSec / Math.max(dur, 0.01), 0, 1);
-    if (idx === 8 && p > 0.56) {
-      const a = clamp((p - 0.56) / 0.22, 0, 1);
-      ctx.save();
-      ctx.globalAlpha = a;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#fff5df';
-      ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22;
-      ctx.font = '900 64px "Noto Serif CJK SC", "Songti SC", serif';
-      ctx.fillText('一条路，走到百年', 640, 208);
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#e8c36a';
-      ctx.font = '500 26px "Noto Sans CJK SC", "PingFang SC", sans-serif';
-      ctx.fillText('1927 — 2027 · 建军一百年奋斗目标 · 青春接力', 640, 260);
-      ctx.restore();
-    }
+    if (finalQ > 0) drawFinalTitle(ctx, finalQ);
 
     // 场景切换淡入淡出
-    const remain = ch.end - t;
-    const edge = 0.5;
-    let blackA = 0;
-    if (localSec < edge && t > 0.02) blackA = 1 - localSec / edge;
-    if (remain < edge) blackA = Math.max(blackA, 1 - remain / edge);
-    if (blackA > 0) {
-      ctx.fillStyle = 'rgba(5,3,5,' + blackA.toFixed(3) + ')';
+    if (blackQ > 0) {
+      ctx.fillStyle = 'rgba(5,3,5,' + blackQ.toFixed(2) + ')';
       ctx.fillRect(0, 0, W, H);
     }
     ctx.restore();
@@ -513,6 +778,7 @@
     });
     if (ended || time >= DURATION) { time = 0; ended = false; curChapter = -1; }
     playing = true;
+    warmAround(chapterIndex(time), true);
     lastTs = 0;
     lastAudioSync = 0;
     document.dispatchEvent(new CustomEvent('cv:filmstart'));
@@ -617,6 +883,13 @@
     scale = Math.min(cw / W, ch / H);
     offX = (cw - W * scale) / 2;
     offY = (ch - H * scale) / 2;
+    lastCanvasSig = '';
+    if (photoFrame) {
+      photoFrame.style.left = offX + 'px';
+      photoFrame.style.top = offY + 'px';
+      photoFrame.style.width = W * scale + 'px';
+      photoFrame.style.height = H * scale + 'px';
+    }
     draw(time);
   }
 
@@ -698,6 +971,7 @@
     const cur = Math.min(Math.floor((time - ch.start) / seg), set.length - 1);
     const it = set[cur];
     if (!it || !it.img || !it.img.complete) {
+      if (it) ensurePhoto(set, cur);
       if (window.CV_TOAST) window.CV_TOAST('本帧史料正在加载，请稍候再试');
       return;
     }
@@ -857,6 +1131,9 @@
 
   function init() {
     canvas = document.getElementById('filmCanvas');
+    bgLayers = Array.from(document.querySelectorAll('.film-bg-layer'));
+    photoFrame = document.getElementById('filmPhotos');
+    photoLayers = Array.from(document.querySelectorAll('.film-photo-layer'));
     els.stage = document.getElementById('filmStage');
     stage = els.stage;
     wrapEl = document.querySelector('.film-shell');
@@ -953,6 +1230,17 @@
       new ResizeObserver(function () { drawWave(); }).observe(els.track);
     } else {
       window.addEventListener('resize', function () { resize(); drawWave(); });
+    }
+    /* 影片进入视口即空闲预载当前篇章与相邻篇章，避免用户按播放后才集中解码 */
+    if (window.IntersectionObserver) {
+      const sec = document.getElementById('film');
+      if (sec) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !playing) warmAround(chapterIndex(time), true);
+          });
+        }, { rootMargin: '240px 0px', threshold: 0.05 }).observe(sec);
+      }
     }
     document.addEventListener('fullscreenchange', function () {
       if (!document.fullscreenElement && els.full) els.full.textContent = '全屏';
