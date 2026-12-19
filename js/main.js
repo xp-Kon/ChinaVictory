@@ -2,6 +2,24 @@
 (function () {
   'use strict';
 
+  function assetUrl(src) {
+    return src && window.CV_ASSET_URL ? window.CV_ASSET_URL(src) : src;
+  }
+
+  function bindAssetFallback(el) {
+    if (!el || el.dataset.assetFallbackBound === '1') return;
+    el.dataset.assetFallbackBound = '1';
+    el.addEventListener('error', function () {
+      const current = el.currentSrc || el.src || '';
+      const fallback = window.CV_ASSET_FALLBACK_URL
+        ? window.CV_ASSET_FALLBACK_URL(current)
+        : '';
+      if (!fallback || fallback === current) return;
+      el.src = fallback;
+      if (el.tagName === 'VIDEO' || el.tagName === 'AUDIO') el.load();
+    });
+  }
+
   /* ============ 弹层工具（供 wall.js 调用） ============ */
   const MODAL_IDS = { statement: 'statementModal', poster: 'posterModal' };
   window.CV_MODAL = {
@@ -378,6 +396,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     img.fetchPriority = 'low';
+    bindAssetFallback(img);
     img.src = src;
   }
 
@@ -390,6 +409,7 @@
       img.dataset.thumbFallback = '1';
       img.src = fallbackSrc;
     }, { once: true });
+    bindAssetFallback(img);
     img.src = photoThumbSrc(fallbackSrc);
   }
 
@@ -404,6 +424,7 @@
       img.addEventListener('error', function () {
         img.src = fallbackSrc;
       }, { once: true });
+      bindAssetFallback(img);
       img.src = photoThumbSrc(fallbackSrc);
     };
   }
@@ -416,6 +437,7 @@
     const cap = box.querySelector('.lightbox-cap');
     const count = box.querySelector('.lightbox-count');
     const credit = box.querySelector('.lightbox-credit');
+    bindAssetFallback(img);
     img.src = item.src;
     img.alt = item.alt || '';
     cap.textContent = item.caption || '';
@@ -659,6 +681,7 @@
         frame.className = 'gallery-main';
         const img = document.createElement('img');
         img.alt = items[0].alt || items[0].caption || '';
+        bindAssetFallback(img);
         setLazyPhoto(img, items[0].src);
         img.addEventListener('click', function () {
           if (img.dataset.swiped === '1') { img.dataset.swiped = ''; return; }
@@ -894,11 +917,13 @@
           v.preload = 'none';
           v.poster = m.poster;
           v.src = m.src;
+          bindAssetFallback(v);
           card.appendChild(v);
         } else {
           const a = document.createElement('audio');
           a.preload = 'none';
           a.src = m.src;
+          bindAssetFallback(a);
           a.setAttribute('playsinline', '');
           const player = document.createElement('div');
           player.className = 'audio-player';
@@ -1229,8 +1254,9 @@
     const label = document.getElementById('bgmLabel');
     if (!audio) return;
 
-    /* 首屏不下载背景音乐；仅在用户明确开启后加载并播放 */
-    let enabled = false;
+    /* 进入页面默认开启并尝试自动播放；若被浏览器策略拦截，
+       则在用户首次点击、触摸、按键或滚动时立即解锁播放 */
+    let enabled = true;
     let blocked = false;
     let unlockBound = false;
     let sourceReady = false;
@@ -1292,7 +1318,7 @@
     function attemptPlay() {
       if (!enabled || document.hidden || otherPlaying()) { updateUI(); return; }
       if (!sourceReady) {
-        const src = audio.dataset.src || audio.currentSrc || audio.src;
+        const src = assetUrl(audio.dataset.src || audio.currentSrc || audio.src);
         if (!src) { updateUI(); return; }
         sourceReady = true;
         audio.preload = 'auto';
@@ -1334,8 +1360,8 @@
 
     if (btn) {
       btn.addEventListener('click', function () {
-        /* 已开启时点击 = 关闭；关闭时点击 = 加载并立即播放 */
-        if (enabled) {
+        /* 正在播放时点击 = 关闭；尚未播放（含被策略拦截）时点击 = 立即播放 */
+        if (enabled && !audio.paused) {
           enabled = false;
           audio.pause();
         } else {
@@ -1382,6 +1408,18 @@
       blocked = false;
       updateUI();
     });
+    audio.addEventListener('error', function () {
+      const current = audio.currentSrc || audio.src || '';
+      const fallback = window.CV_ASSET_FALLBACK_URL
+        ? window.CV_ASSET_FALLBACK_URL(current)
+        : '';
+      if (!fallback || fallback === current) return;
+      sourceReady = true;
+      audio.preload = 'auto';
+      audio.src = fallback;
+      audio.load();
+      if (enabled && !otherPlaying()) attemptPlay();
+    });
     /* 微信内置浏览器 iOS 端：在 WeixinJSBridgeReady 后再次尝试播放 */
     document.addEventListener('WeixinJSBridgeReady', function () {
       if (enabled && audio.paused && !otherPlaying()) attemptPlay();
@@ -1394,6 +1432,14 @@
     };
 
     updateUI();
+    attemptPlay();
+    bindUnlock();
+    window.addEventListener('load', function () {
+      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+    });
+    setTimeout(function () {
+      if (enabled && audio.paused && !otherPlaying()) attemptPlay();
+    }, 500);
   }
 
   /* ============ 滚动进度与导航高亮 ============ */

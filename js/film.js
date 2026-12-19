@@ -21,6 +21,36 @@
   /* ---------- 工具 ---------- */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function easeOut(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+  function assetUrl(src) {
+    return src && window.CV_ASSET_URL ? window.CV_ASSET_URL(src) : src;
+  }
+  function assetFallback(src) {
+    return window.CV_ASSET_FALLBACK_URL ? window.CV_ASSET_FALLBACK_URL(src) : '';
+  }
+  function assetSources(src) {
+    const primary = assetUrl(src);
+    if (!primary) return [];
+    const fallbacks = window.CV_ASSET_FALLBACK_URLS
+      ? window.CV_ASSET_FALLBACK_URLS(primary)
+      : [assetFallback(primary)];
+    return [primary].concat(fallbacks).filter(function (url, index, list) {
+      return !!url && list.indexOf(url) === index;
+    });
+  }
+  function setAssetImage(img, src) {
+    const sources = assetSources(src);
+    const token = (img._assetSourceToken || 0) + 1;
+    img._assetSourceToken = token;
+    let sourceIndex = 0;
+    img.onerror = function () {
+      if (img._assetSourceToken !== token) return;
+      sourceIndex += 1;
+      if (sourceIndex < sources.length) img.src = sources[sourceIndex];
+      else img.onerror = null;
+    };
+    if (sources.length) img.src = sources[0];
+    else img.removeAttribute('src');
+  }
   function makeRand(seed) {
     let s = seed >>> 0;
     return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -254,7 +284,14 @@
 
   function photoSources(src) {
     const fallback = photoFallbackSrc(src);
-    return fallback && fallback !== src ? [src, fallback] : [src];
+    const list = fallback && fallback !== src ? [src, fallback] : [src];
+    const out = [];
+    list.forEach(function (item) {
+      assetSources(item).forEach(function (url) {
+        if (url && out.indexOf(url) < 0) out.push(url);
+      });
+    });
+    return out;
   }
 
   function preloadPhotos() {
@@ -266,17 +303,49 @@
   }
 
   function loadPhotoImage(img, sources, done, fail) {
+    const list = (sources || []).filter(Boolean);
     let sourceIndex = 0;
-    img.addEventListener('load', function () {
-      if (img.decode) img.decode().then(function () { done(img); }, function () { done(img); });
-      else done(img);
-    }, { once: true });
-    img.addEventListener('error', function () {
-      sourceIndex += 1;
-      if (sourceIndex < sources.length) img.src = sources[sourceIndex];
+    let timer = 0;
+    let generation = 0;
+    let finished = false;
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = 0; } }
+    function finish(ok, loaded) {
+      if (finished) return;
+      finished = true;
+      clearTimer();
+      img.onload = null;
+      img.onerror = null;
+      if (ok) done(loaded);
       else fail();
-    });
-    img.src = sources[0];
+    }
+    function next() {
+      clearTimer();
+      if (finished) return;
+      if (sourceIndex >= list.length) { finish(false); return; }
+      const current = ++generation;
+      img.onload = function () {
+        if (finished || current !== generation) return;
+        clearTimer();
+        if (img.decode) {
+          img.decode().then(function () { finish(true, img); }, function () { finish(true, img); });
+        } else {
+          finish(true, img);
+        }
+      };
+      img.onerror = function () {
+        if (finished || current !== generation) return;
+        clearTimer();
+        sourceIndex += 1;
+        next();
+      };
+      img.src = list[sourceIndex];
+      timer = setTimeout(function () {
+        if (finished || current !== generation) return;
+        sourceIndex += 1;
+        next();
+      }, 5000);
+    }
+    next();
   }
 
   function ensurePhoto(set, i) {
@@ -297,7 +366,7 @@
     if (!it.bgImg) {
       const bgImg = new Image();
       bgImg.decoding = 'async';
-      bgImg.src = filmBgSrc(src);
+      setAssetImage(bgImg, filmBgSrc(src));
       it.bgImg = bgImg;
     }
 
@@ -462,8 +531,11 @@
     const alpha = item ? clamp(opacity, 0, 1) : 0;
     if (layer._filmSrc !== src) {
       layer._filmSrc = src;
-      if (src) layer.src = src;
-      else layer.removeAttribute('src');
+      if (src) setAssetImage(layer, src);
+      else {
+        layer.onerror = null;
+        layer.removeAttribute('src');
+      }
     }
     const value = alpha.toFixed(3);
     if (layer._filmOpacity !== value) {
@@ -817,7 +889,8 @@
       audioSourceLoading = false;
       return;
     }
-    audio.src = src;
+    const resolved = assetUrl(src);
+    audio.src = resolved;
     audio.load();
     audioSourceReady = true;
     audioSourceLoading = false;
@@ -830,7 +903,7 @@
     if (!audio) return false;
     if (audioSourceReady) return true;
     if (audioSourceLoading) return false;
-    const src = audio.dataset.src || audio.getAttribute('src');
+    const src = assetUrl(audio.dataset.src || audio.getAttribute('src'));
     if (!src) return false;
     audioSourceLoading = true;
     audio.preload = 'auto';
@@ -1302,7 +1375,17 @@
     if (!canvas || !els.track) return;
     /* 加载离线预计算的配乐波形（失败时静默降级，不影响播放） */
     if (window.fetch) {
-      fetch('assets/media/film-wave.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      const waveUrls = assetSources('assets/media/film-wave.json');
+      const loadWave = function (index) {
+        if (index >= waveUrls.length) return Promise.reject(new Error('wave unavailable'));
+        return fetch(waveUrls[index]).then(function (r) {
+          if (!r.ok) throw new Error('wave fetch failed');
+          return r.json();
+        }).catch(function () {
+          return loadWave(index + 1);
+        });
+      };
+      loadWave(0).then(function (d) {
         if (d && Array.isArray(d.v)) { waveData = d.v; drawWave(); }
       }).catch(function () {});
     }
@@ -1313,6 +1396,13 @@
       audio.preload = 'none';
       audio.volume = 0.90;
       audio.muted = muted;
+      audio.addEventListener('error', function () {
+        const fallback = assetFallback(audio.currentSrc || audio.src || '');
+        if (!fallback) return;
+        audio.src = fallback;
+        audio.load();
+        if (playing) playPreparedAudio();
+      });
       audio.addEventListener('loadedmetadata', function () {
         if (!playing) return;
         lastAudioSync = 0;

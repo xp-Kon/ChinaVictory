@@ -391,11 +391,14 @@ window.CV_DATA = {
     var c = document.createElement('canvas'); c.width = c.height = 2;
     ok = c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
   } catch (e) { ok = false; }
-  if (!ok) return;
-  function rep(s) { return (s && MAP[s]) ? MAP[s] : s; }
+  function rep(s) { return (ok && s && MAP[s]) ? MAP[s] : s; }
+  function asset(s) { return (s && window.CV_ASSET_URL) ? window.CV_ASSET_URL(s) : s; }
   (window.CV_DATA.nodes || []).forEach(function (n) {
-    if (n.photo && n.photo.src) n.photo.src = rep(n.photo.src);
-    (n.gallery || []).forEach(function (it) { it.src = rep(it.src); });
+    if (n.photo && n.photo.src) n.photo.src = asset(rep(n.photo.src));
+    (n.gallery || []).forEach(function (it) { it.src = asset(rep(it.src)); });
   });
-  (window.CV_DATA.media || []).forEach(function (m) { if (m.poster) m.poster = rep(m.poster); });
+  (window.CV_DATA.media || []).forEach(function (m) {
+    if (m.poster) m.poster = asset(rep(m.poster));
+    if (m.src) m.src = asset(rep(m.src));
+  });
 })();

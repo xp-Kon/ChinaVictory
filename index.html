@@ -5,15 +5,225 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0608">
   <title>一条路，走到百年 · 1927—2027</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="中国人民解放军建军100周年主题交互作品：交互长卷《一条路，走到百年》、百秒动态影像《百秒百年》与青春寄语墙。">
   <meta name="ai-content-declaration" content="本作品含人工智能辅助创作内容（AI辅助编程、文案润色）；未使用AI生成图片、音频、视频。">
   <meta name="AIGC" content='{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}'>
-  <link rel="stylesheet" href="css/style.css?v=2.0.36">
+  <style>html,body{margin:0;background:#0a0608;color-scheme:dark}</style>
+  <script>
+  (function () {
+    var version = '2.0.37';
+    var params = new URLSearchParams(location.search || '');
+    var forced = params.get('cdn');
+    var production = location.hostname === 'xp-kon.github.io';
+    var useCdn = forced === '1' || (forced !== '0' && production);
+    var ref = params.get('cdnref') || ('v' + version);
+    if (!/^[A-Za-z0-9._-]+$/.test(ref)) ref = 'v' + version;
+
+    var localBase = new URL('./', location.href).href;
+    var cdnBases = useCdn ? [
+      'https://gcore.jsdelivr.net/gh/xp-Kon/ChinaVictory@' + ref + '/',
+      'https://testingcf.jsdelivr.net/gh/xp-Kon/ChinaVictory@' + ref + '/',
+      'https://fastly.jsdelivr.net/gh/xp-Kon/ChinaVictory@' + ref + '/',
+      'https://cdn.jsdelivr.net/gh/xp-Kon/ChinaVictory@' + ref + '/'
+    ] : [];
+    var defaultBases = cdnBases.concat([localBase]);
+    var routeBases = defaultBases.slice();
+    var assetBase = routeBases[0];
+
+    function absolute(base, path) {
+      return new URL(String(path || '').replace(/^\.?\//, ''), base).href;
+    }
+
+    window.CV_ASSET_VERSION = version;
+    window.CV_LOCAL_ASSET_URL = function (path) {
+      if (!path || /^(?:data:|blob:|https?:|file:)/i.test(path)) return path;
+      return absolute(localBase, path);
+    };
+    window.CV_ASSET_URL = function (path) {
+      if (!path || /^(?:data:|blob:|https?:|file:)/i.test(path)) return path;
+      return absolute(assetBase, path);
+    };
+    window.CV_ASSET_FALLBACK_URLS = function (url) {
+      if (!url) return [];
+      for (var i = 0; i < routeBases.length; i++) {
+        if (url.indexOf(routeBases[i]) === 0) {
+          var suffix = url.slice(routeBases[i].length);
+          return routeBases.slice(i + 1).map(function (base) {
+            return base + suffix;
+          });
+        }
+      }
+      return [];
+    };
+    window.CV_ASSET_FALLBACK_URL = function (url) {
+      var urls = window.CV_ASSET_FALLBACK_URLS(url);
+      return urls.length ? urls[0] : '';
+    };
+
+    var icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/svg+xml';
+    icon.href = assetBase + 'favicon.svg';
+    document.head.appendChild(icon);
+
+    function loadStylesheet(urls, index) {
+      if (index >= urls.length) return;
+      var link = document.createElement('link');
+      var settled = false;
+      var timer = 0;
+      link.rel = 'stylesheet';
+      link.href = urls[index];
+      function fallback() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        link.disabled = true;
+        loadStylesheet(urls, index + 1);
+      }
+      link.addEventListener('load', function () {
+        if (!settled) { settled = true; clearTimeout(timer); }
+      });
+      link.addEventListener('error', fallback);
+      if (index + 1 < urls.length && urls[index].indexOf(localBase) !== 0) {
+        timer = setTimeout(fallback, 5000);
+      }
+      document.head.appendChild(link);
+    }
+
+    if (useCdn) {
+      cdnBases.forEach(function (base) {
+        var preconnect = document.createElement('link');
+        preconnect.rel = 'preconnect';
+        preconnect.href = base;
+        document.head.appendChild(preconnect);
+      });
+    }
+
+    function selectAssetBase() {
+      if (!useCdn) return Promise.resolve(localBase);
+      return new Promise(function (resolve) {
+        var finished = false;
+        var pending = defaultBases.length;
+        var controllers = [];
+        var timers = [];
+        function finish(base) {
+          if (finished) return;
+          finished = true;
+          timers.forEach(clearTimeout);
+          controllers.forEach(function (controller) {
+            try { controller.abort(); } catch (e) {}
+          });
+          if (base) {
+            routeBases = [base].concat(defaultBases.filter(function (item) {
+              return item !== base;
+            }));
+          } else {
+            /* 所有节点都没在限时内响应时，优先加载最终回退的 GitHub Pages 同源文件。 */
+            routeBases = [localBase];
+          }
+          assetBase = routeBases[0];
+          resolve(assetBase);
+        }
+        timers.push(setTimeout(function () { finish(''); }, 2600));
+        defaultBases.forEach(function (base) {
+          var controller = window.AbortController ? new AbortController() : null;
+          if (controller) controllers.push(controller);
+          timers.push(setTimeout(function () {
+            pending -= 1;
+            if (pending <= 0) finish('');
+          }, 2500));
+          fetch(absolute(base, 'favicon.svg'), {
+            mode: 'cors',
+            credentials: 'omit',
+            signal: controller ? controller.signal : undefined
+          }).then(function (response) {
+            if (!response.ok) throw new Error('route unavailable');
+            if (response.body && response.body.cancel) {
+              response.body.cancel().catch(function () {});
+            }
+            finish(base);
+          }).catch(function () {
+            pending -= 1;
+            if (pending <= 0) finish('');
+          });
+        });
+      });
+    }
+
+    function loadScript(file) {
+      return new Promise(function (resolve) {
+        var settled = false;
+        var timer = 0;
+        function finish() {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve();
+        }
+        var urls = routeBases.map(function (base) {
+          return base + file + '?v=' + version;
+        });
+        function mount(index) {
+          if (index >= urls.length) { finish(); return; }
+          var script = document.createElement('script');
+          var attemptDone = false;
+          function nextRoute() {
+            if (attemptDone || settled) return;
+            attemptDone = true;
+            clearTimeout(timer);
+            script.remove();
+            mount(index + 1);
+          }
+          script.src = urls[index];
+          script.addEventListener('load', function () {
+            if (attemptDone) return;
+            attemptDone = true;
+            clearTimeout(timer);
+            finish();
+          }, { once: true });
+          script.addEventListener('error', function () {
+            nextRoute();
+          }, { once: true });
+          if (index + 1 < urls.length && urls[index].indexOf(localBase) !== 0) {
+            timer = setTimeout(nextRoute, 5000);
+          }
+          document.body.appendChild(script);
+        }
+        mount(0);
+      });
+    }
+
+    window.CV_LOAD_SCRIPTS = function () {
+      if (window.CV_SCRIPTS_LOADING) return window.CV_SCRIPTS_LOADING;
+      var boot = [
+        'js/webp-map.js',
+        'js/vendor/qrcode.js',
+        'js/data.js',
+        'js/wall.js',
+        'js/film.js'
+      ];
+      window.CV_SCRIPTS_LOADING = selectAssetBase().then(function () {
+        icon.href = assetBase + 'favicon.svg';
+        var touchIcon = document.createElement('link');
+        touchIcon.rel = 'apple-touch-icon';
+        touchIcon.href = assetBase + 'icons/icon-192.png';
+        document.head.appendChild(touchIcon);
+        loadStylesheet(routeBases.map(function (base) {
+          return base + 'css/style.css?v=' + version;
+        }), 0);
+        return boot.reduce(function (chain, file) {
+          return chain.then(function () { return loadScript(file); });
+        }, Promise.resolve());
+      }).then(function () {
+        return loadScript('js/main.js');
+      });
+      return window.CV_SCRIPTS_LOADING;
+    };
+  })();
+  </script>
 </head>
 <body>
 
@@ -258,11 +468,6 @@
   <script type="application/json" id="aigc-metadata">
   {"AIGC":{"Label":"1","ContentProducer":"ChinaVictory H5 Author","ProduceID":"CV-H5-1927-2027-20261216","ReservedCode1":"AI-assisted code and copy editing; no AI-generated images/audio/video","ContentPropagator":"","PropagateID":"","ReservedCode2":""}}
   </script>
-  <script src="js/webp-map.js?v=2.0.36"></script>
-  <script src="js/vendor/qrcode.js?v=2.0.36"></script>
-  <script src="js/data.js?v=2.0.36"></script>
-  <script src="js/wall.js?v=2.0.36"></script>
-  <script src="js/film.js?v=2.0.36"></script>
-  <script src="js/main.js?v=2.0.36"></script>
+  <script>window.CV_LOAD_SCRIPTS();</script>
 </body>
 </html>
