@@ -248,6 +248,15 @@
     return match ? match[1] + '.jpg' + (match[2] || '') : '';
   }
 
+  function filmThumbSrc(src) {
+    return (src || '').replace(/(^|\/)assets\/photos\//, '$1assets/photos/thumbs/');
+  }
+
+  function photoSources(src) {
+    const fallback = photoFallbackSrc(src);
+    return fallback && fallback !== src ? [src, fallback] : [src];
+  }
+
   function preloadPhotos() {
     const nodes = (window.CV_DATA.nodes || []).filter(function (n) { return !!n.film; });
     photoSets = nodes.map(function (n) {
@@ -256,18 +265,34 @@
     });
   }
 
+  function loadPhotoImage(img, sources, done, fail) {
+    let sourceIndex = 0;
+    img.addEventListener('load', function () {
+      if (img.decode) img.decode().then(function () { done(img); }, function () { done(img); });
+      else done(img);
+    }, { once: true });
+    img.addEventListener('error', function () {
+      sourceIndex += 1;
+      if (sourceIndex < sources.length) img.src = sources[sourceIndex];
+      else fail();
+    });
+    img.src = sources[0];
+  }
+
   function ensurePhoto(set, i) {
     const it = set && set[i];
     if (!it) return;
     if (it.img && !it.failed) return;
+    if (it.loading) return;
     if (it.failed && it.failedAt && Date.now() - it.failedAt < 4000) return;
 
     const src = (it.meta && it.meta.src) || '';
-    const fallback = photoFallbackSrc(src);
-    const sources = fallback && fallback !== src ? [src, fallback] : [src];
-    let sourceIndex = 0;
-    const img = new Image();
-    img.decoding = 'async';
+    const fullSources = photoSources(src);
+    const previewSources = photoSources(filmThumbSrc(src));
+    const token = {};
+    it.loadToken = token;
+    it.loading = true;
+    it.failed = false;
 
     if (!it.bgImg) {
       const bgImg = new Image();
@@ -276,39 +301,64 @@
       it.bgImg = bgImg;
     }
 
-    it.img = img;
-    it.loading = true;
-    it.failed = false;
-
-    function markReady() {
-      if (it.img !== img) return;
+    function alive() { return it.loadToken === token; }
+    function markReady(img) {
+      if (!alive()) return;
+      it.img = img;
       it.loading = false;
       it.failed = false;
       it.failedAt = 0;
       it.ready = true;
       if (canvas && ctx) draw(time);
     }
-
-    /* 解码在播放前完成，章节切换时不等待图片解码 */
-    img.addEventListener('load', function () {
-      if (it.img !== img) return;
-      if (img.decode) img.decode().then(markReady, markReady);
-      else markReady();
-    });
-    img.addEventListener('error', function () {
-      if (it.img !== img) return;
-      sourceIndex += 1;
-      if (sourceIndex < sources.length) {
-        img.src = sources[sourceIndex];
-        return;
-      }
+    function markFailed() {
+      if (!alive()) return;
       it.loading = false;
       it.ready = false;
       it.failed = true;
       it.failedAt = Date.now();
       if (canvas && ctx) draw(time);
+    }
+
+    /* 480px 缩略图先解码显示；1280px 原尺寸在后台低优先级加载完成后无缝替换。 */
+    function upgradeToFull() {
+      if (!alive()) return;
+      const full = new Image();
+      full.decoding = 'async';
+      full.fetchPriority = 'low';
+      it.fullImg = full;
+      loadPhotoImage(full, fullSources, function (loaded) {
+        if (!alive()) return;
+        it.img = loaded;
+        it.ready = true;
+        it.loading = false;
+        it.fullLoaded = true;
+        if (canvas && ctx) draw(time);
+      }, function () {
+        if (!alive()) return;
+        it.fullImg = null;
+        it.loading = false;
+        if (!it.img) markFailed();
+      });
+    }
+
+    const preview = new Image();
+    preview.decoding = 'async';
+    it.previewImg = preview;
+    loadPhotoImage(preview, previewSources, function (loaded) {
+      markReady(loaded);
+      upgradeToFull();
+    }, function () {
+      if (!alive()) return;
+      const full = new Image();
+      full.decoding = 'async';
+      it.fullImg = full;
+      loadPhotoImage(full, fullSources, function (loaded) {
+        markReady(loaded);
+        it.fullLoaded = true;
+        it.loading = false;
+      }, markFailed);
     });
-    img.src = sources[0];
   }
 
   let warmedChapter = -1, warmedFull = false, filmActivated = false;
@@ -347,8 +397,9 @@
     const count = full ? set.length : Math.min(3, set.length);
     for (let i = 0; i < count; i++) {
       const it = set[i];
-      if (!it || it.img || it.queued) continue;
-      if (!deferAll && i < 2) { ensurePhoto(set, i); continue; }
+      if (!it || it.img) continue;
+      if (!deferAll && (i < 2 || full)) { it.queued = false; ensurePhoto(set, i); continue; }
+      if (it.queued) continue;
       it.queued = true;
       enqueueWarm({ type: 'photo', set: set, index: i, item: it });
     }
@@ -389,6 +440,12 @@
         it.failed = false;
         it.failedAt = 0;
         it.queued = false;
+        it.loadToken = null;
+        it.fullLoaded = false;
+        if (it.previewImg) it.previewImg.src = '';
+        if (it.fullImg) it.fullImg.src = '';
+        it.previewImg = null;
+        it.fullImg = null;
         it.img.src = '';
         it.img = null;
         if (it.bgImg) {

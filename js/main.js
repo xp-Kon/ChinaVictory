@@ -393,6 +393,21 @@
     img.src = photoThumbSrc(fallbackSrc);
   }
 
+  function armRailThumb(img, fallbackSrc) {
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.fetchPriority = 'low';
+    let loaded = false;
+    return function load() {
+      if (loaded) return;
+      loaded = true;
+      img.addEventListener('error', function () {
+        img.src = fallbackSrc;
+      }, { once: true });
+      img.src = photoThumbSrc(fallbackSrc);
+    };
+  }
+
   function renderLightbox() {
     const box = document.getElementById('lightboxModal');
     if (!box || !lbState) return;
@@ -1015,7 +1030,10 @@
           thumb.className = 'rail-thumb';
           const ti = document.createElement('img');
           ti.alt = '';
-          setLazyThumb(ti, g0.src);
+          const loadRailThumb = armRailThumb(ti, g0.src);
+          btn.addEventListener('pointerenter', loadRailThumb, { passive: true });
+          btn.addEventListener('focus', loadRailThumb);
+          btn.addEventListener('touchstart', loadRailThumb, { passive: true });
           thumb.appendChild(ti);
           btn.appendChild(thumb);
         }
